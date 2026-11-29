@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T02:50:04.048Z",
+  "generatedAt": "2026-11-29T16:06:07.819Z",
   "store": {
     "name": "Finality SMP",
     "tagline": "Welcome to the official Finality SMP store.",
@@ -391,7 +391,7 @@
       "name": "Special Class Roll",
       "categoryId": "classes",
       "description": "Unlock a special class\nSpin the Special Class Roll for a chance at one of Finality's special classes.\n- 1x Special Class Roll\n- Delivered straight to you in game\nUse it in game to spin. Check the odds with /class roll odds",
-      "body": "## Unlock a special class\nSpin the **Special Class Roll** for a chance at one of Finality's special classes.\n\n- 1x Special Class Roll\n- Delivered straight to you in game\n> Use it in game to spin. Check the odds with /class roll odds",
+      "body": "## Unlock a special class\r\nSpin the **Special Class Roll** for a chance at one of Finality's special classes.\r\n\r\n- 1x Special Class Roll\r\n- Delivered straight to you in game\r\n> Use it in game to spin. Check the odds with /class roll odds",
       "image": "assets/img/class-roll.webp",
       "kind": "standard",
       "badge": "",
@@ -400,17 +400,17 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 25,
-      "price": 450,
-      "compareAtPrice": 1000,
+      "price": 225,
+      "compareAtPrice": 500,
       "monthlyPrice": null,
       "contentsTitle": "",
       "contents": [],
       "guiIcon": "NETHER_STAR",
       "links": {
-        "once": "https://buy.stripe.com/9B6aEY5UjdGI7nk7VG9AA0s",
+        "once": "https://buy.stripe.com/9B66oI96veKM7nkb7S9AA0J",
         "monthly": null
       },
-      "regularPrice": 1000,
+      "regularPrice": 500,
       "regularCompareAtPrice": null
     },
     {
