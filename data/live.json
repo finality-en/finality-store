@@ -1,6 +1,14 @@
 {
-  "generatedAt": "2026-11-29T15:38:57.148Z",
+  "generatedAt": "2026-11-29T15:42:28.104Z",
   "recentPayments": [
+    {
+      "player": "lustdies",
+      "edition": "java",
+      "items": [
+        "2× Finality Key"
+      ],
+      "at": 1795966935399
+    },
     {
       "player": "lustdies",
       "edition": "java",
@@ -41,14 +49,6 @@
         "Glacier Armour Lootbox"
       ],
       "at": 1795889297824
-    },
-    {
-      "player": "Opposite__",
-      "edition": "java",
-      "items": [
-        "3× Relic Key"
-      ],
-      "at": 1795870727396
     }
   ],
   "topCustomer": {
@@ -61,11 +61,11 @@
   },
   "server": {
     "online": true,
-    "players": 20,
+    "players": 19,
     "max": 100
   },
   "players": {
-    "online": 20,
+    "online": 19,
     "max": 100
   }
 }
