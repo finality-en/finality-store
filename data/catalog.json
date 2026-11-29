@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T16:33:42.287Z",
+  "generatedAt": "2026-11-29T16:36:33.136Z",
   "store": {
     "name": "Finality SMP",
     "tagline": "Welcome to the official Finality SMP store.",
@@ -1508,6 +1508,59 @@
       },
       "regularPrice": 600,
       "regularCompareAtPrice": null
+    },
+    {
+      "id": "christmas-bundle",
+      "name": "Christmas Bundle",
+      "categoryId": "bundles",
+      "description": "Everything Christmas, in one box\nThe Santa Hat, the Evil Elf's Elf Candy Cane, five shots at a special class and a pile of loot.\n- Santa Hat\n- Elf Candy Cane\n- 5× Special Class Roll\n- 3× Relic Key\n- 2× Glacier Armour Lootbox\nWorth $110.75 bought separately. You save $25.76.\nFixed price. Sales and discount codes don't apply.",
+      "body": "## Everything Christmas, in one box\nThe **Santa Hat**, the Evil Elf's **Elf Candy Cane**, five shots at a special class and a pile of loot.\n\n- **Santa Hat**\n- **Elf Candy Cane**\n- **5× Special Class Roll**\n- **3× Relic Key**\n- **2× Glacier Armour Lootbox**\n\n> Worth **$110.75** bought separately. You save **$25.76**.\n> Fixed price. Sales and discount codes don't apply.",
+      "image": "assets/img/item-santa-hat.webp",
+      "kind": "standard",
+      "badge": "🎄 Save 23%",
+      "giftable": true,
+      "upgradeFrom": null,
+      "upgradeFromName": null,
+      "upgradeTier": null,
+      "maxQty": 25,
+      "fixedPrice": true,
+      "featured": true,
+      "price": 8499,
+      "compareAtPrice": 11075,
+      "monthlyPrice": null,
+      "contentsTitle": "Inside",
+      "contents": [
+        {
+          "name": "Santa Hat",
+          "image": "assets/img/item-santa-hat.webp",
+          "note": ""
+        },
+        {
+          "name": "Elf Candy Cane",
+          "image": "assets/img/item-elf-candy-cane.webp",
+          "note": ""
+        },
+        {
+          "name": "5× Special Class Roll",
+          "image": "assets/img/class-roll.webp",
+          "note": ""
+        },
+        {
+          "name": "3× Relic Key",
+          "image": "assets/img/key-relic.webp",
+          "note": ""
+        },
+        {
+          "name": "2× Glacier Armour Lootbox",
+          "image": "assets/img/glacier-lootbox.webp",
+          "note": ""
+        }
+      ],
+      "guiIcon": "RED_WOOL",
+      "links": {
+        "once": "https://buy.stripe.com/dRm6oI1E33243747VG9AA0V",
+        "monthly": null
+      }
     },
     {
       "id": "key-bundle",
