@@ -1,6 +1,14 @@
 {
-  "generatedAt": "2026-11-29T21:52:56.079Z",
+  "generatedAt": "2026-11-29T22:02:05.975Z",
   "recentPayments": [
+    {
+      "player": "Blbl9",
+      "edition": "java",
+      "items": [
+        "VIP Rank"
+      ],
+      "at": 1795989724873
+    },
     {
       "player": "starsmcc",
       "edition": "java",
@@ -40,14 +48,6 @@
         "Relic Key"
       ],
       "at": 1795962284124
-    },
-    {
-      "player": "starsmcc",
-      "edition": "java",
-      "items": [
-        "Glacier Armour Lootbox"
-      ],
-      "at": 1795915093433
     }
   ],
   "topCustomer": {
@@ -60,11 +60,11 @@
   },
   "server": {
     "online": true,
-    "players": 17,
+    "players": 13,
     "max": 100
   },
   "players": {
-    "online": 17,
+    "online": 13,
     "max": 100
   }
 }
