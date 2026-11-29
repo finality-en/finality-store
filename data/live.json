@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T14:35:11.913Z",
+  "generatedAt": "2026-11-29T14:55:41.638Z",
   "recentPayments": [
     {
       "player": "Pi3trucha",
@@ -61,11 +61,11 @@
   },
   "server": {
     "online": true,
-    "players": 20,
+    "players": 10,
     "max": 100
   },
   "players": {
-    "online": 20,
+    "online": 10,
     "max": 100
   }
 }
