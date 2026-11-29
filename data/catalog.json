@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T16:36:33.136Z",
+  "generatedAt": "2026-11-29T16:39:21.859Z",
   "store": {
     "name": "Finality SMP",
     "tagline": "Welcome to the official Finality SMP store.",
@@ -70,13 +70,6 @@
       "guiIcon": "RED_WOOL"
     },
     {
-      "id": "weapons",
-      "name": "Weapons",
-      "description": "Legendary weapons straight from the bosses of Finality.",
-      "image": "assets/img/item-elf-candy-cane.webp",
-      "guiIcon": "NETHERITE_SWORD"
-    },
-    {
       "id": "crate-keys",
       "name": "Crate Keys",
       "description": "",
@@ -109,7 +102,7 @@
     {
       "id": "elf-candy-cane",
       "name": "Elf Candy Cane",
-      "categoryId": "weapons",
+      "categoryId": "cosmetics",
       "description": "The Evil Elf's own sword\nRipped from the tiny, sticky hands of the Evil Elf. Normally the only way to get one is a lucky voucher from topping the boss fight.\n- +11 Attack Damage, as hard as the Astral Riftblade\n- 15% chance to send your target floating\n- Sharpness V, Unbreaking III\n- Candy stripe swing effect\nFixed price. Sales and discount codes don't apply.",
       "body": "## The Evil Elf's own sword\r\nRipped from the tiny, sticky hands of the **Evil Elf**. Normally the only way to get one is a lucky voucher from topping the boss fight.\r\n\r\n- **+11 Attack Damage**, as hard as the Astral Riftblade\r\n- **15% chance** to send your target floating\r\n- Sharpness V, Unbreaking III\r\n- Candy stripe swing effect\r\n> Fixed price. Sales and discount codes don't apply.",
       "image": "assets/img/item-elf-candy-cane.webp",
@@ -774,7 +767,7 @@
     {
       "id": "frostfang",
       "name": "Frostfang",
-      "categoryId": "weapons",
+      "categoryId": "cosmetics",
       "description": "The Frost King's own blade\nPried from the frozen grip of the Frost King. Normally the only way to get one is a lucky voucher from winning the Frost Crown.\n- +11 Attack Damage, as hard as the Astral Riftblade\n- Chance to freeze your target solid in an ice cube\n- Sharpness V, Unbreaking III, Fire Aspect II, Looting III, Sweeping Edge III, Mending\n- Icy blue swing effect\nFixed price. Sales and discount codes don't apply.",
       "body": "## The Frost King's own blade\r\nPried from the frozen grip of the **Frost King**. Normally the only way to get one is a lucky voucher from winning the Frost Crown.\r\n\r\n- **+11 Attack Damage**, as hard as the Astral Riftblade\r\n- Chance to **freeze your target** solid in an ice cube\r\n- Sharpness V, Unbreaking III, Fire Aspect II, Looting III, Sweeping Edge III, Mending\r\n- Icy blue swing effect\r\n> Fixed price. Sales and discount codes don't apply.",
       "image": "assets/img/item-frostfang.webp",
@@ -1513,11 +1506,11 @@
       "id": "christmas-bundle",
       "name": "Christmas Bundle",
       "categoryId": "bundles",
-      "description": "Everything Christmas, in one box\nThe Santa Hat, the Evil Elf's Elf Candy Cane, five shots at a special class and a pile of loot.\n- Santa Hat\n- Elf Candy Cane\n- 5× Special Class Roll\n- 3× Relic Key\n- 2× Glacier Armour Lootbox\nWorth $110.75 bought separately. You save $25.76.\nFixed price. Sales and discount codes don't apply.",
-      "body": "## Everything Christmas, in one box\nThe **Santa Hat**, the Evil Elf's **Elf Candy Cane**, five shots at a special class and a pile of loot.\n\n- **Santa Hat**\n- **Elf Candy Cane**\n- **5× Special Class Roll**\n- **3× Relic Key**\n- **2× Glacier Armour Lootbox**\n\n> Worth **$110.75** bought separately. You save **$25.76**.\n> Fixed price. Sales and discount codes don't apply.",
+      "description": "Everything Christmas, in one box\nThe Santa Hat, the Evil Elf's Elf Candy Cane, five shots at a special class and a pile of loot.\n- Santa Hat\n- Elf Candy Cane\n- 5× Special Class Roll\n- 3× Relic Key\n- 2× Glacier Armour Lootbox\nCosts $62.74 to buy separately even at sale prices. You save $24.75.\nFixed price: the sale and discount codes don't stack on top.",
+      "body": "## Everything Christmas, in one box\nThe **Santa Hat**, the Evil Elf's **Elf Candy Cane**, five shots at a special class and a pile of loot.\n\n- **Santa Hat**\n- **Elf Candy Cane**\n- **5× Special Class Roll**\n- **3× Relic Key**\n- **2× Glacier Armour Lootbox**\n\n> Costs **$62.74** to buy separately even at sale prices. You save **$24.75**.\n> Fixed price: the sale and discount codes don't stack on top.",
       "image": "assets/img/item-santa-hat.webp",
       "kind": "standard",
-      "badge": "🎄 Save 23%",
+      "badge": "🎄 Save 39%",
       "giftable": true,
       "upgradeFrom": null,
       "upgradeFromName": null,
@@ -1525,8 +1518,8 @@
       "maxQty": 25,
       "fixedPrice": true,
       "featured": true,
-      "price": 8499,
-      "compareAtPrice": 11075,
+      "price": 3799,
+      "compareAtPrice": 6274,
       "monthlyPrice": null,
       "contentsTitle": "Inside",
       "contents": [
@@ -1558,7 +1551,7 @@
       ],
       "guiIcon": "RED_WOOL",
       "links": {
-        "once": "https://buy.stripe.com/dRm6oI1E33243747VG9AA0V",
+        "once": "https://buy.stripe.com/eVq7sM1E3eKMdLI0te9AA0W",
         "monthly": null
       }
     },
