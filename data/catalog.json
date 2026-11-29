@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T16:26:26.203Z",
+  "generatedAt": "2026-11-29T16:31:01.645Z",
   "store": {
     "name": "Finality SMP",
     "tagline": "Welcome to the official Finality SMP store.",
@@ -70,6 +70,13 @@
       "guiIcon": "RED_WOOL"
     },
     {
+      "id": "weapons",
+      "name": "Weapons",
+      "description": "Legendary weapons straight from the bosses of Finality.",
+      "image": "assets/img/item-elf-candy-cane.webp",
+      "guiIcon": "NETHERITE_SWORD"
+    },
+    {
       "id": "crate-keys",
       "name": "Crate Keys",
       "description": "",
@@ -99,6 +106,32 @@
     }
   ],
   "packages": [
+    {
+      "id": "elf-candy-cane",
+      "name": "Elf Candy Cane",
+      "categoryId": "weapons",
+      "description": "The Evil Elf's own sword\nRipped from the tiny, sticky hands of the Evil Elf. Normally the only way to get one is a lucky voucher from topping the boss fight.\n- +11 Attack Damage, as hard as the Astral Riftblade\n- 15% chance to send your target floating\n- Sharpness V, Unbreaking III\n- Candy stripe swing effect\nFixed price. Sales and discount codes don't apply.",
+      "body": "## The Evil Elf's own sword\nRipped from the tiny, sticky hands of the **Evil Elf**. Normally the only way to get one is a lucky voucher from topping the boss fight.\n\n- **+11 Attack Damage**, as hard as the Astral Riftblade\n- **15% chance** to send your target floating\n- Sharpness V, Unbreaking III\n- Candy stripe swing effect\n> Fixed price. Sales and discount codes don't apply.",
+      "image": "assets/img/item-elf-candy-cane.webp",
+      "kind": "standard",
+      "badge": "Boss weapon",
+      "giftable": true,
+      "upgradeFrom": null,
+      "upgradeFromName": null,
+      "upgradeTier": null,
+      "maxQty": 25,
+      "fixedPrice": true,
+      "price": 3000,
+      "compareAtPrice": null,
+      "monthlyPrice": null,
+      "contentsTitle": "",
+      "contents": [],
+      "guiIcon": "NETHERITE_SWORD",
+      "links": {
+        "once": "https://buy.stripe.com/14AaEY82r6egdLIcbW9AA0S",
+        "monthly": null
+      }
+    },
     {
       "id": "finality-key",
       "name": "Finality Key",
@@ -736,6 +769,32 @@
       },
       "regularPrice": 3500,
       "regularCompareAtPrice": 4750
+    },
+    {
+      "id": "frostfang",
+      "name": "Frostfang",
+      "categoryId": "weapons",
+      "description": "The Frost King's own blade\nPried from the frozen grip of the Frost King. Normally the only way to get one is a lucky voucher from winning the Frost Crown.\n- +11 Attack Damage, as hard as the Astral Riftblade\n- Chance to freeze your target solid in an ice cube\n- Sharpness V, Unbreaking III, Fire Aspect II, Looting III, Sweeping Edge III, Mending\n- Icy blue swing effect\nFixed price. Sales and discount codes don't apply.",
+      "body": "## The Frost King's own blade\nPried from the frozen grip of the **Frost King**. Normally the only way to get one is a lucky voucher from winning the Frost Crown.\n\n- **+11 Attack Damage**, as hard as the Astral Riftblade\n- Chance to **freeze your target** solid in an ice cube\n- Sharpness V, Unbreaking III, Fire Aspect II, Looting III, Sweeping Edge III, Mending\n- Icy blue swing effect\n> Fixed price. Sales and discount codes don't apply.",
+      "image": "assets/img/item-frostfang.webp",
+      "kind": "standard",
+      "badge": "Boss weapon",
+      "giftable": true,
+      "upgradeFrom": null,
+      "upgradeFromName": null,
+      "upgradeTier": null,
+      "maxQty": 25,
+      "fixedPrice": true,
+      "price": 3000,
+      "compareAtPrice": null,
+      "monthlyPrice": null,
+      "contentsTitle": "",
+      "contents": [],
+      "guiIcon": "NETHERITE_SWORD",
+      "links": {
+        "once": "https://buy.stripe.com/dRm6oI4QfdGIbDAdg09AA0R",
+        "monthly": null
+      }
     },
     {
       "id": "glacier-lootbox",
