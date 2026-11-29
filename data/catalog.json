@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T16:24:01.005Z",
+  "generatedAt": "2026-11-29T16:26:26.203Z",
   "store": {
     "name": "Finality SMP",
     "tagline": "Welcome to the official Finality SMP store.",
@@ -657,8 +657,8 @@
       "id": "5x-special-class-roll",
       "name": "5x Special Class Roll",
       "categoryId": "classes",
-      "description": "5 rolls, 5 chances\nFive Special Class Rolls for the price of four.\n- 5x Special Class Roll\n- Save $10 compared to buying them one at a time\nUse them in game to spin. Check the odds with /class roll odds",
-      "body": "## 5 rolls, 5 chances\r\nFive **Special Class Rolls** for the price of four.\r\n\r\n- 5x Special Class Roll\r\n- Save $10 compared to buying them one at a time\r\n> Use them in game to spin. Check the odds with /class roll odds",
+      "description": "5 rolls, 5 chances\nFive Special Class Rolls at a discount.\n- 5x Special Class Roll\n- Save $2.50 compared to buying them one at a time\nUse them in game to spin. Check the odds with /class roll odds",
+      "body": "## 5 rolls, 5 chances\r\nFive **Special Class Rolls** at a discount.\r\n\r\n- 5x Special Class Roll\r\n- Save $2.50 compared to buying them one at a time\r\n> Use them in game to spin. Check the odds with /class roll odds",
       "image": "assets/img/class-roll-5.webp",
       "kind": "standard",
       "badge": "Best value",
@@ -678,17 +678,17 @@
         "monthly": null
       },
       "regularPrice": 2750,
-      "regularCompareAtPrice": 5500
+      "regularCompareAtPrice": 3000
     },
     {
       "id": "class-hunter-bundle",
       "name": "Class Hunter Bundle",
       "categoryId": "bundles",
-      "description": "Hunt down a special class\nThree 50/50 spins at Berserker, Knight, Thor, Bloodlust, Assassin or Healer, plus a stack of keys to open while you wait.\n- 3× Special Class Roll\n- 5× Finality Key\n- 2× Relic Key\nWorth $59.50 bought separately. You save $17.50.",
-      "body": "## Hunt down a special class\n**Three 50/50 spins** at Berserker, Knight, Thor, Bloodlust, Assassin or Healer, plus a stack of keys to open while you wait.\n\n- **3× Special Class Roll**\n- **5× Finality Key**\n- **2× Relic Key**\n\n> Worth **$59.50** bought separately. You save **$17.50**.",
+      "description": "Hunt down a special class\nThree 50/50 spins at Berserker, Knight, Thor, Bloodlust, Assassin or Healer, plus a stack of keys to open while you wait.\n- 3× Special Class Roll\n- 5× Finality Key\n- 2× Relic Key\nWorth $47.50 bought separately. You save $12.50.",
+      "body": "## Hunt down a special class\n**Three 50/50 spins** at Berserker, Knight, Thor, Bloodlust, Assassin or Healer, plus a stack of keys to open while you wait.\n\n- **3× Special Class Roll**\n- **5× Finality Key**\n- **2× Relic Key**\n\n> Worth **$47.50** bought separately. You save **$12.50**.",
       "image": "assets/img/class-roll-5.webp",
       "kind": "standard",
-      "badge": "Save 24%",
+      "badge": "Save 26%",
       "giftable": true,
       "upgradeFrom": null,
       "upgradeFromName": null,
@@ -708,8 +708,8 @@
           "qty": 2
         }
       ],
-      "price": 1890,
-      "compareAtPrice": 4200,
+      "price": 1575,
+      "compareAtPrice": 3500,
       "monthlyPrice": null,
       "contentsTitle": "Inside",
       "contents": [
@@ -731,11 +731,11 @@
       ],
       "guiIcon": "NETHER_STAR",
       "links": {
-        "once": "https://buy.stripe.com/28E14obeDdGIePM1xi9AA0z",
+        "once": "https://buy.stripe.com/fZufZibeD6eggXU6RC9AA0Q",
         "monthly": null
       },
-      "regularPrice": 4200,
-      "regularCompareAtPrice": 5950
+      "regularPrice": 3500,
+      "regularCompareAtPrice": 4750
     },
     {
       "id": "glacier-lootbox",
@@ -1203,8 +1203,8 @@
       "id": "season-domination-bundle",
       "name": "Season Domination Bundle",
       "categoryId": "bundles",
-      "description": "Everything you need to own the season\nThe Finality Rank with every perk, two Glacier armour pieces, three class rolls and fifteen crate keys.\nAlready Finality? You still get all the loot.\n- Finality Rank ( permanent, kept through season resets)\n- 2× Glacier Armour Lootbox\n- 3× Special Class Roll\n- 10× Finality Key\n- 5× Relic Key\nWorth $176.25 bought separately. You save $57.25.",
-      "body": "## Everything you need to own the season\nThe **Finality Rank** with every perk, two Glacier armour pieces, three class rolls and fifteen crate keys.\n> Already Finality? You still get all the loot.\n\n- **Finality Rank** (♾️ permanent, kept through season resets)\n- **2× Glacier Armour Lootbox**\n- **3× Special Class Roll**\n- **10× Finality Key**\n- **5× Relic Key**\n\n> Worth **$176.25** bought separately. You save **$57.25**.",
+      "description": "Everything you need to own the season\nThe Finality Rank with every perk, two Glacier armour pieces, three class rolls and fifteen crate keys.\nAlready Finality? You still get all the loot.\n- Finality Rank ( permanent, kept through season resets)\n- 2× Glacier Armour Lootbox\n- 3× Special Class Roll\n- 10× Finality Key\n- 5× Relic Key\nWorth $164.25 bought separately. You save $45.25.",
+      "body": "## Everything you need to own the season\nThe **Finality Rank** with every perk, two Glacier armour pieces, three class rolls and fifteen crate keys.\n> Already Finality? You still get all the loot.\n\n- **Finality Rank** (♾️ permanent, kept through season resets)\n- **2× Glacier Armour Lootbox**\n- **3× Special Class Roll**\n- **10× Finality Key**\n- **5× Relic Key**\n\n> Worth **$164.25** bought separately. You save **$45.25**.",
       "image": "assets/img/rank-finality.webp",
       "kind": "standard",
       "badge": "Best value",
@@ -1272,7 +1272,7 @@
         "monthly": null
       },
       "regularPrice": 11900,
-      "regularCompareAtPrice": 17625
+      "regularCompareAtPrice": 16425
     },
     {
       "id": "3-relic-key-copy",
