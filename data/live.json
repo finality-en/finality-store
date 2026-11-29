@@ -1,6 +1,14 @@
 {
-  "generatedAt": "2026-11-29T14:21:09.913Z",
+  "generatedAt": "2026-11-29T14:25:01.913Z",
   "recentPayments": [
+    {
+      "player": "Pi3trucha",
+      "edition": "java",
+      "items": [
+        "Relic Key"
+      ],
+      "at": 1795962284124
+    },
     {
       "player": "starsmcc",
       "edition": "java",
@@ -41,14 +49,6 @@
         "MVP → Finality"
       ],
       "at": 1795868303120
-    },
-    {
-      "player": "scientistalt12",
-      "edition": "java",
-      "items": [
-        "MVP Rank"
-      ],
-      "at": 1795851791941
     }
   ],
   "topCustomer": {
