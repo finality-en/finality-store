@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T16:06:57.499Z",
+  "generatedAt": "2026-11-29T16:07:13.621Z",
   "store": {
     "name": "Finality SMP",
     "tagline": "Welcome to the official Finality SMP store.",
@@ -667,17 +667,17 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 25,
-      "price": 1125,
-      "compareAtPrice": 2500,
+      "price": 1237,
+      "compareAtPrice": 2750,
       "monthlyPrice": null,
       "contentsTitle": "",
       "contents": [],
       "guiIcon": "NETHER_STAR",
       "links": {
-        "once": "https://buy.stripe.com/28E00k6Yn4685fcdg09AA0L",
+        "once": "https://buy.stripe.com/aFa28s3MbdGI7nkcbW9AA0N",
         "monthly": null
       },
-      "regularPrice": 2500,
+      "regularPrice": 2750,
       "regularCompareAtPrice": 5000
     },
     {
