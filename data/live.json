@@ -1,6 +1,14 @@
 {
-  "generatedAt": "2026-11-29T01:14:29.480Z",
+  "generatedAt": "2026-11-29T01:18:33.478Z",
   "recentPayments": [
+    {
+      "player": "starsmcc",
+      "edition": "java",
+      "items": [
+        "Glacier Armour Lootbox"
+      ],
+      "at": 1795915093433
+    },
     {
       "player": "starsmcc",
       "edition": "java",
@@ -41,14 +49,6 @@
         "MVP Rank"
       ],
       "at": 1795851791941
-    },
-    {
-      "player": "Pairyma_",
-      "edition": "java",
-      "items": [
-        "Unban"
-      ],
-      "at": 1795815351289
     }
   ],
   "topCustomer": {
@@ -61,11 +61,11 @@
   },
   "server": {
     "online": true,
-    "players": 23,
+    "players": 22,
     "max": 100
   },
   "players": {
-    "online": 23,
+    "online": 22,
     "max": 100
   }
 }
