@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T16:32:57.895Z",
+  "generatedAt": "2026-11-29T16:33:17.194Z",
   "store": {
     "name": "Finality SMP",
     "tagline": "Welcome to the official Finality SMP store.",
@@ -111,7 +111,7 @@
       "name": "Elf Candy Cane",
       "categoryId": "weapons",
       "description": "The Evil Elf's own sword\nRipped from the tiny, sticky hands of the Evil Elf. Normally the only way to get one is a lucky voucher from topping the boss fight.\n- +11 Attack Damage, as hard as the Astral Riftblade\n- 15% chance to send your target floating\n- Sharpness V, Unbreaking III\n- Candy stripe swing effect\nFixed price. Sales and discount codes don't apply.",
-      "body": "## The Evil Elf's own sword\nRipped from the tiny, sticky hands of the **Evil Elf**. Normally the only way to get one is a lucky voucher from topping the boss fight.\n\n- **+11 Attack Damage**, as hard as the Astral Riftblade\n- **15% chance** to send your target floating\n- Sharpness V, Unbreaking III\n- Candy stripe swing effect\n> Fixed price. Sales and discount codes don't apply.",
+      "body": "## The Evil Elf's own sword\r\nRipped from the tiny, sticky hands of the **Evil Elf**. Normally the only way to get one is a lucky voucher from topping the boss fight.\r\n\r\n- **+11 Attack Damage**, as hard as the Astral Riftblade\r\n- **15% chance** to send your target floating\r\n- Sharpness V, Unbreaking III\r\n- Candy stripe swing effect\r\n> Fixed price. Sales and discount codes don't apply.",
       "image": "assets/img/item-elf-candy-cane.webp",
       "kind": "standard",
       "badge": "Boss weapon",
@@ -122,14 +122,14 @@
       "maxQty": 25,
       "fixedPrice": true,
       "featured": true,
-      "price": 3000,
+      "price": 2250,
       "compareAtPrice": null,
       "monthlyPrice": null,
       "contentsTitle": "",
       "contents": [],
       "guiIcon": "NETHERITE_SWORD",
       "links": {
-        "once": "https://buy.stripe.com/14AaEY82r6egdLIcbW9AA0S",
+        "once": "https://buy.stripe.com/bJedRagyXfOQ2304Ju9AA0T",
         "monthly": null
       }
     },
