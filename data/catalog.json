@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T16:07:13.621Z",
+  "generatedAt": "2026-11-29T16:07:28.905Z",
   "store": {
     "name": "Finality SMP",
     "tagline": "Welcome to the official Finality SMP store.",
@@ -678,7 +678,7 @@
         "monthly": null
       },
       "regularPrice": 2750,
-      "regularCompareAtPrice": 5000
+      "regularCompareAtPrice": 5500
     },
     {
       "id": "class-hunter-bundle",
