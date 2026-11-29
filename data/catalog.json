@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T16:43:36.838Z",
+  "generatedAt": "2026-11-29T16:47:21.669Z",
   "store": {
     "name": "Finality SMP",
     "tagline": "Welcome to the official Finality SMP store.",
@@ -1508,7 +1508,7 @@
       "categoryId": "bundles",
       "description": "Everything Christmas, in one box\nThe Santa Hat, the Evil Elf's Elf Candy Cane, five shots at a special class and a pile of loot.\n- Santa Hat\n- Elf Candy Cane\n- 5× Special Class Roll\n- 3× Relic Key\n- 2× Glacier Armour Lootbox\nNormally $110.75, and still $62.74 at today's sale prices. You pay $37.99.\nFixed price: the sale and discount codes don't stack on top.",
       "body": "## Everything Christmas, in one box\nThe **Santa Hat**, the Evil Elf's **Elf Candy Cane**, five shots at a special class and a pile of loot.\n\n- **Santa Hat**\n- **Elf Candy Cane**\n- **5× Special Class Roll**\n- **3× Relic Key**\n- **2× Glacier Armour Lootbox**\n\n> Normally **$110.75**, and still **$62.74** at today's sale prices. You pay **$37.99**.\n> Fixed price: the sale and discount codes don't stack on top.",
-      "image": "assets/img/item-santa-hat.webp",
+      "image": "assets/img/item-chest.webp",
       "kind": "standard",
       "badge": "🎄 66% OFF",
       "giftable": true,
