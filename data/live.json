@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T16:06:18.750Z",
+  "generatedAt": "2026-11-29T16:06:29.843Z",
   "recentPayments": [
     {
       "player": "lustdies",
@@ -61,11 +61,11 @@
   },
   "server": {
     "online": true,
-    "players": 19,
+    "players": 20,
     "max": 100
   },
   "players": {
-    "online": 19,
+    "online": 20,
     "max": 100
   }
 }
