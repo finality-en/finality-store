@@ -1,6 +1,14 @@
 {
-  "generatedAt": "2026-11-29T16:42:09.513Z",
+  "generatedAt": "2026-11-29T16:43:13.597Z",
   "recentPayments": [
+    {
+      "player": "starsmcc",
+      "edition": "java",
+      "items": [
+        "Santa Hat"
+      ],
+      "at": 1795970590751
+    },
     {
       "player": "Ve7no",
       "edition": "java",
@@ -40,14 +48,6 @@
         "Glacier Armour Lootbox"
       ],
       "at": 1795915093433
-    },
-    {
-      "player": "starsmcc",
-      "edition": "java",
-      "items": [
-        "Glacier Armour Lootbox"
-      ],
-      "at": 1795914849515
     }
   ],
   "topCustomer": {
