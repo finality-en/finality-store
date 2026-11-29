@@ -1,6 +1,14 @@
 {
-  "generatedAt": "2026-11-29T15:36:20.588Z",
+  "generatedAt": "2026-11-29T15:38:57.148Z",
   "recentPayments": [
+    {
+      "player": "lustdies",
+      "edition": "java",
+      "items": [
+        "Key Bundle"
+      ],
+      "at": 1795966721844
+    },
     {
       "player": "Pi3trucha",
       "edition": "java",
@@ -41,14 +49,6 @@
         "3× Relic Key"
       ],
       "at": 1795870727396
-    },
-    {
-      "player": "_ceiler",
-      "edition": "java",
-      "items": [
-        "MVP → Finality"
-      ],
-      "at": 1795868303120
     }
   ],
   "topCustomer": {
@@ -61,11 +61,11 @@
   },
   "server": {
     "online": true,
-    "players": 19,
+    "players": 20,
     "max": 100
   },
   "players": {
-    "online": 19,
+    "online": 20,
     "max": 100
   }
 }
