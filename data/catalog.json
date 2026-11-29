@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T16:42:09.509Z",
+  "generatedAt": "2026-11-29T16:43:36.838Z",
   "store": {
     "name": "Finality SMP",
     "tagline": "Welcome to the official Finality SMP store.",
@@ -1506,11 +1506,11 @@
       "id": "christmas-bundle",
       "name": "Christmas Bundle",
       "categoryId": "bundles",
-      "description": "Everything Christmas, in one box\nThe Santa Hat, the Evil Elf's Elf Candy Cane, five shots at a special class and a pile of loot.\n- Santa Hat\n- Elf Candy Cane\n- 5× Special Class Roll\n- 3× Relic Key\n- 2× Glacier Armour Lootbox\nCosts $62.74 to buy separately even at sale prices. You save $24.75.\nFixed price: the sale and discount codes don't stack on top.",
-      "body": "## Everything Christmas, in one box\nThe **Santa Hat**, the Evil Elf's **Elf Candy Cane**, five shots at a special class and a pile of loot.\n\n- **Santa Hat**\n- **Elf Candy Cane**\n- **5× Special Class Roll**\n- **3× Relic Key**\n- **2× Glacier Armour Lootbox**\n\n> Costs **$62.74** to buy separately even at sale prices. You save **$24.75**.\n> Fixed price: the sale and discount codes don't stack on top.",
+      "description": "Everything Christmas, in one box\nThe Santa Hat, the Evil Elf's Elf Candy Cane, five shots at a special class and a pile of loot.\n- Santa Hat\n- Elf Candy Cane\n- 5× Special Class Roll\n- 3× Relic Key\n- 2× Glacier Armour Lootbox\nNormally $110.75, and still $62.74 at today's sale prices. You pay $37.99.\nFixed price: the sale and discount codes don't stack on top.",
+      "body": "## Everything Christmas, in one box\nThe **Santa Hat**, the Evil Elf's **Elf Candy Cane**, five shots at a special class and a pile of loot.\n\n- **Santa Hat**\n- **Elf Candy Cane**\n- **5× Special Class Roll**\n- **3× Relic Key**\n- **2× Glacier Armour Lootbox**\n\n> Normally **$110.75**, and still **$62.74** at today's sale prices. You pay **$37.99**.\n> Fixed price: the sale and discount codes don't stack on top.",
       "image": "assets/img/item-santa-hat.webp",
       "kind": "standard",
-      "badge": "🎄 Save 39%",
+      "badge": "🎄 66% OFF",
       "giftable": true,
       "upgradeFrom": null,
       "upgradeFromName": null,
@@ -1519,7 +1519,7 @@
       "fixedPrice": true,
       "featured": true,
       "price": 3799,
-      "compareAtPrice": 6274,
+      "compareAtPrice": 11075,
       "monthlyPrice": null,
       "contentsTitle": "Inside",
       "contents": [
