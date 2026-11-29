@@ -294,9 +294,18 @@
     return out;
   }
 
+  // Bundles list everything inside (their contents list, or every bullet); other cards show 3 perks.
+  function cardLines(p) {
+    const b = lines(p.body || p.description).bullets.map(x => x.replace(/\*\*/g, ''));
+    const isBundle = (p.contents && p.contents.length) || /bundle/i.test(p.name) || /bundle/i.test((S.catalog.categories.find(c => c.id === p.categoryId) || {}).name || '');
+    if (!isBundle) return b.slice(0, 3);
+    const inside = p.contents && p.contents.length ? p.contents.map(c => c.name) : b;
+    return inside.slice(0, 8);
+  }
+
   function card(p) {
     const c = S.catalog, cur = c.store.currency;
-    const perks = lines(p.body || p.description).bullets.slice(0, 3).map(b => b.replace(/\*\*/g, ''));
+    const perks = cardLines(p);
     const open = () => go(`#/p/${encodeURIComponent(p.id)}`);
     const blocked = upgradeBlock(p), owns = p.upgradeTier && S.me && S.myTier === p.upgradeTier;
     const req = !p.upgradeFromName ? null
