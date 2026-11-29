@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T16:33:33.839Z",
+  "generatedAt": "2026-11-29T16:33:42.287Z",
   "store": {
     "name": "Finality SMP",
     "tagline": "Welcome to the official Finality SMP store.",
@@ -123,7 +123,7 @@
       "fixedPrice": true,
       "featured": true,
       "price": 2250,
-      "compareAtPrice": null,
+      "compareAtPrice": 3500,
       "monthlyPrice": null,
       "contentsTitle": "",
       "contents": [],
