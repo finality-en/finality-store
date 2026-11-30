@@ -1,6 +1,14 @@
 {
-  "generatedAt": "2026-11-30T16:41:49.849Z",
+  "generatedAt": "2026-11-30T16:55:57.752Z",
   "recentPayments": [
+    {
+      "player": "Chrisma",
+      "edition": "java",
+      "items": [
+        "VIP → MVP"
+      ],
+      "at": 1796057741381
+    },
     {
       "player": "Blbl9",
       "edition": "java",
@@ -40,14 +48,6 @@
         "Key Bundle"
       ],
       "at": 1795966721844
-    },
-    {
-      "player": "Pi3trucha",
-      "edition": "java",
-      "items": [
-        "Relic Key"
-      ],
-      "at": 1795962284124
     }
   ],
   "topCustomer": {
@@ -60,11 +60,11 @@
   },
   "server": {
     "online": true,
-    "players": 13,
+    "players": 12,
     "max": 100
   },
   "players": {
-    "online": 13,
+    "online": 12,
     "max": 100
   }
 }
