@@ -1,6 +1,14 @@
 {
-  "generatedAt": "2026-12-01T00:23:57.899Z",
+  "generatedAt": "2026-12-01T00:42:15.606Z",
   "recentPayments": [
+    {
+      "player": "SirRolex",
+      "edition": "java",
+      "items": [
+        "12× Relic Key"
+      ],
+      "at": 1796085719121
+    },
     {
       "player": "Chrisma",
       "edition": "java",
@@ -40,28 +48,23 @@
         "2× Finality Key"
       ],
       "at": 1795966935399
-    },
-    {
-      "player": "lustdies",
-      "edition": "java",
-      "items": [
-        "Key Bundle"
-      ],
-      "at": 1795966721844
     }
   ],
-  "topCustomer": null,
+  "topCustomer": {
+    "player": "SirRolex",
+    "edition": "java"
+  },
   "goal": {
     "title": "Monthly server costs",
-    "percent": 0
+    "percent": 13
   },
   "server": {
     "online": true,
-    "players": 9,
+    "players": 7,
     "max": 100
   },
   "players": {
-    "online": 9,
+    "online": 7,
     "max": 100
   }
 }
