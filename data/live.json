@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T23:43:14.404Z",
+  "generatedAt": "2026-12-01T00:03:35.186Z",
   "recentPayments": [
     {
       "player": "Chrisma",
@@ -50,13 +50,10 @@
       "at": 1795966721844
     }
   ],
-  "topCustomer": {
-    "player": "Larrydestroyer1",
-    "edition": "java"
-  },
+  "topCustomer": null,
   "goal": {
     "title": "Monthly server costs",
-    "percent": 100
+    "percent": 0
   },
   "server": {
     "online": true,
