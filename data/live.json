@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T22:33:09.646Z",
+  "generatedAt": "2026-12-02T22:53:27.648Z",
   "recentPayments": [
     {
       "player": "BladeeMC",
@@ -60,11 +60,11 @@
   },
   "server": {
     "online": true,
-    "players": 12,
+    "players": 7,
     "max": 100
   },
   "players": {
-    "online": 12,
+    "online": 7,
     "max": 100
   }
 }
