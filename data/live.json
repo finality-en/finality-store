@@ -1,6 +1,14 @@
 {
-  "generatedAt": "2026-12-02T00:28:54.962Z",
+  "generatedAt": "2026-12-02T00:47:57.359Z",
   "recentPayments": [
+    {
+      "player": "BladeeMC",
+      "edition": "java",
+      "items": [
+        "Finality Key"
+      ],
+      "at": 1796172457430
+    },
     {
       "player": "SirRolex",
       "edition": "java",
@@ -40,14 +48,6 @@
         "Santa Hat"
       ],
       "at": 1795970590751
-    },
-    {
-      "player": "Ve7no",
-      "edition": "java",
-      "items": [
-        "MVP → Finality"
-      ],
-      "at": 1795969054215
     }
   ],
   "topCustomer": {
@@ -60,11 +60,11 @@
   },
   "server": {
     "online": true,
-    "players": 6,
+    "players": 0,
     "max": 100
   },
   "players": {
-    "online": 6,
+    "online": 0,
     "max": 100
   }
 }
