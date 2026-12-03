@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T13:45:49.245Z",
+  "generatedAt": "2026-12-03T14:06:33.989Z",
   "recentPayments": [
     {
       "player": "pandaforlifee",
@@ -60,11 +60,11 @@
   },
   "server": {
     "online": true,
-    "players": 5,
+    "players": 9,
     "max": 100
   },
   "players": {
-    "online": 5,
+    "online": 9,
     "max": 100
   }
 }
