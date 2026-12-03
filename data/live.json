@@ -1,6 +1,14 @@
 {
-  "generatedAt": "2026-12-03T16:29:27.262Z",
+  "generatedAt": "2026-12-03T16:43:21.203Z",
   "recentPayments": [
+    {
+      "player": "scientistalt12",
+      "edition": "java",
+      "items": [
+        "Relic Key"
+      ],
+      "at": 1796316192502
+    },
     {
       "player": "pandaforlifee",
       "edition": "java",
@@ -40,14 +48,6 @@
         "12× Relic Key"
       ],
       "at": 1796085719121
-    },
-    {
-      "player": "Chrisma",
-      "edition": "java",
-      "items": [
-        "VIP → MVP"
-      ],
-      "at": 1796057741381
     }
   ],
   "topCustomer": {
@@ -56,15 +56,15 @@
   },
   "goal": {
     "title": "Monthly server costs",
-    "percent": 33
+    "percent": 35
   },
   "server": {
     "online": true,
-    "players": 16,
+    "players": 18,
     "max": 100
   },
   "players": {
-    "online": 16,
+    "online": 18,
     "max": 100
   }
 }
