@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T16:47:21.669Z",
+  "generatedAt": "2026-12-03T19:25:09.208Z",
   "store": {
     "name": "Finality SMP",
     "tagline": "Welcome to the official Finality SMP store.",
@@ -82,13 +82,6 @@
       "description": "Right-click to open. Every box shows exactly what it can contain.",
       "image": "assets/img/starter-kit.webp",
       "guiIcon": "CHEST"
-    },
-    {
-      "id": "unbans-revives",
-      "name": "Unbans",
-      "description": "",
-      "image": "assets/img/revive.webp",
-      "guiIcon": "TOTEM_OF_UNDYING"
     },
     {
       "id": "classes",
@@ -891,33 +884,6 @@
         "monthly": null
       },
       "regularPrice": 2500,
-      "regularCompareAtPrice": null
-    },
-    {
-      "id": "unban",
-      "name": "Unban",
-      "categoryId": "unbans-revives",
-      "description": "Lifts a standard ban. Doesn't apply to bans for chargebacks or exploits.",
-      "body": "Lifts a standard ban. Doesn't apply to bans for chargebacks or exploits.",
-      "image": "assets/img/unban.webp",
-      "kind": "standard",
-      "badge": "",
-      "giftable": false,
-      "upgradeFrom": null,
-      "upgradeFromName": null,
-      "upgradeTier": null,
-      "maxQty": 25,
-      "price": 1350,
-      "compareAtPrice": 3000,
-      "monthlyPrice": null,
-      "contentsTitle": "",
-      "contents": [],
-      "guiIcon": "IRON_BARS",
-      "links": {
-        "once": "https://buy.stripe.com/14AdRafuT468374cbW9AA0I",
-        "monthly": null
-      },
-      "regularPrice": 3000,
       "regularCompareAtPrice": null
     },
     {
