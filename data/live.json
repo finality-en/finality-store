@@ -1,6 +1,14 @@
 {
-  "generatedAt": "2026-12-02T23:54:44.304Z",
+  "generatedAt": "2026-12-03T00:05:30.793Z",
   "recentPayments": [
+    {
+      "player": "SirRolex",
+      "edition": "java",
+      "items": [
+        "12× Relic Key"
+      ],
+      "at": 1796256313979
+    },
     {
       "player": "BladeeMC",
       "edition": "java",
@@ -40,14 +48,6 @@
         "VIP Rank"
       ],
       "at": 1795989724873
-    },
-    {
-      "player": "starsmcc",
-      "edition": "java",
-      "items": [
-        "Santa Hat"
-      ],
-      "at": 1795970590751
     }
   ],
   "topCustomer": {
@@ -56,7 +56,7 @@
   },
   "goal": {
     "title": "Monthly server costs",
-    "percent": 16
+    "percent": 29
   },
   "server": {
     "online": true,
