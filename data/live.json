@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T00:10:05.408Z",
+  "generatedAt": "2026-12-04T00:20:17.402Z",
   "recentPayments": [
     {
       "player": "jorisverb",
@@ -60,11 +60,11 @@
   },
   "server": {
     "online": true,
-    "players": 9,
+    "players": 12,
     "max": 100
   },
   "players": {
-    "online": 9,
+    "online": 12,
     "max": 100
   }
 }
