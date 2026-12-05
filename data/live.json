@@ -1,6 +1,14 @@
 {
-  "generatedAt": "2026-12-05T08:40:00.194Z",
+  "generatedAt": "2026-12-05T08:51:12.373Z",
   "recentPayments": [
+    {
+      "player": "Mecrite",
+      "edition": "java",
+      "items": [
+        "MVP → Finality"
+      ],
+      "at": 1796460652885
+    },
     {
       "player": "jorisverb",
       "edition": "java",
@@ -40,14 +48,6 @@
         "Finality Key"
       ],
       "at": 1796172457430
-    },
-    {
-      "player": "SirRolex",
-      "edition": "java",
-      "items": [
-        "3× Relic Key"
-      ],
-      "at": 1796085963476
     }
   ],
   "topCustomer": {
@@ -56,7 +56,7 @@
   },
   "goal": {
     "title": "Monthly server costs",
-    "percent": 44
+    "percent": 48
   },
   "server": {
     "online": true,
