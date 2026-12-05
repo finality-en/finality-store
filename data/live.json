@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T13:39:47.652Z",
+  "generatedAt": "2026-12-05T14:00:07.203Z",
   "recentPayments": [
     {
       "player": "scientistalt12",
@@ -60,11 +60,11 @@
   },
   "server": {
     "online": true,
-    "players": 27,
+    "players": 32,
     "max": 100
   },
   "players": {
-    "online": 27,
+    "online": 32,
     "max": 100
   }
 }
