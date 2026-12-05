@@ -1,6 +1,14 @@
 {
-  "generatedAt": "2026-12-05T09:11:33.213Z",
+  "generatedAt": "2026-12-05T09:15:04.647Z",
   "recentPayments": [
+    {
+      "player": "scientistalt12",
+      "edition": "java",
+      "items": [
+        "Relic Key"
+      ],
+      "at": 1796462086420
+    },
     {
       "player": "Mecrite",
       "edition": "java",
@@ -40,14 +48,6 @@
         "12× Relic Key"
       ],
       "at": 1796256313979
-    },
-    {
-      "player": "BladeeMC",
-      "edition": "java",
-      "items": [
-        "Finality Key"
-      ],
-      "at": 1796172457430
     }
   ],
   "topCustomer": {
@@ -56,7 +56,7 @@
   },
   "goal": {
     "title": "Monthly server costs",
-    "percent": 48
+    "percent": 50
   },
   "server": {
     "online": true,
