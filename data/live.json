@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T08:51:12.373Z",
+  "generatedAt": "2026-12-05T09:11:33.213Z",
   "recentPayments": [
     {
       "player": "Mecrite",
@@ -60,11 +60,11 @@
   },
   "server": {
     "online": true,
-    "players": 5,
+    "players": 6,
     "max": 100
   },
   "players": {
-    "online": 5,
+    "online": 6,
     "max": 100
   }
 }
