@@ -1,6 +1,14 @@
 {
-  "generatedAt": "2026-12-06T18:12:38.978Z",
+  "generatedAt": "2026-12-06T18:25:35.030Z",
   "recentPayments": [
+    {
+      "player": "GodlyFisher",
+      "edition": "java",
+      "items": [
+        "Key Bundle"
+      ],
+      "at": 1796581515655
+    },
     {
       "player": "GodlyFisher",
       "edition": "java",
@@ -40,14 +48,6 @@
         "MVP → Finality"
       ],
       "at": 1796460652885
-    },
-    {
-      "player": "jorisverb",
-      "edition": "java",
-      "items": [
-        "Finality Rank"
-      ],
-      "at": 1796322200158
     }
   ],
   "topCustomer": {
@@ -56,15 +56,15 @@
   },
   "goal": {
     "title": "Monthly server costs",
-    "percent": 66
+    "percent": 70
   },
   "server": {
     "online": true,
-    "players": 21,
+    "players": 15,
     "max": 100
   },
   "players": {
-    "online": 21,
+    "online": 15,
     "max": 100
   }
 }
