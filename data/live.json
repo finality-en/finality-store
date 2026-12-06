@@ -1,6 +1,15 @@
 {
-  "generatedAt": "2026-12-06T23:20:34.566Z",
+  "generatedAt": "2026-12-06T23:27:33.972Z",
   "recentPayments": [
+    {
+      "player": "SirRolex",
+      "edition": "java",
+      "items": [
+        "5× Kill Effect Lootbox",
+        "Frostbite Bundle"
+      ],
+      "at": 1796599629795
+    },
     {
       "player": "SirRolex",
       "edition": "java",
@@ -40,14 +49,6 @@
         "MVP Rank"
       ],
       "at": 1796489043037
-    },
-    {
-      "player": "scientistalt12",
-      "edition": "java",
-      "items": [
-        "Relic Key"
-      ],
-      "at": 1796462086420
     }
   ],
   "topCustomer": {
@@ -56,15 +57,15 @@
   },
   "goal": {
     "title": "Monthly server costs",
-    "percent": 82
+    "percent": 85
   },
   "server": {
     "online": true,
-    "players": 11,
+    "players": 8,
     "max": 100
   },
   "players": {
-    "online": 11,
+    "online": 8,
     "max": 100
   }
 }
