@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T16:10:35.443Z",
+  "generatedAt": "2026-12-06T16:30:54.995Z",
   "recentPayments": [
     {
       "player": "GodlyFisher",
@@ -60,11 +60,11 @@
   },
   "server": {
     "online": true,
-    "players": 22,
+    "players": 17,
     "max": 100
   },
   "players": {
-    "online": 22,
+    "online": 17,
     "max": 100
   }
 }
