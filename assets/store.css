@@ -476,17 +476,14 @@ body.landing .hero-inner { grid-template-columns: minmax(0, 620px); justify-cont
 .picker-bg i { transform: translateZ(0); }
 .snow { will-change: contents; }
 
-/* parallax: --px / --py go from -1 to 1 with the mouse (set by store.js; 0 = no movement) */
+/* parallax on the server cards only: --px / --py go from -1 to 1 with the mouse (set by store.js; 0 = no movement) */
 :root { --px: 0; --py: 0; }
-.banner { translate: calc(var(--px) * 14px) calc(var(--py) * 9px); }
-.hero-block { translate: calc(var(--px) * 8px) calc(var(--py) * 6px); }
-.picker-bg { translate: calc(var(--px) * -42px) calc(var(--py) * -26px); width: calc(100vw + 120px); } /* wider than the screen so its edges never show while it drifts */
-/* the server cards: drift and tilt towards the mouse, like they're floating */
-.picker-grid { translate: calc(var(--px) * 12px) calc(var(--py) * 8px); transform: perspective(1400px) rotateY(calc(var(--px) * 4deg)) rotateX(calc(var(--py) * -3deg)); transform-style: preserve-3d; }
-.ip-pill, .steps, .picker h2 { translate: calc(var(--px) * 5px) calc(var(--py) * 3px); }
-.trust, .community, .picker-foot { translate: calc(var(--px) * -5px) calc(var(--py) * -3px); }
-/* inside a store */
-.layout .content { translate: calc(var(--px) * -6px) calc(var(--py) * -4px); }
-.pkg-grid { transform: perspective(1600px) rotateY(calc(var(--px) * 1.5deg)) rotateX(calc(var(--py) * -1deg)); }
-.sidebar { translate: calc(var(--px) * 6px) calc(var(--py) * 4px); }
-html:has(body.landing) { overflow-x: clip; }
+.picker-grid { translate: calc(var(--px) * 10px) calc(var(--py) * 6px); transform: perspective(1400px) rotateY(calc(var(--px) * 3deg)) rotateX(calc(var(--py) * -2deg)); }
+
+/* card tilt (store.js drives the movement; this is the light catching the card) */
+html.tilt-on .realm-card { position: relative; will-change: transform; }
+html.tilt-on .realm-card:hover, html.tilt-on .realm-card:focus-visible { animation: none; }
+.realm-shine { position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit; opacity: var(--shine, 0);
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(255, 255, 255, .34), rgba(255, 255, 255, .08) 28%, transparent 58%),
+              linear-gradient(115deg, transparent calc(var(--mx, 50%) - 22%), rgba(255, 255, 255, .10) var(--mx, 50%), transparent calc(var(--mx, 50%) + 22%));
+  mix-blend-mode: soft-light; }

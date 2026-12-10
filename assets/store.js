@@ -357,7 +357,7 @@
       if (goal) requestAnimationFrame(() => { const f = wrap.querySelector('.landing-goal'); if (f) f.style.width = `${Math.min(100, goal.percent)}%`; });
     }
     if (discord) wrap.append(el('div', { class: 'picker-foot' }, el('a', { class: 'btn discord-btn', href: discord, target: '_blank', rel: 'noopener' }, discordIcon(), 'Join our Discord')));
-    setTimeout(tickCountdowns, 0);
+    setTimeout(() => { tickCountdowns(); wrap.querySelectorAll('.realm-card').forEach(cardTilt); }, 0);
     return wrap;
   }
   function refreshLandingCounts() {
@@ -828,6 +828,39 @@
     // a few at a time, so it never competes with what you're looking at
     const next = () => { const u = list.shift(); if (!u) return; const img = new Image(); img.decoding = 'async'; img.onload = img.onerror = next; img.src = u; };
     for (let i = 0; i < 4; i++) next();
+  }
+
+  // ---------- 3D tilt for the server cards (mouse only, off with reduced motion) ----------
+  // While the mouse is over a card it lifts, floats, turns towards the pointer and catches the light.
+  // Everything eases, so it glides in and settles back gently when the mouse leaves.
+  const fancyMotion = () => matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function cardTilt(card) {
+    if (!fancyMotion() || card.dataset.tilt) return;
+    card.dataset.tilt = '1';
+    document.documentElement.classList.add('tilt-on');
+    card.append(el('span', { class: 'realm-shine', 'aria-hidden': 'true' }));
+    let tx = 0, ty = 0, x = 0, y = 0, hov = 0, h = 0, raf = 0;
+    const t0 = performance.now();
+    const go = () => { if (!raf) raf = requestAnimationFrame(step); };
+    card.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const r = card.getBoundingClientRect();
+      const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+      tx = fx * 2 - 1; ty = fy * 2 - 1; hov = 1;
+      card.style.setProperty('--mx', `${(fx * 100).toFixed(1)}%`); card.style.setProperty('--my', `${(fy * 100).toFixed(1)}%`);
+      go();
+    }, { passive: true });
+    card.addEventListener('pointerleave', () => { tx = 0; ty = 0; hov = 0; go(); });
+    function step(now) {
+      raf = 0;
+      x += (tx - x) * .09; y += (ty - y) * .09; h += (hov - h) * .07;
+      const bob = Math.sin((now - t0) / 650) * 3 * h;
+      card.style.transform = `perspective(900px) translateY(${(-12 * h + bob).toFixed(2)}px) rotateX(${(-y * 10 * h).toFixed(2)}deg) rotateY(${(x * 13 * h).toFixed(2)}deg) scale(${(1 + .025 * h).toFixed(4)})`;
+      card.style.setProperty('--shine', h.toFixed(3));
+      card.style.boxShadow = `${(-x * 22 * h).toFixed(1)}px ${(14 + 26 * h - y * 12 * h).toFixed(1)}px ${(30 + 40 * h).toFixed(0)}px rgba(0, 0, 0, ${(.3 + .25 * h).toFixed(2)}), 0 0 ${(46 * h).toFixed(0)}px color-mix(in srgb, var(--realm) ${(34 * h).toFixed(0)}%, transparent)`;
+      if (hov || h > .002 || Math.abs(x) > .002 || Math.abs(y) > .002) raf = requestAnimationFrame(step);
+      else { card.style.transform = ''; card.style.boxShadow = ''; card.style.setProperty('--shine', '0'); }
+    }
   }
 
   // ---------- gentle parallax (mouse only, off with reduced motion) ----------
