@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T18:00:32.062Z",
+  "generatedAt": "2026-12-10T18:17:55.317Z",
   "store": {
     "name": "Finality SMP",
     "tagline": "Welcome to the official Finality SMP store.",
@@ -45,14 +45,16 @@
         "name": "SpearMace SMP",
         "blurb": "Custom classes, KOTH and custom items.",
         "accent": "#ff6a45",
-        "image": ""
+        "image": "",
+        "launchAt": null
       },
       {
         "id": "diamond",
         "name": "Diamond SMP",
         "blurb": "A fresh survival world.",
         "accent": "#5cd3ff",
-        "image": ""
+        "image": "",
+        "launchAt": "2026-12-19T00:00:00Z"
       }
     ]
   },

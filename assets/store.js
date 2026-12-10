@@ -237,6 +237,14 @@
 
   // ---------- server picker (the first page) ----------
   const realmPlayers = id => S.live?.realms?.[id]?.players;
+  function discordIcon() {
+    const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), path = document.createElementNS(ns, 'path');
+    for (const [k, v] of [['viewBox', '0 0 24 24'], ['width', '20'], ['height', '20'], ['aria-hidden', 'true']]) svg.setAttribute(k, v);
+    path.setAttribute('fill', 'currentColor');
+    path.setAttribute('d', 'M19.6 5.6A16 16 0 0015.7 4.4l-.5 1a14.6 14.6 0 00-6.4 0l-.5-1a16 16 0 00-3.9 1.2C1.9 9.4 1.2 13.1 1.5 16.7a16 16 0 004.8 2.4l1-1.6a10 10 0 01-1.6-.8l.4-.3a11.4 11.4 0 009.8 0l.4.3c-.5.3-1 .6-1.6.8l1 1.6a16 16 0 004.8-2.4c.4-4.2-.7-7.9-2.9-11.1zM8.5 14.5c-1 0-1.7-.9-1.7-2s.8-2 1.7-2 1.8.9 1.7 2c0 1.1-.8 2-1.7 2zm7 0c-1 0-1.7-.9-1.7-2s.8-2 1.7-2 1.8.9 1.7 2c0 1.1-.7 2-1.7 2z');
+    svg.append(path);
+    return svg;
+  }
   function landingView() {
     const st = S.full.store;
     const wrap = el('section', { class: 'picker', 'aria-labelledby': 'picker-title' },
@@ -246,24 +254,33 @@
       const n = realmPlayers(r.id);
       const art = safeImg(r.image) || (/^[a-z0-9-]+$/.test(r.id) ? `assets/img/realm-${r.id}.webp` : '');
       const mark = () => el('span', { class: 'realm-mark', 'aria-hidden': 'true', text: r.name.replace(/\s*SMP$/i, '') });
+      const launch = r.launchAt && Date.parse(r.launchAt) > Date.now() ? new Date(r.launchAt) : null;
       const card = el('a', { class: 'realm-card', href: `#/${r.id}` },
         el('div', { class: 'realm-art' }, art ? el('img', { src: art, alt: '', loading: 'eager', onerror: e => e.target.replaceWith(mark()) }) : mark()),
         el('div', { class: 'realm-body' },
-          el('div', { class: 'realm-top' }, el('h3', { text: r.name }),
-            el('span', { class: 'tag live', 'data-realm-count': r.id, hidden: n == null }, el('span', { class: 'dot' }), el('span', { text: n == null ? '' : `${n} online` }))),
-          r.blurb ? el('p', { class: 'muted', text: r.blurb }) : null,
-          el('p', { class: 'realm-join', text: `Join ${st.serverIp || 'the server'} and pick ${r.name} in the hub.` }),
+          el('h3', { text: r.name }),
+          launch
+            ? el('p', { class: 'realm-launch', text: `Opens ${launch.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/London' })}` })
+            : el('p', { class: 'realm-online', 'data-realm-count': r.id, hidden: n == null }, el('span', { class: 'dot' }), el('span', { text: n == null ? '' : `${n} playing now` })),
+          r.blurb ? el('p', { class: 'realm-blurb', text: r.blurb }) : null,
           el('span', { class: 'btn block lg', text: `Shop ${r.name}` })));
       if (/^#[0-9a-f]{6}$/i.test(r.accent || '')) card.style.setProperty('--realm', r.accent); // CSSOM, allowed by the CSP
       grid.append(card);
     }
     wrap.append(grid);
+    const discord = /^https:\/\//.test(st.discordUrl || '') ? st.discordUrl : null;
+    wrap.append(el('div', { class: 'picker-foot' },
+      el('p', { class: 'muted', text: `Both servers: ${st.serverIp || 'finalitymc.org'}. Join, then pick your server in the hub.` }),
+      discord ? el('a', { class: 'btn discord-btn', href: discord, target: '_blank', rel: 'noopener' },
+        discordIcon(), 'Join our Discord') : null,
+      ...realmList().filter(r => r.launchAt && Date.parse(r.launchAt) > Date.now()).map(r => el('p', { class: 'muted',
+        text: `${r.name} opens ${new Date(r.launchAt).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/London' })}. Check the Discord for more information.` }))));
     return wrap;
   }
   function refreshLandingCounts() {
     document.querySelectorAll('[data-realm-count]').forEach(t => {
       const n = realmPlayers(t.dataset.realmCount);
-      t.hidden = n == null; if (n != null) t.lastChild.textContent = `${n} online`;
+      t.hidden = n == null; if (n != null) t.lastChild.textContent = `${n} playing now`;
     });
   }
   // Server switch in the account bar, inside a store.
