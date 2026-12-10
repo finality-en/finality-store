@@ -261,7 +261,7 @@
           el('h3', { text: r.name }),
           launch
             ? el('p', { class: 'realm-launch', text: `Opens ${launch.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/London' })}` })
-            : el('p', { class: 'realm-online', 'data-realm-count': r.id, hidden: n == null }, el('span', { class: 'dot' }), el('span', { text: n == null ? '' : `${n} playing now` })),
+            : el('p', { class: 'realm-online', 'data-realm-count': r.id, hidden: n == null }, el('span', { class: 'dot' }), el('span', { text: n == null ? '' : `${n} online` })),
           r.blurb ? el('p', { class: 'realm-blurb', text: r.blurb }) : null,
           el('span', { class: 'btn block lg', text: `Shop ${r.name}` })));
       if (/^#[0-9a-f]{6}$/i.test(r.accent || '')) card.style.setProperty('--realm', r.accent); // CSSOM, allowed by the CSP
@@ -270,7 +270,6 @@
     wrap.append(grid);
     const discord = /^https:\/\//.test(st.discordUrl || '') ? st.discordUrl : null;
     wrap.append(el('div', { class: 'picker-foot' },
-      el('p', { class: 'muted', text: `Both servers: ${st.serverIp || 'finalitymc.org'}. Join, then pick your server in the hub.` }),
       discord ? el('a', { class: 'btn discord-btn', href: discord, target: '_blank', rel: 'noopener' },
         discordIcon(), 'Join our Discord') : null,
       ...realmList().filter(r => r.launchAt && Date.parse(r.launchAt) > Date.now()).map(r => el('p', { class: 'muted',
@@ -280,7 +279,7 @@
   function refreshLandingCounts() {
     document.querySelectorAll('[data-realm-count]').forEach(t => {
       const n = realmPlayers(t.dataset.realmCount);
-      t.hidden = n == null; if (n != null) t.lastChild.textContent = `${n} playing now`;
+      t.hidden = n == null; if (n != null) t.lastChild.textContent = `${n} online`;
     });
   }
   // Server switch in the account bar, inside a store.

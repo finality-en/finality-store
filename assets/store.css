@@ -375,24 +375,23 @@ body.landing .layout { grid-template-columns: minmax(0, 1fr); padding-top: 8px; 
 .picker { position: relative; z-index: 2; margin-top: -18px; }
 .picker h2 { text-align: center; font-size: 24px; margin: 0 0 20px; }
 .picker-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; max-width: 1040px; margin: 0 auto; }
-.realm-card { --realm: var(--ice); display: flex; flex-direction: column; overflow: hidden; border-radius: var(--r-lg); background: var(--panel); border: 1px solid var(--line); color: var(--snow); text-align: center; transition: border-color .2s, box-shadow .2s; }
-.realm-card:hover { text-decoration: none; border-color: var(--line-2); box-shadow: 0 16px 36px rgba(0, 0, 0, .45); animation: realm-float 2.8s ease-in-out infinite; }
-.realm-card:focus-visible { animation: realm-float 2.8s ease-in-out infinite; }
-.realm-card:active { animation: none; transform: translateY(-2px); }
-@keyframes realm-float { 0%, 100% { transform: translateY(-5px); } 50% { transform: translateY(-11px); } }
-.realm-art { aspect-ratio: 13 / 8; overflow: hidden; background: var(--night-2); display: grid; place-items: center; }
+.realm-card { --realm: var(--ice); display: flex; flex-direction: column; overflow: hidden; border-radius: 22px; background: var(--panel); border: 1px solid color-mix(in srgb, var(--realm) 45%, transparent); color: var(--snow); text-align: center; box-shadow: var(--shadow); transition: box-shadow .18s, border-color .18s; }
+.realm-card:hover { text-decoration: none; border-color: var(--realm); box-shadow: 0 22px 50px color-mix(in srgb, var(--realm) 30%, transparent); animation: realm-float 2.6s ease-in-out infinite; }
+.realm-card:focus-visible { animation: realm-float 2.6s ease-in-out infinite; }
+.realm-card:active { animation: none; transform: translateY(-2px) scale(.99); }
+@keyframes realm-float { 0%, 100% { transform: translateY(-6px) rotate(0deg); } 50% { transform: translateY(-12px) rotate(-.4deg); } }
+.realm-art { position: relative; overflow: hidden; aspect-ratio: 13 / 8; display: grid; place-items: center; background: radial-gradient(120% 100% at 50% 0%, color-mix(in srgb, var(--realm) 42%, var(--panel-2)), var(--night-2)); border-bottom: 1px solid var(--line); }
 .realm-art img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
-.realm-card:hover .realm-art img { transform: scale(1.03); }
-.realm-mark { font-size: clamp(28px, 5vw, 44px); font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
-.realm-body { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 20px 22px 22px; }
-.realm-body h3 { margin: 0; width: 100%; text-align: center; font-size: 24px; font-weight: 800; letter-spacing: -.01em; }
-.realm-online, .realm-launch { margin: 0; display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 700; }
-.realm-online { color: #86efac; }
-.realm-online .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pine); }
-.realm-launch { color: var(--gold); }
-.realm-blurb { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
-.realm-card .btn { margin-top: 12px; width: 100%; background: var(--realm); color: #071019; }
-.realm-card:hover .btn { filter: brightness(1.08); }
+.realm-card:hover .realm-art img { transform: scale(1.04); }
+.realm-mark { font-size: clamp(30px, 5vw, 48px); font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #fff; text-shadow: 0 4px 24px color-mix(in srgb, var(--realm) 70%, transparent); }
+.realm-body { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 20px 22px 22px; }
+.realm-body h3 { margin: 0; width: 100%; text-align: center; font-size: 24px; font-weight: 800; }
+.realm-online, .realm-launch { margin: 0; display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800; }
+.realm-online { background: var(--pine); color: #04210f; }
+.realm-online .dot { width: 7px; height: 7px; border-radius: 50%; background: #04210f; }
+.realm-launch { background: var(--gold); color: #3a2800; }
+.realm-blurb { margin: 0; color: var(--muted); font-size: 14px; }
+.realm-card .btn { margin-top: 6px; width: 100%; background: var(--realm); color: #071019; }
 .picker-foot { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 26px auto 0; text-align: center; }
 .picker-foot p { margin: 0; font-size: 14px; }
 .discord-btn { background: #5865f2; color: #fff; min-height: 48px; padding: 0 22px; font-size: 15px; }
