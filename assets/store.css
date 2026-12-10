@@ -463,3 +463,10 @@ body.landing .hero-inner { grid-template-columns: minmax(0, 620px); justify-cont
 .realm-card .realm-blurb + .btn, .realm-card .count + .btn { margin-top: auto; }
 .realm-body > :last-child { margin-top: auto; }
 .community { align-items: start; }
+/* floaty hover: a slow, eased lift (translate) plus a gentle bob that starts from rest, so nothing jumps */
+.realm-card { translate: 0 0; transition: translate .7s cubic-bezier(.22, 1, .36, 1), box-shadow .7s ease, border-color .5s ease; }
+.realm-card:hover, .realm-card:focus-visible { translate: 0 -10px; animation: realm-bob 3.6s ease-in-out .5s infinite; }
+.realm-card:active { animation: none; translate: 0 -6px; transform: none; }
+@keyframes realm-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.realm-art img { transition: transform 1.2s cubic-bezier(.22, 1, .36, 1); }
+@media (prefers-reduced-motion: reduce) { .realm-card, .realm-card:hover, .realm-card:focus-visible { translate: none; animation: none; transition: none; } }
