@@ -855,7 +855,7 @@
       raf = 0;
       x += (tx - x) * .09; y += (ty - y) * .09; h += (hov - h) * .07;
       const bob = Math.sin((now - t0) / 700) * 2 * h;
-      card.style.transform = `perspective(1000px) translateY(${(-9 * h + bob).toFixed(2)}px) rotateX(${(-y * 6.5 * h).toFixed(2)}deg) rotateY(${(x * 9 * h).toFixed(2)}deg) scale(${(1 + .018 * h).toFixed(4)})`;
+      card.style.transform = `perspective(1000px) translateY(${(-9 * h + bob).toFixed(2)}px) rotateX(${(-y * 3.5 * h).toFixed(2)}deg) rotateY(${(x * 9 * h).toFixed(2)}deg) scale(${(1 + .018 * h).toFixed(4)})`;
       card.style.setProperty('--shine', h.toFixed(3));
       card.style.boxShadow = `${(-x * 14 * h).toFixed(1)}px ${(14 + 20 * h - y * 8 * h).toFixed(1)}px ${(30 + 40 * h).toFixed(0)}px rgba(0, 0, 0, ${(.3 + .25 * h).toFixed(2)}), 0 0 ${(46 * h).toFixed(0)}px color-mix(in srgb, var(--realm) ${(34 * h).toFixed(0)}%, transparent)`;
       if (hov || h > .002 || Math.abs(x) > .002 || Math.abs(y) > .002) raf = requestAnimationFrame(step);
