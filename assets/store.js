@@ -252,10 +252,53 @@
     svg.append(path);
     return svg;
   }
+  // ---------- countdown (Diamond opening) ----------
+  let countTimer = null;
+  function countdownParts(t) {
+    const left = Math.max(0, t - Date.now());
+    return [['days', Math.floor(left / 864e5)], ['hrs', Math.floor(left / 36e5) % 24], ['min', Math.floor(left / 6e4) % 60], ['sec', Math.floor(left / 1e3) % 60]];
+  }
+  function countdown(t) {
+    const box = el('div', { class: 'count', role: 'timer', 'aria-label': `Opens ${ukDate(t)}` },
+      countdownParts(t).map(([k, v]) => el('span', {}, el('b', { 'data-k': k, text: k === 'days' ? String(v) : String(v).padStart(2, '0') }), el('small', { text: k }))));
+    return box;
+  }
+  function tickCountdowns() {
+    clearInterval(countTimer);
+    countTimer = setInterval(() => {
+      const boxes = document.querySelectorAll('[data-count-to]');
+      if (!boxes.length) { clearInterval(countTimer); return; }
+      for (const box of boxes) {
+        const t = Number(box.dataset.countTo);
+        if (Date.now() >= t) { clearInterval(countTimer); render(); return; } // opened: unlock the card
+        for (const [k, v] of countdownParts(t)) { const b = box.querySelector(`[data-k="${k}"]`); if (b) b.textContent = k === 'days' ? String(v) : String(v).padStart(2, '0'); }
+      }
+    }, 1000);
+  }
+
+  // ---------- server picker (the first page) ----------
+  const ICONS = {
+    bolt: 'M13 2L3 14h9l-1 8 10-12h-9l1-8z', lock: 'M5 11h14v11H5zM7 11V7a5 5 0 0110 0v4', star: 'M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z', chat: 'M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z',
+  };
+  function icon(name) {
+    const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), path = document.createElementNS(ns, 'path');
+    for (const [k, v] of [['viewBox', '0 0 24 24'], ['fill', 'none'], ['stroke', 'currentColor'], ['stroke-width', '2'], ['stroke-linejoin', 'round'], ['aria-hidden', 'true']]) svg.setAttribute(k, v);
+    path.setAttribute('d', ICONS[name]); svg.append(path); return svg;
+  }
   function landingView() {
-    const st = S.full.store;
+    const st = S.full.store, l = S.live || {};
+    const discord = /^https:\/\//.test(st.discordUrl || '') ? st.discordUrl : null;
+    const total = l.server?.online ? l.server.players : null;
     const wrap = el('section', { class: 'picker', 'aria-labelledby': 'picker-title' },
-      el('h2', { id: 'picker-title', text: 'Which server are you shopping for?' }));
+      el('h2', { id: 'picker-title', text: 'Which server are you shopping for?' }),
+      el('button', { class: 'ip-pill', type: 'button', onclick: async () => { try { await navigator.clipboard.writeText(st.serverIp || 'finalitymc.org'); toast('Server IP copied'); } catch { toast(st.serverIp || 'finalitymc.org'); } } },
+        el('span', { class: 'dot', hidden: total == null }), el('b', { text: st.serverIp || 'finalitymc.org' }),
+        el('span', { class: 'ip-count', 'data-total-count': '', hidden: total == null, text: total == null ? '' : `· ${total} playing` }),
+        el('span', { class: 'ip-copy', text: 'Copy IP' })),
+      el('ol', { class: 'steps' },
+        el('li', {}, el('b', { text: '1' }), 'Pick a server'),
+        el('li', {}, el('b', { text: '2' }), 'Log in with your username'),
+        el('li', {}, el('b', { text: '3' }), 'Items arrive in game')));
     // backdrop: each server's picture, heavily blurred, on its side of the page
     const bg = el('div', { class: 'picker-bg', 'aria-hidden': 'true' });
     realmList().slice(0, 2).forEach((r, i) => {
@@ -271,31 +314,52 @@
       const n = realmPlayers(r.id);
       const art = safeImg(r.image) || (/^[a-z0-9-]+$/.test(r.id) ? `assets/img/realm-${r.id}.webp` : '');
       const mark = () => el('span', { class: 'realm-mark', 'aria-hidden': 'true', text: r.name.replace(/\s*SMP$/i, '') });
-      const launch = r.launchAt && Date.parse(r.launchAt) > Date.now() ? new Date(r.launchAt) : null;
       const closed = opensLater(r);
+      const opens = closed ? Date.parse(r.storeOpensAt) : null;
       const card = el(closed ? 'div' : 'a', { class: closed ? 'realm-card closed' : 'realm-card', href: closed ? null : `#/${r.id}`, 'aria-disabled': closed ? 'true' : null },
         el('div', { class: 'realm-art' }, art ? el('img', { src: art, alt: '', loading: 'eager', onerror: e => e.target.replaceWith(mark()) }) : mark()),
         el('div', { class: 'realm-body' },
           el('h3', { text: r.name }),
-          launch
-            ? el('p', { class: 'realm-launch', text: `Opens ${launch.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/London' })}` })
+          closed
+            ? el('p', { class: 'realm-launch', text: `Opens ${ukDate(opens)}` })
             : el('p', { class: 'realm-online', 'data-realm-count': r.id, hidden: n == null }, el('span', { class: 'dot' }), el('span', { text: n == null ? '' : `${n} online` })),
-          r.blurb ? el('p', { class: 'realm-blurb', text: r.blurb }) : null,
-          closed ? el('span', { class: 'btn block lg', 'aria-disabled': 'true', text: `Store opens ${ukDate(r.storeOpensAt)}` })
+          closed ? null : (r.blurb ? el('p', { class: 'realm-blurb', text: r.blurb }) : null),
+          closed ? el('p', { class: 'realm-blurb', text: 'Server and store open in' }) : null,
+          closed ? countdown(opens) : null,
+          closed
+            ? (discord ? el('a', { class: 'btn block lg notify', href: discord, target: '_blank', rel: 'noopener', text: 'Get notified on Discord' }) : null)
             : el('span', { class: 'btn block lg', text: `Shop ${r.name}` })));
+      const cd = card.querySelector('.count'); if (cd) cd.dataset.countTo = String(opens);
       if (/^#[0-9a-f]{6}$/i.test(r.accent || '')) card.style.setProperty('--realm', r.accent); // CSSOM, allowed by the CSP
       grid.append(card);
     }
     wrap.append(grid);
-    const discord = /^https:\/\//.test(st.discordUrl || '') ? st.discordUrl : null;
-    wrap.append(el('div', { class: 'picker-foot' },
-      discord ? el('a', { class: 'btn discord-btn', href: discord, target: '_blank', rel: 'noopener' },
-        discordIcon(), 'Join our Discord') : null,
-      ...realmList().filter(r => r.launchAt && Date.parse(r.launchAt) > Date.now()).map(r => el('p', { class: 'muted',
-        text: `${r.name} opens ${new Date(r.launchAt).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/London' })}. Check the Discord for more information.` }))));
+    // why people can trust the store
+    wrap.append(el('div', { class: 'trust' },
+      [['bolt', 'Instant delivery', 'Usually within a minute'], ['lock', 'Secure checkout', 'Payments by Stripe'], ['star', 'Ranks everywhere', 'One rank, every server'], ['chat', 'Real support', 'Ticket on Discord']]
+        .map(([ic, t, d]) => el('div', {}, icon(ic), el('span', {}, el('b', { text: t }), d)))));
+    // community: recent purchases, monthly goal (percent only), top supporter
+    const recent = (l.recentPayments || []).slice(0, 4), goal = l.goal, top = l.topCustomer;
+    if (recent.length || goal || top) {
+      wrap.append(el('div', { class: 'community' },
+        recent.length ? el('div', { class: 'c-box c-recent' }, el('h4', { text: 'Recent purchases' }),
+          el('ul', {}, recent.map(p => el('li', {}, el('img', { src: head(p.player, p.edition, 64), alt: '', loading: 'lazy', width: '32', height: '32' }),
+            el('div', {}, el('b', { text: p.player }), el('span', { text: `${p.items.join(', ')} · ${ago(p.at)}` })))))) : null,
+        goal ? el('div', { class: 'c-box' }, el('h4', { text: goal.title || 'Monthly server costs' }),
+          el('div', { class: 'goal-bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(goal.percent) }, el('i', { class: 'landing-goal' })),
+          el('p', { class: 'muted', text: goal.percent >= 100 ? '100% · goal reached this month. Thank you!' : `${goal.percent}% of this month's goal` })) : null,
+        top ? el('div', { class: 'c-box c-top' }, el('h4', { text: 'Top supporter' }),
+          el('div', { class: 'top' }, el('img', { src: head(top.player, top.edition, 112), alt: '', width: '56', height: '56' }),
+            el('div', {}, el('b', { text: top.player }), el('span', { class: 'muted', text: 'This month' })))) : null));
+      if (goal) requestAnimationFrame(() => { const f = wrap.querySelector('.landing-goal'); if (f) f.style.width = `${Math.min(100, goal.percent)}%`; });
+    }
+    if (discord) wrap.append(el('div', { class: 'picker-foot' }, el('a', { class: 'btn discord-btn', href: discord, target: '_blank', rel: 'noopener' }, discordIcon(), 'Join our Discord')));
+    setTimeout(tickCountdowns, 0);
     return wrap;
   }
   function refreshLandingCounts() {
+    const tot = document.querySelector('[data-total-count]');
+    if (tot && S.live?.server?.online) { tot.hidden = false; tot.textContent = `· ${S.live.server.players} playing`; tot.previousElementSibling.previousElementSibling.hidden = false; }
     document.querySelectorAll('[data-realm-count]').forEach(t => {
       const n = realmPlayers(t.dataset.realmCount);
       t.hidden = n == null; if (n != null) t.lastChild.textContent = `${n} online`;

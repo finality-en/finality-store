@@ -421,3 +421,45 @@ body.landing { overflow-x: hidden; }
   .picker h2 { font-size: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .realm-card, .realm-card:hover, .realm-card:focus-visible { transition: none; transform: none; animation: none; } .realm-card:hover .realm-art img { transform: none; } }
+
+/* ---------- picker page: header, IP pill, steps, countdown, trust, community ---------- */
+.brand .flake { color: var(--ice); margin-right: 2px; }
+body.landing .hero-block { display: none; }
+body.landing .hero-inner { grid-template-columns: minmax(0, 620px); justify-content: center; }
+.picker h2 { margin-bottom: 14px; }
+.ip-pill { display: flex; align-items: center; gap: 10px; margin: 0 auto 18px; padding: 6px 6px 6px 16px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(10, 21, 40, .85); color: var(--snow); font: inherit; font-weight: 700; cursor: pointer; backdrop-filter: blur(6px); transition: border-color .15s; }
+.ip-pill:hover { border-color: rgba(92, 211, 255, .6); }
+.ip-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pine); box-shadow: 0 0 0 3px rgba(47, 191, 106, .2); }
+.ip-pill .ip-count { color: var(--muted); font-weight: 600; }
+.ip-copy { background: var(--ice); color: var(--ice-ink); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 800; }
+.steps { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 30px; list-style: none; padding: 0; margin: 0 0 26px; color: #c3d2e7; font-size: 14px; font-weight: 600; }
+.steps li { display: flex; align-items: center; gap: 9px; }
+.steps b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--panel-3); color: var(--snow); font-size: 12.5px; box-shadow: inset 0 0 0 1px var(--line-2); }
+.count { display: flex; justify-content: center; gap: 8px; margin: 2px 0 4px; }
+.count span { min-width: 58px; padding: 7px 8px 6px; border-radius: 10px; background: var(--night-2); border: 1px solid color-mix(in srgb, var(--realm) 40%, transparent); }
+.count b { display: block; font-size: 22px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.count small { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; font-weight: 700; }
+.realm-card.closed .btn.notify { background: #5865f2; color: #fff; cursor: pointer; }
+.realm-card.closed .btn.notify:hover { background: #4752c4; text-decoration: none; }
+.trust { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; max-width: 1040px; margin: 26px auto 0; }
+.trust > div { display: flex; align-items: center; gap: 11px; padding: 13px 15px; border-radius: var(--r); background: rgba(10, 21, 40, .82); border: 1px solid var(--line); font-size: 13px; color: var(--muted); backdrop-filter: blur(6px); }
+.trust svg { flex: none; width: 22px; height: 22px; color: var(--ice); }
+.trust b { display: block; color: var(--snow); font-size: 14px; }
+.community { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 12px; max-width: 1040px; margin: 14px auto 0; }
+.c-box { padding: 16px 18px; border-radius: var(--r-lg); background: rgba(10, 21, 40, .82); border: 1px solid var(--line); backdrop-filter: blur(6px); }
+.c-box h4 { margin: 0 0 10px; font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; }
+.c-box .muted { margin: 8px 0 0; font-size: 13.5px; }
+.c-recent ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.c-recent li { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.c-recent img { width: 32px; height: 32px; border-radius: 7px; image-rendering: pixelated; background: var(--panel-2); flex: none; }
+.c-recent b { display: block; font-size: 14px; }
+.c-recent span { display: block; color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c-recent li > div { min-width: 0; }
+.c-top .top span { display: block; }
+@media (max-width: 900px) { .trust { grid-template-columns: repeat(2, minmax(0, 1fr)); } .community { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .trust { grid-template-columns: 1fr; } .steps { flex-direction: column; align-items: center; } .count span { min-width: 50px; } }
+.realm-body { flex: 1; }
+.realm-card .btn { margin-top: auto; }
+.realm-card .realm-blurb + .btn, .realm-card .count + .btn { margin-top: auto; }
+.realm-body > :last-child { margin-top: auto; }
+.community { align-items: start; }
