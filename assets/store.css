@@ -476,5 +476,16 @@ body.landing .hero-inner { grid-template-columns: minmax(0, 620px); justify-cont
 .picker-bg i { transform: translateZ(0); }
 .snow { will-change: contents; }
 
-/* cursor trail canvas: above everything, never catches clicks */
-.cursor-fx { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 2147483000; }
+/* custom cursor (mouse only). The normal cursor comes back over text boxes and inside pop-ups. */
+html.custom-cursor.cur-on, html.custom-cursor.cur-on * { cursor: none !important; }
+html.custom-cursor.cur-on input, html.custom-cursor.cur-on textarea, html.custom-cursor.cur-on [contenteditable] { cursor: text !important; }
+html.custom-cursor:has(dialog[open]), html.custom-cursor:has(dialog[open]) * { cursor: auto !important; }
+.cur-dot, .cur-ring { position: fixed; top: 0; left: 0; z-index: 2147483000; pointer-events: none; opacity: 0; will-change: transform; transition: opacity .2s; }
+html.cur-on .cur-dot, html.cur-on .cur-ring { opacity: 1; }
+html.cur-text .cur-dot, html.cur-text .cur-ring, html:has(dialog[open]) .cur-dot, html:has(dialog[open]) .cur-ring { opacity: 0; }
+.cur-dot::before, .cur-ring::before { content: ""; position: absolute; border-radius: 50%; transform: translate(-50%, -50%); }
+.cur-dot::before { width: 7px; height: 7px; background: #fff; box-shadow: 0 0 6px rgba(255, 255, 255, .6); transition: width .2s, height .2s; }
+.cur-ring::before { width: 30px; height: 30px; border: 1.5px solid color-mix(in srgb, var(--realm) 80%, #fff); opacity: .75; transition: width .3s cubic-bezier(.22, 1, .36, 1), height .3s cubic-bezier(.22, 1, .36, 1), background-color .3s, opacity .3s; }
+html.cur-hover .cur-ring::before { width: 46px; height: 46px; background: color-mix(in srgb, var(--realm) 14%, transparent); opacity: 1; }
+html.cur-hover .cur-dot::before { width: 5px; height: 5px; }
+html.cur-down .cur-ring::before { width: 24px; height: 24px; }
