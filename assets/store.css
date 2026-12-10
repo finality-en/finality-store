@@ -484,12 +484,12 @@ body.landing .hero-inner { grid-template-columns: minmax(0, 620px); justify-cont
 html.tilt-on .realm-card { position: relative; will-change: transform; }
 html.tilt-on .realm-card:hover, html.tilt-on .realm-card:focus-visible { animation: none; }
 .realm-shine { position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit; opacity: var(--shine, 0);
-  background: radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(255, 255, 255, .6), rgba(255, 255, 255, .16) 32%, transparent 62%),
-              linear-gradient(115deg, transparent calc(var(--mx, 50%) - 18%), rgba(255, 255, 255, .26) var(--mx, 50%), transparent calc(var(--mx, 50%) + 18%));
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(255, 255, 255, .5), rgba(255, 255, 255, .13) 31%, transparent 61%),
+              linear-gradient(115deg, transparent calc(var(--mx, 50%) - 18%), rgba(255, 255, 255, .2) var(--mx, 50%), transparent calc(var(--mx, 50%) + 18%));
   mix-blend-mode: soft-light; }
 /* a second, brighter glint on top: a small sharp highlight where the light hits */
 .realm-shine::after { content: ""; position: absolute; inset: 0; border-radius: inherit; mix-blend-mode: overlay;
-  background: radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(255, 255, 255, .35), transparent 22%); }
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(255, 255, 255, .2), transparent 22%); }
 /* very subtle whole-page drift with the mouse (the cards keep their own tilt) */
 .banner { translate: calc(var(--px) * 4px) calc(var(--py) * 3px); }
 .hero-block { translate: calc(var(--px) * 2px) calc(var(--py) * 1.5px); }
