@@ -830,6 +830,53 @@
     for (let i = 0; i < 4; i++) next();
   }
 
+  // ---------- cursor trail (mouse only: never on phones, never with reduced motion) ----------
+  // The normal cursor stays; a soft ring follows it smoothly and a short trail fades behind it.
+  function cursorTrail() {
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cv = el('canvas', { class: 'cursor-fx', 'aria-hidden': 'true' });
+    document.body.append(cv);
+    const ctx = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1);
+    const size = () => { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; };
+    size(); addEventListener('resize', size);
+    const pts = []; const ring = { x: -100, y: -100 }; let mouse = null, raf = 0, hover = false;
+    const colour = () => getComputedStyle(document.documentElement).getPropertyValue('--realm').trim() || '#5cd3ff';
+    addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      mouse = { x: e.clientX, y: e.clientY };
+      if (ring.x < 0) { ring.x = mouse.x; ring.y = mouse.y; }
+      pts.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+      hover = !!e.target.closest?.('a, button, [role="button"], .realm-card, .pkg-art');
+      if (!raf) raf = requestAnimationFrame(draw);
+    }, { passive: true });
+    document.addEventListener('mouseleave', () => { mouse = null; });
+    function draw(now) {
+      raf = 0;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      while (pts.length && now - pts[0].t > 140) pts.shift(); // trail lasts 140 ms
+      const c = colour();
+      // fading trail: thinner and more transparent towards its tail
+      ctx.lineCap = 'round'; ctx.strokeStyle = c;
+      for (let i = 1; i < pts.length; i++) {
+        const a = 1 - (now - pts[i].t) / 140;
+        ctx.globalAlpha = a * .35; ctx.lineWidth = 1 + a * 5;
+        ctx.beginPath(); ctx.moveTo(pts[i - 1].x, pts[i - 1].y); ctx.lineTo(pts[i].x, pts[i].y); ctx.stroke();
+      }
+      // ring eases towards the cursor and grows over things you can click
+      if (mouse) {
+        ring.x += (mouse.x - ring.x) * .22; ring.y += (mouse.y - ring.y) * .22;
+        const r = hover ? 18 : 11;
+        ring.r = (ring.r || r) + (r - (ring.r || r)) * .2;
+        ctx.globalAlpha = hover ? .55 : .4; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(ring.x, ring.y, ring.r, 0, Math.PI * 2); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      const moving = mouse && (Math.abs(mouse.x - ring.x) > .3 || Math.abs(mouse.y - ring.y) > .3);
+      if (pts.length || moving || (mouse && Math.abs((ring.r || 0) - (hover ? 18 : 11)) > .2)) raf = requestAnimationFrame(draw); // sleeps when the mouse is still
+    }
+  }
+
   // ---------- snow ----------
   function snow() {
     const cv = $('snow'); if (!cv || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -869,7 +916,7 @@
     // baskets are kept per server; an old single basket belongs to SpearMace (the only store before)
     const old = load('fs_basket'); if (Array.isArray(old) && old.length && !load('fs_basket_spearmace')) save('fs_basket_spearmace', old);
     if (old) save('fs_basket', null);
-    renderMe(); renderBasketCount(); snow();
+    renderMe(); renderBasketCount(); snow(); cursorTrail();
 
     $('pb-login').addEventListener('click', () => openLogin());
     $('pb-logout').addEventListener('click', () => { S.me = null; S.myTier = undefined; save('fs_player', null); renderMe(); pingSoon(); if (S.catalog) render(); toast('Logged out'); });

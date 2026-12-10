@@ -475,3 +475,6 @@ body.landing .hero-inner { grid-template-columns: minmax(0, 620px); justify-cont
    and let the browser skip rendering the footer until it's near the screen */
 .picker-bg i { transform: translateZ(0); }
 .snow { will-change: contents; }
+
+/* cursor trail canvas: above everything, never catches clicks */
+.cursor-fx { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 2147483000; }
