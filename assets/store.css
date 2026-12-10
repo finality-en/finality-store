@@ -478,7 +478,7 @@ body.landing .hero-inner { grid-template-columns: minmax(0, 620px); justify-cont
 
 /* parallax on the server cards only: --px / --py go from -1 to 1 with the mouse (set by store.js; 0 = no movement) */
 :root { --px: 0; --py: 0; }
-.picker-grid { translate: calc(var(--px) * 10px) calc(var(--py) * 6px); transform: perspective(1400px) rotateY(calc(var(--px) * 3deg)) rotateX(calc(var(--py) * -2deg)); }
+.picker-grid { translate: calc(var(--px) * 6px) calc(var(--py) * 4px); transform: perspective(1400px) rotateY(calc(var(--px) * 1.5deg)) rotateX(calc(var(--py) * -1deg)); }
 
 /* card tilt (store.js drives the movement; this is the light catching the card) */
 html.tilt-on .realm-card { position: relative; will-change: transform; }
@@ -487,3 +487,12 @@ html.tilt-on .realm-card:hover, html.tilt-on .realm-card:focus-visible { animati
   background: radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(255, 255, 255, .34), rgba(255, 255, 255, .08) 28%, transparent 58%),
               linear-gradient(115deg, transparent calc(var(--mx, 50%) - 22%), rgba(255, 255, 255, .10) var(--mx, 50%), transparent calc(var(--mx, 50%) + 22%));
   mix-blend-mode: soft-light; }
+/* very subtle whole-page drift with the mouse (the cards keep their own tilt) */
+.banner { translate: calc(var(--px) * 4px) calc(var(--py) * 3px); }
+.hero-block { translate: calc(var(--px) * 2px) calc(var(--py) * 1.5px); }
+.picker-bg { translate: calc(var(--px) * -12px) calc(var(--py) * -8px); width: calc(100vw + 40px); } /* a little wider, so its edges never show */
+html:has(body.landing) { overflow-x: clip; }
+.ip-pill, .steps, .picker h2 { translate: calc(var(--px) * 2px) calc(var(--py) * 1.5px); }
+.trust, .community, .picker-foot { translate: calc(var(--px) * -2px) calc(var(--py) * -1.5px); }
+.layout .content { translate: calc(var(--px) * -2px) calc(var(--py) * -1.5px); }
+.sidebar { translate: calc(var(--px) * 2px) calc(var(--py) * 1.5px); }

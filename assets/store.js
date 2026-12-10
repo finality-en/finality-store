@@ -854,10 +854,10 @@
     function step(now) {
       raf = 0;
       x += (tx - x) * .09; y += (ty - y) * .09; h += (hov - h) * .07;
-      const bob = Math.sin((now - t0) / 650) * 3 * h;
-      card.style.transform = `perspective(900px) translateY(${(-12 * h + bob).toFixed(2)}px) rotateX(${(-y * 10 * h).toFixed(2)}deg) rotateY(${(x * 13 * h).toFixed(2)}deg) scale(${(1 + .025 * h).toFixed(4)})`;
+      const bob = Math.sin((now - t0) / 700) * 2 * h;
+      card.style.transform = `perspective(1000px) translateY(${(-8 * h + bob).toFixed(2)}px) rotateX(${(-y * 5 * h).toFixed(2)}deg) rotateY(${(x * 7 * h).toFixed(2)}deg) scale(${(1 + .015 * h).toFixed(4)})`;
       card.style.setProperty('--shine', h.toFixed(3));
-      card.style.boxShadow = `${(-x * 22 * h).toFixed(1)}px ${(14 + 26 * h - y * 12 * h).toFixed(1)}px ${(30 + 40 * h).toFixed(0)}px rgba(0, 0, 0, ${(.3 + .25 * h).toFixed(2)}), 0 0 ${(46 * h).toFixed(0)}px color-mix(in srgb, var(--realm) ${(34 * h).toFixed(0)}%, transparent)`;
+      card.style.boxShadow = `${(-x * 14 * h).toFixed(1)}px ${(14 + 20 * h - y * 8 * h).toFixed(1)}px ${(30 + 40 * h).toFixed(0)}px rgba(0, 0, 0, ${(.3 + .25 * h).toFixed(2)}), 0 0 ${(46 * h).toFixed(0)}px color-mix(in srgb, var(--realm) ${(34 * h).toFixed(0)}%, transparent)`;
       if (hov || h > .002 || Math.abs(x) > .002 || Math.abs(y) > .002) raf = requestAnimationFrame(step);
       else { card.style.transform = ''; card.style.boxShadow = ''; card.style.setProperty('--shine', '0'); }
     }
