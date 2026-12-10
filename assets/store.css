@@ -476,9 +476,17 @@ body.landing .hero-inner { grid-template-columns: minmax(0, 620px); justify-cont
 .picker-bg i { transform: translateZ(0); }
 .snow { will-change: contents; }
 
-/* gentle parallax: --px / --py go from -1 to 1 with the mouse (set by store.js; 0 = no movement) */
+/* parallax: --px / --py go from -1 to 1 with the mouse (set by store.js; 0 = no movement) */
 :root { --px: 0; --py: 0; }
-.banner { translate: calc(var(--px) * 7px) calc(var(--py) * 5px); }
-.hero-block { translate: calc(var(--px) * 4px) calc(var(--py) * 3px); }
-.picker-bg { translate: calc(var(--px) * -22px) calc(var(--py) * -14px); }
-.picker-grid, .layout .content, .sidebar { translate: calc(var(--px) * -3px) calc(var(--py) * -2px); }
+.banner { translate: calc(var(--px) * 14px) calc(var(--py) * 9px); }
+.hero-block { translate: calc(var(--px) * 8px) calc(var(--py) * 6px); }
+.picker-bg { translate: calc(var(--px) * -42px) calc(var(--py) * -26px); width: calc(100vw + 120px); } /* wider than the screen so its edges never show while it drifts */
+/* the server cards: drift and tilt towards the mouse, like they're floating */
+.picker-grid { translate: calc(var(--px) * 12px) calc(var(--py) * 8px); transform: perspective(1400px) rotateY(calc(var(--px) * 4deg)) rotateX(calc(var(--py) * -3deg)); transform-style: preserve-3d; }
+.ip-pill, .steps, .picker h2 { translate: calc(var(--px) * 5px) calc(var(--py) * 3px); }
+.trust, .community, .picker-foot { translate: calc(var(--px) * -5px) calc(var(--py) * -3px); }
+/* inside a store */
+.layout .content { translate: calc(var(--px) * -6px) calc(var(--py) * -4px); }
+.pkg-grid { transform: perspective(1600px) rotateY(calc(var(--px) * 1.5deg)) rotateX(calc(var(--py) * -1deg)); }
+.sidebar { translate: calc(var(--px) * 6px) calc(var(--py) * 4px); }
+html:has(body.landing) { overflow-x: clip; }

@@ -845,7 +845,7 @@
     document.addEventListener('mouseleave', () => { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(step); });
     function step() {
       raf = 0;
-      x += (tx - x) * .045; y += (ty - y) * .045; // slow ease = relaxed feel
+      x += (tx - x) * .055; y += (ty - y) * .055; // slow ease = relaxed feel
       root.style.setProperty('--px', x.toFixed(4)); root.style.setProperty('--py', y.toFixed(4));
       if (Math.abs(tx - x) > .0005 || Math.abs(ty - y) > .0005) raf = requestAnimationFrame(step);
     }
