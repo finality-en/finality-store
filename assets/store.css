@@ -484,8 +484,8 @@ body.landing .hero-inner { grid-template-columns: minmax(0, 620px); justify-cont
 html.tilt-on .realm-card { position: relative; will-change: transform; }
 html.tilt-on .realm-card:hover, html.tilt-on .realm-card:focus-visible { animation: none; }
 .realm-shine { position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit; opacity: var(--shine, 0);
-  background: radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(255, 255, 255, .34), rgba(255, 255, 255, .08) 28%, transparent 58%),
-              linear-gradient(115deg, transparent calc(var(--mx, 50%) - 22%), rgba(255, 255, 255, .10) var(--mx, 50%), transparent calc(var(--mx, 50%) + 22%));
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(255, 255, 255, .42), rgba(255, 255, 255, .11) 30%, transparent 60%),
+              linear-gradient(115deg, transparent calc(var(--mx, 50%) - 20%), rgba(255, 255, 255, .16) var(--mx, 50%), transparent calc(var(--mx, 50%) + 20%));
   mix-blend-mode: soft-light; }
 /* very subtle whole-page drift with the mouse (the cards keep their own tilt) */
 .banner { translate: calc(var(--px) * 4px) calc(var(--py) * 3px); }
