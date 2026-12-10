@@ -244,9 +244,10 @@
     const grid = el('div', { class: 'picker-grid' });
     for (const r of realmList()) {
       const n = realmPlayers(r.id);
-      const art = safeImg(r.image);
+      const art = safeImg(r.image) || (/^[a-z0-9-]+$/.test(r.id) ? `assets/img/realm-${r.id}.webp` : '');
+      const mark = () => el('span', { class: 'realm-mark', 'aria-hidden': 'true', text: r.name.replace(/\s*SMP$/i, '') });
       const card = el('a', { class: 'realm-card', href: `#/${r.id}` },
-        el('div', { class: 'realm-art' }, art ? el('img', { src: art, alt: '', loading: 'eager' }) : el('span', { class: 'realm-mark', 'aria-hidden': 'true', text: r.name.replace(/\s*SMP$/i, '') })),
+        el('div', { class: 'realm-art' }, art ? el('img', { src: art, alt: '', loading: 'eager', onerror: e => e.target.replaceWith(mark()) }) : mark()),
         el('div', { class: 'realm-body' },
           el('div', { class: 'realm-top' }, el('h3', { text: r.name }),
             el('span', { class: 'tag live', 'data-realm-count': r.id, hidden: n == null }, el('span', { class: 'dot' }), el('span', { text: n == null ? '' : `${n} online` }))),
