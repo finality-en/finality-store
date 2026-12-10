@@ -289,7 +289,7 @@ details.faq p { margin: 10px 0 0; }
   .hero-inner { grid-template-columns: 1fr 1fr; }
   .banner { grid-column: 1 / -1; grid-row: 1; max-width: 620px; justify-self: center; }
   .hero-block, .hero-block:first-child, .hero-block:last-child { justify-self: stretch; max-width: none; }
-  .layout { grid-template-columns: 1fr; }
+  .layout { grid-template-columns: minmax(0, 1fr); }
   .sidebar { position: static; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 }
 @media (max-width: 720px) {
@@ -300,7 +300,7 @@ details.faq p { margin: 10px 0 0; }
   .hero-block { padding: 12px 14px; }
   .playerbar { flex-wrap: wrap; }
   .playerbar .btn { flex: 1; }
-  .pd-grid { grid-template-columns: 1fr; }
+  .pd-grid { grid-template-columns: minmax(0, 1fr); }
   .pd-art { border-right: 0; border-bottom: 1px solid var(--line); padding: 18px; }
   .pd-art img { max-height: 180px; }
   .pd-info, .pd-contents, .pd-buy { padding-left: 18px; padding-right: 18px; }
@@ -470,3 +470,9 @@ body.landing .hero-inner { grid-template-columns: minmax(0, 620px); justify-cont
 @keyframes realm-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
 .realm-art img { transition: transform 1.2s cubic-bezier(.22, 1, .36, 1); }
 @media (prefers-reduced-motion: reduce) { .realm-card, .realm-card:hover, .realm-card:focus-visible { translate: none; animation: none; transition: none; } }
+
+/* performance only (no visual change): keep the blurred backdrop and snow on their own GPU layers,
+   and let the browser skip rendering the footer until it's near the screen */
+.picker-bg i { transform: translateZ(0); }
+.snow { will-change: contents; }
+.footer { content-visibility: auto; contain-intrinsic-size: auto 220px; }

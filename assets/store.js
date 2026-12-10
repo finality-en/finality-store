@@ -320,7 +320,7 @@
       const closed = opensLater(r);
       const opens = closed ? Date.parse(r.storeOpensAt) : null;
       const card = el(closed ? 'div' : 'a', { class: closed ? 'realm-card closed' : 'realm-card', href: closed ? null : `#/${r.id}`, 'aria-disabled': closed ? 'true' : null },
-        el('div', { class: 'realm-art' }, art ? el('img', { src: art, alt: '', loading: 'eager', onerror: e => e.target.replaceWith(mark()) }) : mark()),
+        el('div', { class: 'realm-art' }, art ? el('img', { src: art, alt: '', loading: 'eager', decoding: 'async', fetchpriority: 'high', width: '731', height: '450', onerror: e => e.target.replaceWith(mark()) }) : mark()),
         el('div', { class: 'realm-body' },
           el('h3', { text: r.name }),
           closed
@@ -496,7 +496,7 @@
       : el('div', { class: 'req', text: `Requires ${p.upgradeTier ? tierName(p.upgradeTier) : p.upgradeFromName}` });
     return el('article', { class: blocked ? 'pkg locked' : 'pkg' },
       p.badge ? el('span', { class: `badge ${badgeKind(p.badge)}`, text: p.badge }) : null,
-      el('button', { class: 'pkg-art', type: 'button', onclick: open, 'aria-label': `View ${p.name}` }, el('img', { src: safeImg(p.image) || 'assets/img/logo.webp', alt: '', loading: 'lazy' })),
+      el('button', { class: 'pkg-art', type: 'button', onclick: open, 'aria-label': `View ${p.name}` }, el('img', { src: safeImg(p.image) || 'assets/img/logo.webp', alt: '', loading: 'lazy', decoding: 'async' })),
       el('h3', { text: p.name }),
       req,
       perks.length ? el('ul', { class: 'perks' }, perks.map(t => el('li', { text: t }))) : null,
@@ -901,7 +901,8 @@
       if (st.notice) { $('notice').textContent = st.notice; $('notice').hidden = false; }
       $('open-basket').hidden = !st.checkoutApi;
       renderSaleBar();
-      render(); renderLive(); discordCount(st.discordUrl);
+      render(); renderLive();
+      (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => discordCount(st.discordUrl));
       startPresence();
     } catch {
       $('view').replaceChildren(el('div', { class: 'empty-state', text: 'The store could not load. Refresh the page to try again.' }));
