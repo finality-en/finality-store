@@ -475,3 +475,10 @@ body.landing .hero-inner { grid-template-columns: minmax(0, 620px); justify-cont
    and let the browser skip rendering the footer until it's near the screen */
 .picker-bg i { transform: translateZ(0); }
 .snow { will-change: contents; }
+
+/* gentle parallax: --px / --py go from -1 to 1 with the mouse (set by store.js; 0 = no movement) */
+:root { --px: 0; --py: 0; }
+.banner { translate: calc(var(--px) * 7px) calc(var(--py) * 5px); }
+.hero-block { translate: calc(var(--px) * 4px) calc(var(--py) * 3px); }
+.picker-bg { translate: calc(var(--px) * -22px) calc(var(--py) * -14px); }
+.picker-grid, .layout .content, .sidebar { translate: calc(var(--px) * -3px) calc(var(--py) * -2px); }

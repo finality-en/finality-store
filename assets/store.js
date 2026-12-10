@@ -830,6 +830,27 @@
     for (let i = 0; i < 4; i++) next();
   }
 
+  // ---------- gentle parallax (mouse only, off with reduced motion) ----------
+  // The page drifts a few pixels with the mouse: backgrounds the opposite way, the banner and cards a touch.
+  // Values ease towards the target, so it always glides; it sleeps once settled.
+  function parallax() {
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const root = document.documentElement;
+    let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+    addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; // -1 … 1 from the centre
+      if (!raf) raf = requestAnimationFrame(step);
+    }, { passive: true });
+    document.addEventListener('mouseleave', () => { tx = 0; ty = 0; if (!raf) raf = requestAnimationFrame(step); });
+    function step() {
+      raf = 0;
+      x += (tx - x) * .045; y += (ty - y) * .045; // slow ease = relaxed feel
+      root.style.setProperty('--px', x.toFixed(4)); root.style.setProperty('--py', y.toFixed(4));
+      if (Math.abs(tx - x) > .0005 || Math.abs(ty - y) > .0005) raf = requestAnimationFrame(step);
+    }
+  }
+
   // ---------- snow ----------
   function snow() {
     const cv = $('snow'); if (!cv || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -869,7 +890,7 @@
     // baskets are kept per server; an old single basket belongs to SpearMace (the only store before)
     const old = load('fs_basket'); if (Array.isArray(old) && old.length && !load('fs_basket_spearmace')) save('fs_basket_spearmace', old);
     if (old) save('fs_basket', null);
-    renderMe(); renderBasketCount(); snow();
+    renderMe(); renderBasketCount(); snow(); parallax();
 
     $('pb-login').addEventListener('click', () => openLogin());
     $('pb-logout').addEventListener('click', () => { S.me = null; S.myTier = undefined; save('fs_player', null); renderMe(); pingSoon(); if (S.catalog) render(); toast('Logged out'); });
