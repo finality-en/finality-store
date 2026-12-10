@@ -333,7 +333,8 @@
       if (/^#[0-9a-f]{6}$/i.test(r.accent || '')) card.style.setProperty('--realm', r.accent); // CSSOM, allowed by the CSP
       grid.append(card);
     }
-    wrap.append(grid);
+    const main = el('div', { class: 'picker-main' }, grid);
+    wrap.append(main);
     // why people can trust the store
     wrap.append(el('div', { class: 'trust' },
       [['bolt', 'Instant delivery', 'Usually within a minute'], ['lock', 'Secure checkout', 'Payments by Stripe'], ['star', 'Ranks everywhere', 'One rank, every server'], ['chat', 'Real support', 'Ticket on Discord']]
@@ -341,7 +342,11 @@
     // community: recent purchases, monthly goal (percent only), top supporter
     const recent = (l.recentPayments || []).slice(0, 4), goal = l.goal, top = l.topCustomer;
     if (recent.length || goal || top) {
-      wrap.append(el('div', { class: 'community' },
+      // recent purchases on the left of the cards, goal and top supporter on the right (below them on smaller screens)
+      const left = el('aside', { class: 'picker-side left', 'aria-label': 'Recent purchases' });
+      const right = el('aside', { class: 'picker-side right', 'aria-label': 'Community' });
+      main.prepend(left); main.append(right);
+      const boxes = [
         recent.length ? el('div', { class: 'c-box c-recent' }, el('h4', { text: 'Recent purchases' }),
           el('ul', {}, recent.map(p => el('li', {}, el('img', { src: head(p.player, p.edition, 64), alt: '', loading: 'lazy', width: '32', height: '32' }),
             el('div', {}, el('b', { text: p.player }), el('span', { text: `${p.items.join(', ')} · ${ago(p.at)}` })))))) : null,
@@ -350,7 +355,9 @@
           el('p', { class: 'muted', text: goal.percent >= 100 ? '100% · goal reached this month. Thank you!' : `${goal.percent}% of this month's goal` })) : null,
         top ? el('div', { class: 'c-box c-top' }, el('h4', { text: 'Top supporter' }),
           el('div', { class: 'top' }, el('img', { src: head(top.player, top.edition, 112), alt: '', width: '56', height: '56' }),
-            el('div', {}, el('b', { text: top.player }), el('span', { class: 'muted', text: 'This month' })))) : null));
+            el('div', {}, el('b', { text: top.player }), el('span', { class: 'muted', text: 'This month' })))) : null];
+      if (boxes[0]) left.append(boxes[0]);
+      right.append(...boxes.slice(1).filter(Boolean));
       if (goal) requestAnimationFrame(() => { const f = wrap.querySelector('.landing-goal'); if (f) f.style.width = `${Math.min(100, goal.percent)}%`; });
     }
     if (discord) wrap.append(el('div', { class: 'picker-foot' }, el('a', { class: 'btn discord-btn', href: discord, target: '_blank', rel: 'noopener' }, discordIcon(), 'Join our Discord')));
