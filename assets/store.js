@@ -815,21 +815,37 @@
     } catch { /* optional */ }
   }
 
+  // ---------- warm image cache (so pictures are ready before you scroll to them) ----------
+  function warmImages() {
+    const c = S.full; if (!c) return;
+    const urls = new Set();
+    for (const r of c.store.realms || []) { const u = safeImg(r.image) || (/^[a-z0-9-]+$/.test(r.id) ? `assets/img/realm-${r.id}.webp` : ''); if (u) urls.add(u); }
+    for (const p of c.packages) { const u = safeImg(p.image); if (u) urls.add(u); }
+    for (const x of c.categories) { const u = safeImg(x.image); if (u) urls.add(u); }
+    for (const p of S.live?.recentPayments || []) urls.add(head(p.player, p.edition, 64));
+    if (S.live?.topCustomer) urls.add(head(S.live.topCustomer.player, S.live.topCustomer.edition, 112));
+    const list = [...urls];
+    // a few at a time, so it never competes with what you're looking at
+    const next = () => { const u = list.shift(); if (!u) return; const img = new Image(); img.decoding = 'async'; img.onload = img.onerror = next; img.src = u; };
+    for (let i = 0; i < 4; i++) next();
+  }
+
   // ---------- snow ----------
   function snow() {
     const cv = $('snow'); if (!cv || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = cv.getContext('2d'); let w, h, flakes = [];
-    const size = () => { w = cv.width = cv.offsetWidth * devicePixelRatio; h = cv.height = cv.offsetHeight * devicePixelRatio; };
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const size = () => { w = cv.width = cv.offsetWidth * dpr; h = cv.height = cv.offsetHeight * dpr; };
     size(); addEventListener('resize', size);
     const n = Math.min(110, Math.round(cv.offsetWidth / 14));
-    for (let i = 0; i < n; i++) flakes.push({ x: Math.random() * w, y: Math.random() * h, r: (Math.random() * 1.8 + .6) * devicePixelRatio, s: Math.random() * .5 + .25, d: Math.random() * Math.PI * 2 });
+    for (let i = 0; i < n; i++) flakes.push({ x: Math.random() * w, y: Math.random() * h, r: (Math.random() * 1.8 + .6) * dpr, s: Math.random() * .5 + .25, d: Math.random() * Math.PI * 2 });
     let visible = true;
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(cv);
     (function tick() {
       if (visible && !document.hidden) {
         ctx.clearRect(0, 0, w, h); ctx.fillStyle = 'rgba(238,246,255,.75)'; ctx.beginPath();
         for (const f of flakes) {
-          f.y += f.s * devicePixelRatio; f.d += .01; f.x += Math.sin(f.d) * .3 * devicePixelRatio;
+          f.y += f.s * dpr; f.d += .01; f.x += Math.sin(f.d) * .3 * dpr;
           if (f.y > h) { f.y = -5; f.x = Math.random() * w; }
           ctx.moveTo(f.x, f.y); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
         }
@@ -903,6 +919,7 @@
       renderSaleBar();
       render(); renderLive();
       (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => discordCount(st.discordUrl));
+      (window.requestIdleCallback || (f => setTimeout(f, 1500)))(warmImages);
       startPresence();
     } catch {
       $('view').replaceChildren(el('div', { class: 'empty-state', text: 'The store could not load. Refresh the page to try again.' }));
