@@ -5,7 +5,7 @@
   const $ = id => document.getElementById(id);
   const JAVA = /^[A-Za-z0-9_]{3,16}$/;
   const BEDROCK = /^[A-Za-z0-9 ]{1,16}$/;
-  const S = { catalog: null, live: null, me: null, basket: [], current: null };
+  const S = { catalog: null, full: null, realm: null, live: null, me: null, basket: [], current: null };
 
   // ---------- storage (may be unavailable) ----------
   const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } };
@@ -122,11 +122,39 @@
   }
 
   // ---------- routing ----------
+  // #/                    -> pick a server (two cards)
+  // #/<realm>             -> that server's store; #/<realm>/c/<category>, #/<realm>/p/<package>
+  // #/c/x and #/p/x (old links, share pages) are sent to the right server's store.
+  const realmList = () => S.full?.store?.realms || [];
+  const realmOf = id => realmList().find(r => r.id === id) || null;
   const route = () => {
-    const h = location.hash.replace(/^#\/?/, '');
-    const [kind, id] = h.split('/');
-    return { kind: kind || 'home', id: decodeURIComponent(id || '') };
+    const parts = location.hash.replace(/^#\/?/, '').split('/');
+    if (realmOf(parts[0])) return { realm: parts[0], kind: parts[1] || 'home', id: decodeURIComponent(parts[2] || '') };
+    return { realm: null, kind: parts[0] || 'home', id: decodeURIComponent(parts[1] || '') };
   };
+  const link = (path = '') => `#/${S.realm}${path ? `/${path}` : ''}`;
+  const basketKey = () => `fs_basket_${S.realm}`;
+  const saveBasket = () => save(basketKey(), S.basket);
+  // Which store an old-style link belongs to: the package's own server, else the one used last.
+  function legacyRealm(r) {
+    const p = r.kind === 'p' ? S.full.packages.find(x => x.id === r.id) : null;
+    if (p && realmOf(p.realm)) return p.realm;
+    return realmOf(load('fs_realm'))?.id || realmList()[0]?.id || null;
+  }
+  // The visible catalog is the chosen server's items plus the all-server ones (ranks...).
+  function useRealm(id) {
+    if (S.realm === id) return;
+    S.realm = id;
+    document.documentElement.dataset.realm = id || '';
+    const acc = realmOf(id)?.accent; if (/^#[0-9a-f]{6}$/i.test(acc || '')) document.documentElement.style.setProperty('--realm', acc); else document.documentElement.style.removeProperty('--realm');
+    if (!id) { S.catalog = null; return; }
+    save('fs_realm', id);
+    const packages = S.full.packages.filter(p => !p.realm || p.realm === 'all' || p.realm === id);
+    const used = new Set(packages.map(p => p.categoryId));
+    S.catalog = { ...S.full, packages, categories: S.full.categories.filter(c => used.has(c.id)) };
+    S.basket = (load(basketKey()) || []).filter(b => b && b.packageId && packages.some(p => p.id === b.packageId));
+    renderBasketCount(); renderRealmSwitch();
+  }
   function go(hash) { if (location.hash !== hash) location.hash = hash; else render(); }
   const catOf = id => S.catalog.categories.find(c => c.id === id);
   const pkgOf = id => S.catalog.packages.find(p => p.id === id);
@@ -175,13 +203,24 @@
     }
     S.basket = S.basket.filter(b => qtyOf(b) > 0 && b.qty !== 0);
     S.basket.push({ packageId: s.bp.id, type: 'once', gift, qty: 1 });
-    save('fs_basket', S.basket); renderBasketCount(); toast(`Swapped to the ${s.bp.name}`); openBasket();
+    saveBasket(); renderBasketCount(); toast(`Swapped to the ${s.bp.name}`); openBasket();
   }
 
   function render() {
-    if (!S.catalog) return;
-    const r = route();
+    if (!S.full) return;
+    let r = route();
+    if (!r.realm && (r.kind === 'c' || r.kind === 'p')) {
+      const to = legacyRealm(r);
+      if (to) { history.replaceState(null, '', `#/${to}/${r.kind}/${encodeURIComponent(r.id)}`); r = route(); }
+    }
+    useRealm(r.realm);
+    document.body.classList.toggle('landing', !r.realm);
     const view = $('view');
+    if (!r.realm) {
+      view.replaceChildren(landingView());
+      document.title = `${S.full.store.name} Store`;
+      return;
+    }
     view.replaceChildren();
     if (r.kind === 'p' && pkgOf(r.id)) {
       const p = pkgOf(r.id);
@@ -192,25 +231,63 @@
     } else {
       view.append(homeView());
     }
-    document.title = r.kind === 'c' && catOf(r.id) ? `${catOf(r.id).name} · ${S.catalog.store.name} Store` : `${S.catalog.store.name} Store`;
+    const rn = realmOf(S.realm)?.name || S.catalog.store.name;
+    document.title = r.kind === 'c' && catOf(r.id) ? `${catOf(r.id).name} · ${rn} Store` : `${rn} Store`;
+  }
+
+  // ---------- server picker (the first page) ----------
+  const realmPlayers = id => S.live?.realms?.[id]?.players;
+  function landingView() {
+    const st = S.full.store;
+    const wrap = el('section', { class: 'picker', 'aria-labelledby': 'picker-title' },
+      el('h2', { id: 'picker-title', text: 'Which server are you shopping for?' }));
+    const grid = el('div', { class: 'picker-grid' });
+    for (const r of realmList()) {
+      const n = realmPlayers(r.id);
+      const art = safeImg(r.image);
+      const card = el('a', { class: 'realm-card', href: `#/${r.id}` },
+        el('div', { class: 'realm-art' }, art ? el('img', { src: art, alt: '', loading: 'eager' }) : el('span', { class: 'realm-mark', 'aria-hidden': 'true', text: r.name.replace(/\s*SMP$/i, '') })),
+        el('div', { class: 'realm-body' },
+          el('div', { class: 'realm-top' }, el('h3', { text: r.name }),
+            el('span', { class: 'tag live', 'data-realm-count': r.id, hidden: n == null }, el('span', { class: 'dot' }), el('span', { text: n == null ? '' : `${n} online` }))),
+          r.blurb ? el('p', { class: 'muted', text: r.blurb }) : null,
+          el('p', { class: 'realm-join', text: `Join ${st.serverIp || 'the server'} and pick ${r.name} in the hub.` }),
+          el('span', { class: 'btn block lg', text: `Shop ${r.name}` })));
+      if (/^#[0-9a-f]{6}$/i.test(r.accent || '')) card.style.setProperty('--realm', r.accent); // CSSOM, allowed by the CSP
+      grid.append(card);
+    }
+    wrap.append(grid);
+    return wrap;
+  }
+  function refreshLandingCounts() {
+    document.querySelectorAll('[data-realm-count]').forEach(t => {
+      const n = realmPlayers(t.dataset.realmCount);
+      t.hidden = n == null; if (n != null) t.lastChild.textContent = `${n} online`;
+    });
+  }
+  // Server switch in the account bar, inside a store.
+  function renderRealmSwitch() {
+    const box = $('realm-switch'); if (!box) return;
+    box.replaceChildren(...realmList().map(r => el('a', { href: `#/${r.id}`, class: r.id === S.realm ? 'on' : null, 'aria-current': r.id === S.realm ? 'page' : null, text: r.name })));
+    box.hidden = realmList().length < 2;
   }
 
   // category buttons across the top of every page (Home first)
   function catTabs(active) {
     const c = S.catalog;
     return el('nav', { class: 'cat-tabs', 'aria-label': 'Categories' },
-      el('a', { href: '#/', class: active ? null : 'on', text: 'Home' }),
-      c.categories.filter(x => pkgsIn(x.id).length).map(x => el('a', { href: `#/c/${encodeURIComponent(x.id)}`, class: x.id === active ? 'on' : null, text: x.name })));
+      el('a', { href: link(), class: active ? null : 'on', text: 'Home' }),
+      c.categories.filter(x => pkgsIn(x.id).length).map(x => el('a', { href: link(`c/${encodeURIComponent(x.id)}`), class: x.id === active ? 'on' : null, text: x.name })));
   }
 
   function homeView() {
     const c = S.catalog;
     const frag = document.createDocumentFragment();
     if (!c.demo && c.packages.length) frag.append(catTabs(null));
-    const about = lines(c.store.about);
-    frag.append(el('section', { class: 'intro' },
-      el('h2', { text: c.store.tagline || `Welcome to the ${c.store.name} store` }),
-      ...(about.paras.length ? about.paras : ['Every purchase helps keep the server running. Purchases are delivered automatically, usually within a minute.']).map(t => el('p', { text: t }))));
+    const realm = realmOf(S.realm);
+    frag.append(el('section', { class: 'intro compact' },
+      el('div', {}, el('h2', { text: `${realm?.name || c.store.name} store` }),
+        el('p', { text: 'Delivered in game within a minute. Offline? It arrives the next time you join. Ranks work on every Finality server.' }))));
     if (c.demo || !c.packages.length) {
       frag.append(el('div', { class: 'empty-state', text: 'The store is being set up. Packages will appear here shortly.' }));
       return frag;
@@ -229,7 +306,7 @@
     frag.append(el('div', { class: 'cat-grid' }, c.categories.map(cat => {
       const n = pkgsIn(cat.id).length;
       const image = safeImg(cat.image) || safeImg(pkgsIn(cat.id)[0]?.image);
-      return el('a', { class: 'cat-tile', href: `#/c/${encodeURIComponent(cat.id)}` },
+      return el('a', { class: 'cat-tile', href: link(`c/${encodeURIComponent(cat.id)}`) },
         image ? el('img', { src: image, alt: '', loading: 'lazy' }) : null,
         el('b', { text: cat.name }), el('span', { text: `${n} item${n === 1 ? '' : 's'}` }));
     })));
@@ -245,7 +322,7 @@
     const frag = document.createDocumentFragment();
     frag.append(catTabs(id));
     frag.append(el('div', { class: 'cat-head' },
-      el('div', { class: 'crumbs' }, el('a', { href: '#/', text: 'Store' }), el('span', { text: '/' }), el('span', { text: cat?.name || 'Packages' })),
+      el('div', { class: 'crumbs' }, el('a', { href: link(), text: realmOf(S.realm)?.name || 'Store' }), el('span', { text: '/' }), el('span', { text: cat?.name || 'Packages' })),
       el('h2', { text: cat?.name || 'Packages' }), cat?.description ? el('p', { text: cat.description }) : null));
     const list = pkgsIn(id);
     frag.append(list.length ? el('div', { class: 'pkg-grid' }, list.map(card)) : el('div', { class: 'empty-state', text: 'Nothing here yet. Check back soon.' }));
@@ -268,7 +345,7 @@
   let saleTimer = null;
   function renderSaleBar() {
     clearTimeout(saleTimer);
-    const sale = S.catalog?.store?.sale, bar = $('sale-bar');
+    const sale = S.full?.store?.sale, bar = $('sale-bar');
     if (!bar) return;
     if (!sale) { bar.hidden = true; return; }
     const left = sale.endsAt ? sale.endsAt - Date.now() : null;
@@ -303,17 +380,19 @@
     return inside.slice(0, 8);
   }
 
+  // one colour per meaning: red = a discount, gold = best value, neutral = what kind of item it is
+  const badgeKind = t => /\d+\s*%|\boff\b|sale|deal|discount/i.test(t) ? 'sale' : /save|value|everything|best|popular/i.test(t) ? 'gold' : 'info';
   function card(p) {
     const c = S.catalog, cur = c.store.currency;
     const perks = cardLines(p);
-    const open = () => go(`#/p/${encodeURIComponent(p.id)}`);
+    const open = () => go(link(`p/${encodeURIComponent(p.id)}`));
     const blocked = upgradeBlock(p), owns = p.upgradeTier && S.me && S.myTier === p.upgradeTier;
     const req = !p.upgradeFromName ? null
       : blocked ? el('div', { class: 'req bad', text: `Needs ${tierName(p.upgradeTier)}: ${S.me.name} ${S.myTier ? `has ${tierName(S.myTier)}` : 'has no rank'}` })
       : owns ? el('div', { class: 'req ok', text: `✓ You have ${tierName(p.upgradeTier)}` })
       : el('div', { class: 'req', text: `Requires ${p.upgradeTier ? tierName(p.upgradeTier) : p.upgradeFromName}` });
     return el('article', { class: blocked ? 'pkg locked' : 'pkg' },
-      p.badge ? el('span', { class: `badge${/save|value|everything/i.test(p.badge) ? ' gold' : ''}`, text: p.badge }) : null,
+      p.badge ? el('span', { class: `badge ${badgeKind(p.badge)}`, text: p.badge }) : null,
       el('button', { class: 'pkg-art', type: 'button', onclick: open, 'aria-label': `View ${p.name}` }, el('img', { src: safeImg(p.image) || 'assets/img/logo.webp', alt: '', loading: 'lazy' })),
       el('h3', { text: p.name }),
       req,
@@ -330,7 +409,7 @@
     const c = S.catalog, cur = c.store.currency;
     $('pd-img').src = safeImg(p.image) || 'assets/img/logo.webp';
     $('pd-badge').textContent = p.badge || ''; $('pd-badge').hidden = !p.badge;
-    $('pd-badge').className = `badge${/save|value|everything/i.test(p.badge || '') ? ' gold' : ''}`;
+    $('pd-badge').className = `badge ${badgeKind(p.badge || '')}`;
     $('pd-cat').textContent = catOf(p.categoryId)?.name || '';
     $('pd-name').textContent = p.name;
     $('pd-price').replaceChildren(priceLine(p, cur));
@@ -371,7 +450,7 @@
         el('img', { src: safeImg(x.image) || 'assets/img/logo.webp', alt: '', loading: 'lazy' }),
         el('div', { class: 'pair-txt' }, el('b', { text: x.name }),
           el('small', { text: inBundle ? `Includes this${save ? `, save ${save}%` : ''}` : money(x.price, cur) })),
-        inBundle ? el('button', { class: 'btn ghost sm', type: 'button', text: 'View', onclick: () => go(`#/p/${encodeURIComponent(x.id)}`) })
+        inBundle ? el('button', { class: 'btn ghost sm', type: 'button', text: 'View', onclick: () => go(link(`p/${encodeURIComponent(x.id)}`)) })
           : el('button', { class: 'btn ghost sm', type: 'button', text: 'Add', onclick: e => { quickBuy(x); if (S.me && x.maxQty) { e.target.textContent = 'Added ✓'; e.target.disabled = true; } } }));
     }));
     $('pd-err').textContent = '';
@@ -400,7 +479,7 @@
         if (type === 'monthly') S.basket = S.basket.filter(b => b.type !== 'monthly');
         S.basket.push({ packageId: p.id, type, gift, qty: 1 });
       }
-      save('fs_basket', S.basket); renderBasketCount();
+      saveBasket(); renderBasketCount();
       toast(same && max > 1 ? `${p.name} ×${same.qty} in your basket` : `${p.name} added to your basket`);
       return true;
     }
@@ -414,14 +493,14 @@
   function quickBuy(p) {
     if (S.catalog.demo) return toast('The store opens soon');
     // Packages with options (monthly, gifting) or upgrade notes open the full view.
-    if ((p.monthlyPrice !== null && p.monthlyPrice !== undefined && p.price !== null) || p.upgradeFromName) return go(`#/p/${encodeURIComponent(p.id)}`);
+    if ((p.monthlyPrice !== null && p.monthlyPrice !== undefined && p.price !== null) || p.upgradeFromName) return go(link(`p/${encodeURIComponent(p.id)}`));
     if (!S.me) return openLogin(() => quickBuy(p));
     if (!checkout(p, p.price !== null ? 'once' : 'monthly', null)) toast('This package is not available right now');
   }
   function buyCurrent() {
     const p = S.current;
     $('pd-err').textContent = '';
-    if (!S.me) { $('pkg-dialog').close(); return openLogin(() => { go(`#/p/${encodeURIComponent(p.id)}`); openPackage(p); }); }
+    if (!S.me) { $('pkg-dialog').close(); return openLogin(() => { go(link(`p/${encodeURIComponent(p.id)}`)); openPackage(p); }); }
     const blocked = upgradeBlock(p);
     if (blocked) { $('pd-err').textContent = blocked; return; }
     let gift;
@@ -438,7 +517,7 @@
     const p = pkgOf(b.packageId), max = b.type === 'monthly' ? 1 : (p?.maxQty || 1);
     if (n < 1) S.basket = S.basket.filter(x => x !== b);
     else b.qty = Math.min(max, n);
-    save('fs_basket', S.basket); renderBasketCount(); openBasket();
+    saveBasket(); renderBasketCount(); openBasket();
   }
   // ---------- spend ranks (Emerald / Obsidian), from data/spend.json (hashed names, whole dollars) ----------
   async function mySpend() {
@@ -486,7 +565,7 @@
   function ping(extra) {
     const url = presenceUrl();
     if (!url || leaving) return;
-    const body = { sid, page: presencePage || location.hash.replace(/^#\/?/, ''), player: S.me ? { edition: S.me.edition, name: S.me.name } : null,
+    const body = { sid, page: presencePage || (() => { const r = route(); return r.kind === 'home' ? '' : `${r.kind}/${r.id}`; })(), realm: S.realm, player: S.me ? { edition: S.me.edition, name: S.me.name } : null,
       basket: S.basket.map(b => ({ id: b.packageId, type: b.type, qty: qtyOf(b) })), ...extra };
     if (presenceRef) { body.ref = presenceRef; presenceRef = ''; }
     fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true }).catch(() => {});
@@ -523,7 +602,7 @@
         el('div', { class: 'bl-name' }, el('b', { text: p.name }), el('small', { text: b.gift ? `Gift for ${b.gift.name}` : (b.type === 'monthly' ? 'Monthly' : (q > 1 ? `${money(p.price, c.store.currency)} each` : 'One-time')) })),
         stepper,
         el('b', { class: 'bl-amt', text: amt }),
-        el('button', { class: 'link', type: 'button', text: 'Remove', onclick: () => { S.basket = S.basket.filter(x => x !== b); save('fs_basket', S.basket); renderBasketCount(); openBasket(); } })));
+        el('button', { class: 'link', type: 'button', text: 'Remove', onclick: () => { S.basket = S.basket.filter(x => x !== b); saveBasket(); renderBasketCount(); openBasket(); } })));
     }
     const tot = $('basket-total');
     if (tot) { tot.hidden = !S.basket.length; $('basket-total-amt').textContent = money(totalMinor, c.store.currency); }
@@ -576,18 +655,18 @@
       const j = await r.json();
       if (!r.ok || !/^https:\/\/checkout\.stripe\.com\//.test(j.url)) throw new Error(j.error || 'Checkout is unavailable right now.');
       presencePage = 'checkout'; ping({ event: 'checkout' }); leaving = true;
-      S.basket = []; save('fs_basket', []);
+      S.basket = []; saveBasket();
       location.href = j.url;
     } catch (e) { err.textContent = e.message; btn.disabled = false; btn.textContent = 'Check out'; }
   }
 
   // ---------- live widgets ----------
   function renderLive() {
-    const l = S.live || {}, c = S.catalog;
+    const l = S.live || {}, c = S.full;
     if (l.goal) {
       $('goal-panel').hidden = false;
       $('goal-title').textContent = l.goal.title || 'Community goal';
-      $('goal-text').textContent = `${l.goal.percent}% of this month's goal reached. Thank you!`;
+      $('goal-text').textContent = l.goal.percent >= 100 ? 'This month\'s goal is reached. Thank you!' : `${l.goal.percent}% of this month's goal so far`;
       $('goal-bar').setAttribute('aria-valuenow', String(l.goal.percent));
       requestAnimationFrame(() => { $('goal-fill').style.width = `${Math.min(100, l.goal.percent)}%`; });
     }
@@ -613,7 +692,7 @@
   }
   setInterval(async () => {
     if (document.hidden) return;
-    try { const l = await (await fetch(`data/live.json?t=${Date.now()}`)).json(); serverStatus(l, S.catalog?.store?.serverIp); } catch { /* keep */ }
+    try { const l = await (await fetch(`data/live.json?t=${Date.now()}`)).json(); S.live = l; serverStatus(l, S.full?.store?.serverIp); if (!S.realm) refreshLandingCounts(); } catch { /* keep */ }
   }, 60e3);
   function setPlayers(n, online) {
     $('player-tag').classList.toggle('off', !online);
@@ -668,7 +747,9 @@
       history.replaceState(null, '', location.pathname + location.hash);
     }
     if (S.me && !validName(S.me.edition, S.me.name)) S.me = null;
-    S.basket = (load('fs_basket') || []).filter(b => b && b.packageId);
+    // baskets are kept per server; an old single basket belongs to SpearMace (the only store before)
+    const old = load('fs_basket'); if (Array.isArray(old) && old.length && !load('fs_basket_spearmace')) save('fs_basket_spearmace', old);
+    if (old) save('fs_basket', null);
     renderMe(); renderBasketCount(); snow();
 
     $('pb-login').addEventListener('click', () => openLogin());
@@ -688,7 +769,7 @@
     });
     $('pd-gift').addEventListener('click', e => { const b = e.target.closest('[data-gift-edition]'); if (b) segSet($('pd-gift'), 'data-gift-edition', b.dataset.giftEdition); });
     $('pd-buy').addEventListener('click', buyCurrent);
-    $('pkg-dialog').addEventListener('close', () => { if (route().kind === 'p') history.replaceState(null, '', `#/c/${encodeURIComponent(S.current?.categoryId || '')}`); });
+    $('pkg-dialog').addEventListener('close', () => { if (route().kind === 'p') history.replaceState(null, '', link(`c/${encodeURIComponent(S.current?.categoryId || '')}`)); });
     $('copy-ip').addEventListener('click', async () => {
       const ip = $('server-ip').textContent;
       try { await navigator.clipboard.writeText(ip); toast('Server IP copied'); } catch { toast(ip); }
@@ -706,8 +787,8 @@
         fetch(`data/ranks.json?t=${Date.now()}`).then(r => (r.ok ? r.json() : null)).catch(() => null),
         fetch(`data/spend.json?t=${Date.now()}`).then(r => (r.ok ? r.json() : null)).catch(() => null),
       ]).then(([a, b, c, d]) => { S.ranks = c; S.spend = d; return [a, b]; });
-      S.catalog = cat; S.live = live;
-      endSaleIfOver();
+      S.full = cat; S.catalog = cat; S.live = live;
+      endSaleIfOver(); S.catalog = null;
       await refreshTier();
       const st = cat.store;
       if (st.serverIp) { $('server-ip').textContent = st.serverIp; document.querySelector('.footer-brand span').textContent = st.serverIp; }

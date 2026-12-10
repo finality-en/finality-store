@@ -19,6 +19,7 @@
   --r: 12px;
   --r-sm: 9px;
   --shadow: 0 10px 30px rgba(0, 0, 0, .28);
+  --realm: var(--ice);
   --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   color-scheme: dark;
 }
@@ -154,15 +155,17 @@ h1, h2, h3 { margin: 0; line-height: 1.2; font-weight: 800; letter-spacing: -.01
 .cat-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 18px; scrollbar-width: thin; }
 .cat-tabs a { flex: none; padding: 7px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 700; color: var(--muted); border: 1px solid var(--line); }
 .cat-tabs a:hover { color: var(--snow); text-decoration: none; border-color: var(--line-2); }
-.cat-tabs a.on { background: var(--snow); color: var(--night); border-color: var(--snow); }
+.cat-tabs a.on { background: color-mix(in srgb, var(--realm) 16%, transparent); color: var(--snow); border-color: color-mix(in srgb, var(--realm) 55%, transparent); }
 .pkg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
 .pkg { position: relative; display: flex; flex-direction: column; background: linear-gradient(180deg, var(--panel-2), var(--panel) 60%); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px; transition: border-color .15s, transform .15s; }
 .pkg:hover { border-color: rgba(92, 211, 255, .45); transform: translateY(-2px); }
-.pkg-art { aspect-ratio: 4 / 3; display: grid; place-items: center; margin: -4px -4px 10px; cursor: pointer; border: 0; background: none; padding: 0; }
-.pkg-art img { width: 100%; height: 100%; object-fit: contain; transition: transform .25s; }
+.pkg-art { aspect-ratio: 4 / 3; display: grid; place-items: center; margin: 0 0 12px; cursor: pointer; border: 1px solid var(--line); border-radius: var(--r); background: radial-gradient(120% 90% at 50% 40%, var(--panel-3), var(--night-2)); padding: 14px; overflow: hidden; }
+.pkg-art img { width: 100%; height: 100%; max-width: 82%; max-height: 82%; object-fit: contain; transition: transform .25s; image-rendering: auto; }
 .pkg:hover .pkg-art img { transform: scale(1.04); }
-.badge { position: absolute; top: 14px; left: 14px; z-index: 1; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; padding: 3px 9px; border-radius: 7px; background: var(--holly); color: #fff; }
+.badge { position: absolute; top: 24px; left: 24px; z-index: 1; font-size: 11.5px; font-weight: 800; letter-spacing: .02em; padding: 3px 9px; border-radius: 7px; background: var(--holly); color: #fff; }
 .badge.gold { background: var(--gold); color: #3a2800; }
+.badge.info { background: rgba(7, 14, 28, .82); color: var(--snow); box-shadow: inset 0 0 0 1px var(--line-2); backdrop-filter: blur(4px); }
+.badge.sale { background: var(--holly); color: #fff; }
 .pkg h3 { font-size: 17px; font-weight: 800; }
 .pkg .req { font-size: 12.5px; color: var(--gold); font-weight: 700; margin-top: 2px; }
 .pkg .req.bad { color: #fca5a5; }
@@ -365,3 +368,38 @@ details.faq p { margin: 10px 0 0; }
 .basket-list .bl-name { flex: 1 1 110px; min-width: 0; }
 .basket-list .qty, .basket-list .bl-amt, .basket-list .link { flex-shrink: 0; }
 .fixed-note { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); }
+
+/* ---------- two stores: picker, switch, compact intro ---------- */
+body.landing .playerbar, body.landing .sidebar, body.landing #open-basket { display: none; }
+body.landing .layout { grid-template-columns: minmax(0, 1fr); padding-top: 8px; }
+.picker { position: relative; z-index: 2; margin-top: -18px; }
+.picker h2 { text-align: center; font-size: 24px; margin: 0 0 20px; }
+.picker-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; max-width: 1040px; margin: 0 auto; }
+.realm-card { --realm: var(--ice); display: flex; flex-direction: column; overflow: hidden; border-radius: 22px; background: var(--panel); border: 1px solid color-mix(in srgb, var(--realm) 45%, transparent); color: var(--snow); box-shadow: var(--shadow); transition: transform .18s, box-shadow .18s, border-color .18s; }
+.realm-card:hover { text-decoration: none; transform: translateY(-3px); border-color: var(--realm); box-shadow: 0 18px 44px color-mix(in srgb, var(--realm) 24%, transparent); }
+.realm-card:active { transform: translateY(-1px); }
+.realm-art { position: relative; aspect-ratio: 16 / 8; display: grid; place-items: center; background: radial-gradient(120% 100% at 50% 0%, color-mix(in srgb, var(--realm) 42%, var(--panel-2)), var(--night-2)); border-bottom: 1px solid var(--line); }
+.realm-art img { width: 100%; height: 100%; object-fit: cover; }
+.realm-mark { font-size: clamp(30px, 5vw, 48px); font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #fff; text-shadow: 0 4px 24px color-mix(in srgb, var(--realm) 70%, transparent); }
+.realm-body { display: grid; gap: 8px; padding: 20px 22px 22px; }
+.realm-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.realm-top h3 { font-size: 22px; font-weight: 800; }
+.realm-top .tag { position: static; }
+.realm-body p { margin: 0; font-size: 14px; }
+.realm-join { color: var(--muted); font-size: 13px !important; }
+.realm-card .btn { margin-top: 8px; background: var(--realm); color: #071019; }
+.realm-switch { display: inline-flex; gap: 4px; padding: 4px; border-radius: var(--r); background: var(--night-2); border: 1px solid var(--line); margin-left: auto; }
+.realm-switch a { padding: 7px 12px; border-radius: 8px; font-size: 13.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.realm-switch a:hover { color: var(--snow); text-decoration: none; }
+.realm-switch a.on { background: var(--realm); color: #071019; }
+.playerbar { border-left: 3px solid var(--realm); }
+.intro.compact { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-left: 3px solid var(--realm); }
+.intro.compact h2 { font-size: 20px; margin: 0 0 2px; }
+.intro.compact p { margin: 0; color: var(--muted); font-size: 14px; }
+@media (max-width: 720px) {
+  .playerbar { flex-wrap: wrap; }
+  .realm-switch { order: 5; width: 100%; margin-left: 0; display: grid; grid-template-columns: 1fr 1fr; }
+  .realm-switch a { text-align: center; }
+  .picker h2 { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .realm-card, .realm-card:hover { transition: none; transform: none; } }
