@@ -463,16 +463,3 @@ body.landing .hero-inner { grid-template-columns: minmax(0, 620px); justify-cont
 .realm-card .realm-blurb + .btn, .realm-card .count + .btn { margin-top: auto; }
 .realm-body > :last-child { margin-top: auto; }
 .community { align-items: start; }
-
-/* recent purchases left of the cards, goal + top supporter right of them */
-.picker-main { display: grid; grid-template-columns: 250px minmax(0, 1fr) 250px; gap: 20px; align-items: start; }
-.picker-main .picker-grid { max-width: none; margin: 0; }
-.picker-side { display: grid; gap: 14px; }
-.picker-side .c-recent span { white-space: normal; }
-.picker-side:empty { display: none; }
-@media (max-width: 1180px) {
-  .picker-main { grid-template-columns: 1fr 1fr; }
-  .picker-main .picker-grid { grid-column: 1 / -1; grid-row: 1; }
-}
-@media (max-width: 720px) { .picker-main { grid-template-columns: 1fr; } }
-.trust { max-width: none; }

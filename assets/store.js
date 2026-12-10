@@ -216,7 +216,7 @@
     if (r.realm && opensLater(realmOf(r.realm))) { // not open yet: back to the server cards
       const closed = realmOf(r.realm);
       history.replaceState(null, '', '#/'); r = route();
-      setTimeout(() => toast(`The ${closed.name} store opens ${ukDate(closed.storeOpensAt)}`), 0);
+      setTimeout(() => toast(`The ${closed.name} store opens ${ukWhen(closed.storeOpensAt)} UK time`), 0);
     }
     useRealm(r.realm);
     document.body.classList.toggle('landing', !r.realm);
@@ -244,6 +244,9 @@
   const realmPlayers = id => S.live?.realms?.[id]?.players;
   const opensLater = r => !!(r?.storeOpensAt && Date.parse(r.storeOpensAt) > Date.now());
   const ukDate = t => new Date(t).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/London' });
+  // e.g. "1pm" (UK time); midnight is left out
+  const ukTime = t => { const d = new Date(t); const x = d.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Europe/London' }).replace(':00', '').replace(/\s/g, '').toLowerCase(); return /^12am$/.test(x) ? '' : x; };
+  const ukWhen = t => `${ukDate(t)}${ukTime(t) ? ` at ${ukTime(t)}` : ''}`;
   function discordIcon() {
     const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), path = document.createElementNS(ns, 'path');
     for (const [k, v] of [['viewBox', '0 0 24 24'], ['width', '20'], ['height', '20'], ['aria-hidden', 'true']]) svg.setAttribute(k, v);
@@ -321,7 +324,7 @@
         el('div', { class: 'realm-body' },
           el('h3', { text: r.name }),
           closed
-            ? el('p', { class: 'realm-launch', text: `Opens ${ukDate(opens)}` })
+            ? el('p', { class: 'realm-launch', text: `Opens ${ukWhen(opens)} UK` })
             : el('p', { class: 'realm-online', 'data-realm-count': r.id, hidden: n == null }, el('span', { class: 'dot' }), el('span', { text: n == null ? '' : `${n} online` })),
           closed ? null : (r.blurb ? el('p', { class: 'realm-blurb', text: r.blurb }) : null),
           closed ? el('p', { class: 'realm-blurb', text: 'Server and store open in' }) : null,
@@ -333,8 +336,7 @@
       if (/^#[0-9a-f]{6}$/i.test(r.accent || '')) card.style.setProperty('--realm', r.accent); // CSSOM, allowed by the CSP
       grid.append(card);
     }
-    const main = el('div', { class: 'picker-main' }, grid);
-    wrap.append(main);
+    wrap.append(grid);
     // why people can trust the store
     wrap.append(el('div', { class: 'trust' },
       [['bolt', 'Instant delivery', 'Usually within a minute'], ['lock', 'Secure checkout', 'Payments by Stripe'], ['star', 'Ranks everywhere', 'One rank, every server'], ['chat', 'Real support', 'Ticket on Discord']]
@@ -342,11 +344,7 @@
     // community: recent purchases, monthly goal (percent only), top supporter
     const recent = (l.recentPayments || []).slice(0, 4), goal = l.goal, top = l.topCustomer;
     if (recent.length || goal || top) {
-      // recent purchases on the left of the cards, goal and top supporter on the right (below them on smaller screens)
-      const left = el('aside', { class: 'picker-side left', 'aria-label': 'Recent purchases' });
-      const right = el('aside', { class: 'picker-side right', 'aria-label': 'Community' });
-      main.prepend(left); main.append(right);
-      const boxes = [
+      wrap.append(el('div', { class: 'community' },
         recent.length ? el('div', { class: 'c-box c-recent' }, el('h4', { text: 'Recent purchases' }),
           el('ul', {}, recent.map(p => el('li', {}, el('img', { src: head(p.player, p.edition, 64), alt: '', loading: 'lazy', width: '32', height: '32' }),
             el('div', {}, el('b', { text: p.player }), el('span', { text: `${p.items.join(', ')} · ${ago(p.at)}` })))))) : null,
@@ -355,9 +353,7 @@
           el('p', { class: 'muted', text: goal.percent >= 100 ? '100% · goal reached this month. Thank you!' : `${goal.percent}% of this month's goal` })) : null,
         top ? el('div', { class: 'c-box c-top' }, el('h4', { text: 'Top supporter' }),
           el('div', { class: 'top' }, el('img', { src: head(top.player, top.edition, 112), alt: '', width: '56', height: '56' }),
-            el('div', {}, el('b', { text: top.player }), el('span', { class: 'muted', text: 'This month' })))) : null];
-      if (boxes[0]) left.append(boxes[0]);
-      right.append(...boxes.slice(1).filter(Boolean));
+            el('div', {}, el('b', { text: top.player }), el('span', { class: 'muted', text: 'This month' })))) : null));
       if (goal) requestAnimationFrame(() => { const f = wrap.querySelector('.landing-goal'); if (f) f.style.width = `${Math.min(100, goal.percent)}%`; });
     }
     if (discord) wrap.append(el('div', { class: 'picker-foot' }, el('a', { class: 'btn discord-btn', href: discord, target: '_blank', rel: 'noopener' }, discordIcon(), 'Join our Discord')));
