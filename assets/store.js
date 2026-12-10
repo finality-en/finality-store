@@ -830,37 +830,6 @@
     for (let i = 0; i < 4; i++) next();
   }
 
-  // ---------- custom cursor (mouse only: never on phones, never with reduced motion) ----------
-  // A dot that sits exactly on the pointer and a ring that glides after it. No trail.
-  // Moved with transforms on its own layer, drawn once per frame, and asleep when the mouse is still.
-  function customCursor() {
-    if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const ring = el('div', { class: 'cur-ring', 'aria-hidden': 'true' }), dot = el('div', { class: 'cur-dot', 'aria-hidden': 'true' });
-    document.body.append(ring, dot);
-    document.documentElement.classList.add('custom-cursor');
-    let mx = -100, my = -100, rx = -100, ry = -100, raf = 0, shown = false;
-    const CLICKABLE = 'a, button, [role="button"], label, summary, select, .realm-card:not(.closed), .pkg-art';
-    addEventListener('pointermove', e => {
-      if (e.pointerType !== 'mouse') return;
-      mx = e.clientX; my = e.clientY;
-      if (!shown) { rx = mx; ry = my; shown = true; document.documentElement.classList.add('cur-on'); }
-      const t = e.target;
-      document.documentElement.classList.toggle('cur-hover', !!t.closest?.(CLICKABLE));
-      document.documentElement.classList.toggle('cur-text', !!t.closest?.('input, textarea, [contenteditable]'));
-      if (!raf) raf = requestAnimationFrame(frame);
-    }, { passive: true });
-    addEventListener('pointerdown', () => document.documentElement.classList.add('cur-down'));
-    addEventListener('pointerup', () => document.documentElement.classList.remove('cur-down'));
-    document.addEventListener('mouseleave', () => { shown = false; document.documentElement.classList.remove('cur-on'); });
-    function frame() {
-      raf = 0;
-      dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
-      rx += (mx - rx) * .28; ry += (my - ry) * .28;
-      ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-      if (Math.abs(mx - rx) > .1 || Math.abs(my - ry) > .1) raf = requestAnimationFrame(frame);
-    }
-  }
-
   // ---------- snow ----------
   function snow() {
     const cv = $('snow'); if (!cv || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -900,7 +869,7 @@
     // baskets are kept per server; an old single basket belongs to SpearMace (the only store before)
     const old = load('fs_basket'); if (Array.isArray(old) && old.length && !load('fs_basket_spearmace')) save('fs_basket_spearmace', old);
     if (old) save('fs_basket', null);
-    renderMe(); renderBasketCount(); snow(); customCursor();
+    renderMe(); renderBasketCount(); snow();
 
     $('pb-login').addEventListener('click', () => openLogin());
     $('pb-logout').addEventListener('click', () => { S.me = null; S.myTier = undefined; save('fs_player', null); renderMe(); pingSoon(); if (S.catalog) render(); toast('Logged out'); });
