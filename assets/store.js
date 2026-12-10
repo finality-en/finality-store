@@ -213,6 +213,11 @@
       const to = legacyRealm(r);
       if (to) { history.replaceState(null, '', `#/${to}/${r.kind}/${encodeURIComponent(r.id)}`); r = route(); }
     }
+    if (r.realm && opensLater(realmOf(r.realm))) { // not open yet: back to the server cards
+      const closed = realmOf(r.realm);
+      history.replaceState(null, '', '#/'); r = route();
+      setTimeout(() => toast(`The ${closed.name} store opens ${ukDate(closed.storeOpensAt)}`), 0);
+    }
     useRealm(r.realm);
     document.body.classList.toggle('landing', !r.realm);
     const view = $('view');
@@ -237,6 +242,8 @@
 
   // ---------- server picker (the first page) ----------
   const realmPlayers = id => S.live?.realms?.[id]?.players;
+  const opensLater = r => !!(r?.storeOpensAt && Date.parse(r.storeOpensAt) > Date.now());
+  const ukDate = t => new Date(t).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/London' });
   function discordIcon() {
     const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), path = document.createElementNS(ns, 'path');
     for (const [k, v] of [['viewBox', '0 0 24 24'], ['width', '20'], ['height', '20'], ['aria-hidden', 'true']]) svg.setAttribute(k, v);
@@ -249,13 +256,24 @@
     const st = S.full.store;
     const wrap = el('section', { class: 'picker', 'aria-labelledby': 'picker-title' },
       el('h2', { id: 'picker-title', text: 'Which server are you shopping for?' }));
+    // backdrop: each server's picture, heavily blurred, on its side of the page
+    const bg = el('div', { class: 'picker-bg', 'aria-hidden': 'true' });
+    realmList().slice(0, 2).forEach((r, i) => {
+      const src = safeImg(r.image) || (/^[a-z0-9-]+$/.test(r.id) ? `assets/img/realm-${r.id}.webp` : '');
+      if (!src) return;
+      const layer = el('i', { class: i ? 'right' : 'left' });
+      layer.style.setProperty('background-image', `url("${src}")`); // CSSOM, allowed by the CSP
+      bg.append(layer);
+    });
+    wrap.append(bg);
     const grid = el('div', { class: 'picker-grid' });
     for (const r of realmList()) {
       const n = realmPlayers(r.id);
       const art = safeImg(r.image) || (/^[a-z0-9-]+$/.test(r.id) ? `assets/img/realm-${r.id}.webp` : '');
       const mark = () => el('span', { class: 'realm-mark', 'aria-hidden': 'true', text: r.name.replace(/\s*SMP$/i, '') });
       const launch = r.launchAt && Date.parse(r.launchAt) > Date.now() ? new Date(r.launchAt) : null;
-      const card = el('a', { class: 'realm-card', href: `#/${r.id}` },
+      const closed = opensLater(r);
+      const card = el(closed ? 'div' : 'a', { class: closed ? 'realm-card closed' : 'realm-card', href: closed ? null : `#/${r.id}`, 'aria-disabled': closed ? 'true' : null },
         el('div', { class: 'realm-art' }, art ? el('img', { src: art, alt: '', loading: 'eager', onerror: e => e.target.replaceWith(mark()) }) : mark()),
         el('div', { class: 'realm-body' },
           el('h3', { text: r.name }),
@@ -263,7 +281,8 @@
             ? el('p', { class: 'realm-launch', text: `Opens ${launch.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/London' })}` })
             : el('p', { class: 'realm-online', 'data-realm-count': r.id, hidden: n == null }, el('span', { class: 'dot' }), el('span', { text: n == null ? '' : `${n} online` })),
           r.blurb ? el('p', { class: 'realm-blurb', text: r.blurb }) : null,
-          el('span', { class: 'btn block lg', text: `Shop ${r.name}` })));
+          closed ? el('span', { class: 'btn block lg', 'aria-disabled': 'true', text: `Store opens ${ukDate(r.storeOpensAt)}` })
+            : el('span', { class: 'btn block lg', text: `Shop ${r.name}` })));
       if (/^#[0-9a-f]{6}$/i.test(r.accent || '')) card.style.setProperty('--realm', r.accent); // CSSOM, allowed by the CSP
       grid.append(card);
     }
@@ -735,13 +754,13 @@
     const ctx = cv.getContext('2d'); let w, h, flakes = [];
     const size = () => { w = cv.width = cv.offsetWidth * devicePixelRatio; h = cv.height = cv.offsetHeight * devicePixelRatio; };
     size(); addEventListener('resize', size);
-    const n = Math.min(90, Math.round(cv.offsetWidth / 16));
+    const n = Math.min(110, Math.round(cv.offsetWidth / 14));
     for (let i = 0; i < n; i++) flakes.push({ x: Math.random() * w, y: Math.random() * h, r: (Math.random() * 1.8 + .6) * devicePixelRatio, s: Math.random() * .5 + .25, d: Math.random() * Math.PI * 2 });
     let visible = true;
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(cv);
     (function tick() {
       if (visible && !document.hidden) {
-        ctx.clearRect(0, 0, w, h); ctx.fillStyle = 'rgba(238,246,255,.8)'; ctx.beginPath();
+        ctx.clearRect(0, 0, w, h); ctx.fillStyle = 'rgba(238,246,255,.75)'; ctx.beginPath();
         for (const f of flakes) {
           f.y += f.s * devicePixelRatio; f.d += .01; f.x += Math.sin(f.d) * .3 * devicePixelRatio;
           if (f.y > h) { f.y = -5; f.x = Math.random() * w; }

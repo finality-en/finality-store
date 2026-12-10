@@ -49,7 +49,8 @@ h1, h2, h3 { margin: 0; line-height: 1.2; font-weight: 800; letter-spacing: -.01
 /* ---------- hero ---------- */
 .hero { position: relative; overflow: hidden; background: #050b18 url('img/hero-bg.svg') center bottom / cover no-repeat; border-bottom: 1px solid var(--line); }
 .hero::after { content: ""; position: absolute; inset: auto 0 0; height: 90px; background: linear-gradient(transparent, var(--night)); pointer-events: none; }
-.snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+/* snow falls over the whole page (fixed to the window), never blocks clicks */
+.snow { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 50; }
 .topnav { position: relative; z-index: 3; border-bottom: 1px solid rgba(255, 255, 255, .06); background: rgba(5, 11, 24, .45); backdrop-filter: blur(8px); }
 .topnav-inner { display: flex; align-items: center; gap: 16px; min-height: 64px; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--snow); font-weight: 800; font-size: 16px; }
@@ -372,7 +373,14 @@ details.faq p { margin: 10px 0 0; }
 /* ---------- two stores: picker, switch, compact intro ---------- */
 body.landing .playerbar, body.landing .sidebar, body.landing #open-basket { display: none; }
 body.landing .layout { grid-template-columns: minmax(0, 1fr); padding-top: 8px; }
-.picker { position: relative; z-index: 2; margin-top: -18px; }
+.picker { position: relative; z-index: 2; margin-top: -18px; isolation: isolate; }
+body.landing { overflow-x: hidden; }
+.picker-bg { position: absolute; z-index: -1; top: -60px; bottom: -120px; left: 50%; width: 100vw; transform: translateX(-50%); overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 70%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 70%, transparent); }
+.picker-bg i { position: absolute; top: -12%; bottom: -12%; width: 62%; background-size: cover; background-position: center; filter: blur(40px) saturate(1.35); opacity: .78; }
+.picker-bg .left { left: -10%; }
+.picker-bg .right { right: -10%; }
+.picker-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(80% 90% at 50% 50%, rgba(7, 14, 28, .1), rgba(7, 14, 28, .7)); }
 .picker h2 { text-align: center; font-size: 24px; margin: 0 0 20px; }
 .picker-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; max-width: 1040px; margin: 0 auto; }
 .realm-card { --realm: var(--ice); display: flex; flex-direction: column; overflow: hidden; border-radius: 22px; background: var(--panel); border: 1px solid color-mix(in srgb, var(--realm) 45%, transparent); color: var(--snow); text-align: center; box-shadow: var(--shadow); transition: box-shadow .18s, border-color .18s; }
@@ -391,6 +399,8 @@ body.landing .layout { grid-template-columns: minmax(0, 1fr); padding-top: 8px; 
 .realm-online .dot { width: 7px; height: 7px; border-radius: 50%; background: #04210f; }
 .realm-launch { background: var(--gold); color: #3a2800; }
 .realm-blurb { margin: 0; color: var(--muted); font-size: 14px; }
+.realm-card.closed { cursor: default; }
+.realm-card.closed .btn { background: var(--panel-3); color: var(--muted); cursor: not-allowed; }
 .realm-card .btn { margin-top: 6px; width: 100%; background: var(--realm); color: #071019; }
 .picker-foot { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 26px auto 0; text-align: center; }
 .picker-foot p { margin: 0; font-size: 14px; }

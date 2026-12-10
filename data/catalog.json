@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T18:17:55.317Z",
+  "generatedAt": "2026-12-10T18:25:23.602Z",
   "store": {
     "name": "Finality SMP",
     "tagline": "Welcome to the official Finality SMP store.",
@@ -46,7 +46,8 @@
         "blurb": "Custom classes, KOTH and custom items.",
         "accent": "#ff6a45",
         "image": "",
-        "launchAt": null
+        "launchAt": null,
+        "storeOpensAt": null
       },
       {
         "id": "diamond",
@@ -54,7 +55,8 @@
         "blurb": "A fresh survival world.",
         "accent": "#5cd3ff",
         "image": "",
-        "launchAt": "2026-12-19T00:00:00Z"
+        "launchAt": "2026-12-19T00:00:00Z",
+        "storeOpensAt": "2026-12-18T00:00:00Z"
       }
     ]
   },
