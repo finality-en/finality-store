@@ -1,6 +1,14 @@
 {
-  "generatedAt": "2026-12-11T20:15:55.109Z",
+  "generatedAt": "2026-12-11T20:16:01.980Z",
   "recentPayments": [
+    {
+      "player": "lustdies",
+      "edition": "java",
+      "items": [
+        "Finality Key"
+      ],
+      "at": 1797020156570
+    },
     {
       "player": "lustdies",
       "edition": "java",
@@ -40,15 +48,6 @@
         "3× Relic Key"
       ],
       "at": 1796691114521
-    },
-    {
-      "player": "SirRolex",
-      "edition": "java",
-      "items": [
-        "5× Kill Effect Lootbox",
-        "Frostbite Bundle"
-      ],
-      "at": 1796599629795
     }
   ],
   "topCustomer": {
@@ -61,19 +60,19 @@
   },
   "server": {
     "online": true,
-    "players": 17,
+    "players": 15,
     "max": 700
   },
   "realms": {
     "spearmace": {
-      "players": 16
+      "players": 14
     },
     "diamond": {
       "players": 0
     }
   },
   "players": {
-    "online": 17,
+    "online": 15,
     "max": 700
   }
 }
