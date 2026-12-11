@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T21:38:03.117Z",
+  "generatedAt": "2026-12-11T21:43:01.702Z",
   "recentPayments": [
     {
       "player": "lustdies",
@@ -54,6 +54,58 @@
     "player": "SirRolex",
     "edition": "java"
   },
+  "topCustomers": [
+    {
+      "player": "SirRolex",
+      "edition": "java",
+      "cmd": "SirRolex"
+    },
+    {
+      "player": "GodlyFisher",
+      "edition": "java",
+      "cmd": "GodlyFisher"
+    },
+    {
+      "player": "jorisverb",
+      "edition": "java",
+      "cmd": "jorisverb"
+    },
+    {
+      "player": "scientistalt12",
+      "edition": "java",
+      "cmd": "scientistalt12"
+    },
+    {
+      "player": "X0ro1",
+      "edition": "java",
+      "cmd": "X0ro1"
+    },
+    {
+      "player": "Mecrite",
+      "edition": "java",
+      "cmd": "Mecrite"
+    },
+    {
+      "player": "myolnir",
+      "edition": "java",
+      "cmd": "myolnir"
+    },
+    {
+      "player": "Octaurro",
+      "edition": "java",
+      "cmd": "Octaurro"
+    },
+    {
+      "player": "lustdies",
+      "edition": "java",
+      "cmd": "lustdies"
+    },
+    {
+      "player": "BladeeMC",
+      "edition": "java",
+      "cmd": "BladeeMC"
+    }
+  ],
   "goal": {
     "title": "Monthly server costs",
     "percent": 100
