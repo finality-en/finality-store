@@ -1,6 +1,14 @@
 {
-  "generatedAt": "2026-12-11T20:11:55.854Z",
+  "generatedAt": "2026-12-11T20:14:57.165Z",
   "recentPayments": [
+    {
+      "player": "lustdies",
+      "edition": "java",
+      "items": [
+        "Relic Key"
+      ],
+      "at": 1797020080228
+    },
     {
       "player": "SirRolex",
       "edition": "java",
@@ -41,14 +49,6 @@
         "Frostbite Bundle"
       ],
       "at": 1796599629795
-    },
-    {
-      "player": "SirRolex",
-      "edition": "java",
-      "items": [
-        "12× Relic Key"
-      ],
-      "at": 1796596793736
     }
   ],
   "topCustomer": {
@@ -61,19 +61,19 @@
   },
   "server": {
     "online": true,
-    "players": 14,
+    "players": 16,
     "max": 700
   },
   "realms": {
     "spearmace": {
-      "players": 14
+      "players": 16
     },
     "diamond": {
       "players": 0
     }
   },
   "players": {
-    "online": 14,
+    "online": 16,
     "max": 700
   }
 }
