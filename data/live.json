@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T20:36:43.619Z",
+  "generatedAt": "2026-12-11T20:40:15.104Z",
   "recentPayments": [
     {
       "player": "lustdies",
@@ -60,19 +60,19 @@
   },
   "server": {
     "online": true,
-    "players": 14,
+    "players": 16,
     "max": 700
   },
   "realms": {
     "spearmace": {
-      "players": 13
+      "players": 16
     },
     "diamond": {
       "players": 0
     }
   },
   "players": {
-    "online": 14,
+    "online": 16,
     "max": 700
   }
 }
