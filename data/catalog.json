@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T23:26:52.561Z",
+  "generatedAt": "2026-12-12T15:24:11.394Z",
   "store": {
     "name": "Finality SMP",
     "tagline": "Welcome to the official Finality SMP store.",
@@ -1214,6 +1214,34 @@
       "regularCompareAtPrice": 2175
     },
     {
+      "id": "finalityplus-rank",
+      "name": "Finality+ Rank",
+      "categoryId": "ranks",
+      "realm": "all",
+      "description": "Includes all Finality perks, plus:\n- Exclusive FINALITY+ prefix\n- 6 Player Vaults\n- Up to 27 Homes\n- Colour /nick – colours in your nickname\n- Join when the server is full\n- Hub: every Finality+ cosmetic (balloon, trail, pet, hat, wings, outfit)",
+      "body": "## Includes all Finality perks, plus:\n- Exclusive **FINALITY+** prefix\n- **6 Player Vaults**\n- Up to **27 Homes**\n- **Colour /nick** – colours in your nickname\n- **Join when the server is full**\n- **Hub:** every Finality+ cosmetic (balloon, trail, pet, hat, wings, outfit)",
+      "image": "assets/img/rank-finality.webp",
+      "kind": "standard",
+      "badge": "New",
+      "giftable": true,
+      "upgradeFrom": null,
+      "upgradeFromName": null,
+      "upgradeTier": null,
+      "maxQty": 1,
+      "price": 3825,
+      "compareAtPrice": 8500,
+      "monthlyPrice": null,
+      "contentsTitle": "",
+      "contents": [],
+      "guiIcon": "NETHER_STAR",
+      "links": {
+        "once": "https://buy.stripe.com/3cI7sM3MbgSUfTQb7S9AA0X",
+        "monthly": null
+      },
+      "regularPrice": 8500,
+      "regularCompareAtPrice": null
+    },
+    {
       "id": "bundle-inferno",
       "name": "Inferno Bundle",
       "categoryId": "cosmetics",
@@ -1808,6 +1836,90 @@
         "once": "https://buy.stripe.com/00w9AU0zZeKM7nkgsc9AA0H",
         "monthly": null
       }
+    },
+    {
+      "id": "finality-finalityplus",
+      "name": "Finality → Finality+",
+      "categoryId": "rank-upgrades",
+      "realm": "all",
+      "description": "Already Finality? Upgrade to Finality+ and only pay the difference.",
+      "body": "Already Finality? Upgrade to Finality+ and only pay the difference.",
+      "image": "assets/img/upgrade-mvp-finality.webp",
+      "kind": "standard",
+      "badge": "",
+      "giftable": false,
+      "upgradeFrom": "finality-rank",
+      "upgradeFromName": "Finality Rank",
+      "upgradeTier": "finality",
+      "maxQty": 1,
+      "price": 1575,
+      "compareAtPrice": 3500,
+      "monthlyPrice": null,
+      "contentsTitle": "",
+      "contents": [],
+      "guiIcon": "NETHER_STAR",
+      "links": {
+        "once": "https://buy.stripe.com/dRm5kE1E35ac4b82Bm9AA0Y",
+        "monthly": null
+      },
+      "regularPrice": 3500,
+      "regularCompareAtPrice": null
+    },
+    {
+      "id": "mvp-finalityplus",
+      "name": "MVP → Finality+",
+      "categoryId": "rank-upgrades",
+      "realm": "all",
+      "description": "Already MVP? Upgrade to Finality+ and only pay the difference.",
+      "body": "Already MVP? Upgrade to Finality+ and only pay the difference.",
+      "image": "assets/img/upgrade-mvp-finality.webp",
+      "kind": "standard",
+      "badge": "",
+      "giftable": false,
+      "upgradeFrom": "mvp-rank",
+      "upgradeFromName": "MVP Rank",
+      "upgradeTier": "mvp",
+      "maxQty": 1,
+      "price": 2700,
+      "compareAtPrice": 6000,
+      "monthlyPrice": null,
+      "contentsTitle": "",
+      "contents": [],
+      "guiIcon": "NETHER_STAR",
+      "links": {
+        "once": "https://buy.stripe.com/7sY14o3MbfOQ0YWb7S9AA0Z",
+        "monthly": null
+      },
+      "regularPrice": 6000,
+      "regularCompareAtPrice": null
+    },
+    {
+      "id": "vip-finalityplus",
+      "name": "VIP → Finality+",
+      "categoryId": "rank-upgrades",
+      "realm": "all",
+      "description": "Already VIP? Upgrade to Finality+ and only pay the difference.",
+      "body": "Already VIP? Upgrade to Finality+ and only pay the difference.",
+      "image": "assets/img/upgrade-mvp-finality.webp",
+      "kind": "standard",
+      "badge": "",
+      "giftable": false,
+      "upgradeFrom": "vip-rank",
+      "upgradeFromName": "VIP Rank",
+      "upgradeTier": "vip",
+      "maxQty": 1,
+      "price": 3150,
+      "compareAtPrice": 7000,
+      "monthlyPrice": null,
+      "contentsTitle": "",
+      "contents": [],
+      "guiIcon": "NETHER_STAR",
+      "links": {
+        "once": "https://buy.stripe.com/00w5kEbeD3249vs4Ju9AA10",
+        "monthly": null
+      },
+      "regularPrice": 7000,
+      "regularCompareAtPrice": null
     }
   ]
 }
