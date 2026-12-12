@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T15:27:40.161Z",
+  "generatedAt": "2026-12-12T15:28:58.856Z",
   "store": {
     "name": "Finality SMP",
     "tagline": "Welcome to the official Finality SMP store.",
@@ -71,7 +71,7 @@
     {
       "id": "ranks",
       "name": "Ranks",
-      "description": "♾️ All ranks are permanent: a one-time payment that never expires and is kept through every season reset.\nSupport the server and unlock perks. Spend $200 in total to unlock the exclusive Emerald rank, and $500 for Obsidian.",
+      "description": "♾️ All ranks are permanent: a one-time payment that never expires and is kept through every season reset.\nSupport the server and unlock perks.",
       "image": "assets/img/rank-finality.webp",
       "guiIcon": "DIAMOND"
     },
