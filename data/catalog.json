@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T15:28:58.856Z",
+  "generatedAt": "2026-12-16T18:47:26.199Z",
   "store": {
     "name": "Finality SMP",
     "tagline": "Welcome to the official Finality SMP store.",
@@ -34,11 +34,7 @@
         "threshold": 500
       }
     ],
-    "sale": {
-      "percent": 55,
-      "label": "Thanksgiving & Black Friday Sale",
-      "endsAt": null
-    },
+    "sale": null,
     "realms": [
       {
         "id": "spearmace",
@@ -155,8 +151,8 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 25,
-      "price": 135,
-      "compareAtPrice": 300,
+      "price": 300,
+      "compareAtPrice": null,
       "monthlyPrice": null,
       "contentsTitle": "Possible rewards",
       "contents": [
@@ -205,9 +201,7 @@
       "links": {
         "once": "https://buy.stripe.com/aFa00k0zZ1Y0bDA4Ju9AA09",
         "monthly": null
-      },
-      "regularPrice": 300,
-      "regularCompareAtPrice": null
+      }
     },
     {
       "id": "glacier-bundle",
@@ -234,8 +228,8 @@
           "qty": 3
         }
       ],
-      "price": 1575,
-      "compareAtPrice": 3500,
+      "price": 3500,
+      "compareAtPrice": 5175,
       "monthlyPrice": null,
       "contentsTitle": "Inside",
       "contents": [
@@ -254,9 +248,7 @@
       "links": {
         "once": "https://buy.stripe.com/eVq6oI82rfOQ8ro7VG9AA0y",
         "monthly": null
-      },
-      "regularPrice": 3500,
-      "regularCompareAtPrice": 5175
+      }
     },
     {
       "id": "ke-lootbox",
@@ -273,8 +265,8 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 25,
-      "price": 112,
-      "compareAtPrice": 250,
+      "price": 250,
+      "compareAtPrice": null,
       "monthlyPrice": null,
       "contentsTitle": "Can unlock",
       "contents": [
@@ -373,9 +365,7 @@
       "links": {
         "once": "https://buy.stripe.com/5kQ8wQ6Yn6egdLI4Ju9AA0f",
         "monthly": null
-      },
-      "regularPrice": 250,
-      "regularCompareAtPrice": null
+      }
     },
     {
       "id": "starter-kit",
@@ -392,8 +382,8 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 25,
-      "price": 337,
-      "compareAtPrice": 750,
+      "price": 750,
+      "compareAtPrice": null,
       "monthlyPrice": null,
       "contentsTitle": "Can contain",
       "contents": [
@@ -427,9 +417,7 @@
       "links": {
         "once": "https://buy.stripe.com/9B69AU82rauwgXU1xi9AA0e",
         "monthly": null
-      },
-      "regularPrice": 750,
-      "regularCompareAtPrice": null
+      }
     },
     {
       "id": "special-class-roll",
@@ -446,8 +434,8 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 25,
-      "price": 270,
-      "compareAtPrice": 600,
+      "price": 600,
+      "compareAtPrice": 1000,
       "monthlyPrice": null,
       "contentsTitle": "",
       "contents": [],
@@ -455,9 +443,7 @@
       "links": {
         "once": "https://buy.stripe.com/5kQcN6beD1Y02305Ny9AA0P",
         "monthly": null
-      },
-      "regularPrice": 600,
-      "regularCompareAtPrice": 1000
+      }
     },
     {
       "id": "vip-mvp",
@@ -474,8 +460,8 @@
       "upgradeFromName": "VIP Rank",
       "upgradeTier": "vip",
       "maxQty": 1,
-      "price": 450,
-      "compareAtPrice": 1000,
+      "price": 1000,
+      "compareAtPrice": null,
       "monthlyPrice": null,
       "contentsTitle": "",
       "contents": [],
@@ -483,9 +469,7 @@
       "links": {
         "once": "https://buy.stripe.com/eVq9AU4QffOQePM4Ju9AA04",
         "monthly": null
-      },
-      "regularPrice": 1000,
-      "regularCompareAtPrice": null
+      }
     },
     {
       "id": "vip-rank",
@@ -502,8 +486,8 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 1,
-      "price": 675,
-      "compareAtPrice": 1500,
+      "price": 1500,
+      "compareAtPrice": null,
       "monthlyPrice": null,
       "contentsTitle": "",
       "contents": [],
@@ -511,9 +495,7 @@
       "links": {
         "once": "https://buy.stripe.com/28E7sMciH3249vsb7S9AA01",
         "monthly": null
-      },
-      "regularPrice": 1500,
-      "regularCompareAtPrice": null
+      }
     },
     {
       "id": "finality-key-5",
@@ -530,8 +512,8 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 25,
-      "price": 540,
-      "compareAtPrice": 1200,
+      "price": 1200,
+      "compareAtPrice": 1500,
       "monthlyPrice": null,
       "contentsTitle": "Possible rewards",
       "contents": [
@@ -580,9 +562,7 @@
       "links": {
         "once": "https://buy.stripe.com/28EbJ282r6egfTQfo89AA0a",
         "monthly": null
-      },
-      "regularPrice": 1200,
-      "regularCompareAtPrice": 1500
+      }
     },
     {
       "id": "ke-lootbox-5",
@@ -599,8 +579,8 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 25,
-      "price": 450,
-      "compareAtPrice": 1000,
+      "price": 1000,
+      "compareAtPrice": 1250,
       "monthlyPrice": null,
       "contentsTitle": "Can unlock",
       "contents": [
@@ -699,9 +679,7 @@
       "links": {
         "once": "https://buy.stripe.com/5kQ3cwgyXfOQ2306RC9AA0g",
         "monthly": null
-      },
-      "regularPrice": 1000,
-      "regularCompareAtPrice": 1250
+      }
     },
     {
       "id": "5x-special-class-roll",
@@ -718,8 +696,8 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 25,
-      "price": 1237,
-      "compareAtPrice": 2750,
+      "price": 2750,
+      "compareAtPrice": 3000,
       "monthlyPrice": null,
       "contentsTitle": "",
       "contents": [],
@@ -727,9 +705,7 @@
       "links": {
         "once": "https://buy.stripe.com/aFa28s3MbdGI7nkcbW9AA0N",
         "monthly": null
-      },
-      "regularPrice": 2750,
-      "regularCompareAtPrice": 3000
+      }
     },
     {
       "id": "class-hunter-bundle",
@@ -760,8 +736,8 @@
           "qty": 2
         }
       ],
-      "price": 1575,
-      "compareAtPrice": 3500,
+      "price": 3500,
+      "compareAtPrice": 4750,
       "monthlyPrice": null,
       "contentsTitle": "Inside",
       "contents": [
@@ -785,9 +761,7 @@
       "links": {
         "once": "https://buy.stripe.com/fZufZibeD6eggXU6RC9AA0Q",
         "monthly": null
-      },
-      "regularPrice": 3500,
-      "regularCompareAtPrice": 4750
+      }
     },
     {
       "id": "frostfang",
@@ -832,8 +806,8 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 25,
-      "price": 675,
-      "compareAtPrice": 1500,
+      "price": 1500,
+      "compareAtPrice": null,
       "monthlyPrice": null,
       "contentsTitle": "One of",
       "contents": [
@@ -862,9 +836,7 @@
       "links": {
         "once": "https://buy.stripe.com/8x2dRaeqP3242304Ju9AA0x",
         "monthly": null
-      },
-      "regularPrice": 1500,
-      "regularCompareAtPrice": null
+      }
     },
     {
       "id": "mvp-finality",
@@ -881,8 +853,8 @@
       "upgradeFromName": "MVP Rank",
       "upgradeTier": "mvp",
       "maxQty": 1,
-      "price": 1125,
-      "compareAtPrice": 2500,
+      "price": 2500,
+      "compareAtPrice": null,
       "monthlyPrice": null,
       "contentsTitle": "",
       "contents": [],
@@ -890,9 +862,7 @@
       "links": {
         "once": "https://buy.stripe.com/4gM3cweqP6eg9vsfo89AA05",
         "monthly": null
-      },
-      "regularPrice": 2500,
-      "regularCompareAtPrice": null
+      }
     },
     {
       "id": "mvp-rank",
@@ -909,8 +879,8 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 1,
-      "price": 1125,
-      "compareAtPrice": 2500,
+      "price": 2500,
+      "compareAtPrice": null,
       "monthlyPrice": null,
       "contentsTitle": "",
       "contents": [],
@@ -918,9 +888,7 @@
       "links": {
         "once": "https://buy.stripe.com/bJefZi0zZfOQ0YWgsc9AA02",
         "monthly": null
-      },
-      "regularPrice": 2500,
-      "regularCompareAtPrice": null
+      }
     },
     {
       "id": "finality-rank",
@@ -937,8 +905,8 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 1,
-      "price": 2250,
-      "compareAtPrice": 5000,
+      "price": 5000,
+      "compareAtPrice": null,
       "monthlyPrice": null,
       "contentsTitle": "",
       "contents": [],
@@ -946,9 +914,7 @@
       "links": {
         "once": "https://buy.stripe.com/bJebJ2aaz7ikgXU8ZK9AA03",
         "monthly": null
-      },
-      "regularPrice": 5000,
-      "regularCompareAtPrice": null
+      }
     },
     {
       "id": "bundle-frostbite",
@@ -965,8 +931,8 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 1,
-      "price": 270,
-      "compareAtPrice": 600,
+      "price": 600,
+      "compareAtPrice": null,
       "monthlyPrice": null,
       "contentsTitle": "Included",
       "contents": [
@@ -995,9 +961,7 @@
       "links": {
         "once": "https://buy.stripe.com/00w6oI2I71Y03741xi9AA0h",
         "monthly": null
-      },
-      "regularPrice": 600,
-      "regularCompareAtPrice": null
+      }
     },
     {
       "id": "key-mega-bundle",
@@ -1028,8 +992,8 @@
           "qty": 2
         }
       ],
-      "price": 2025,
-      "compareAtPrice": 4500,
+      "price": 4500,
+      "compareAtPrice": 7125,
       "monthlyPrice": null,
       "contentsTitle": "Inside",
       "contents": [
@@ -1053,9 +1017,7 @@
       "links": {
         "once": "https://buy.stripe.com/00waEYgyX6eg7nk3Fq9AA0A",
         "monthly": null
-      },
-      "regularPrice": 4500,
-      "regularCompareAtPrice": 7125
+      }
     },
     {
       "id": "relic-key",
@@ -1072,8 +1034,8 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 25,
-      "price": 326,
-      "compareAtPrice": 725,
+      "price": 725,
+      "compareAtPrice": null,
       "monthlyPrice": null,
       "contentsTitle": "Possible rewards",
       "contents": [
@@ -1117,9 +1079,7 @@
       "links": {
         "once": "https://buy.stripe.com/9B6cN6gyX7ikcHE4Ju9AA0o",
         "monthly": null
-      },
-      "regularPrice": 725,
-      "regularCompareAtPrice": null
+      }
     },
     {
       "id": "vip-finality",
@@ -1136,8 +1096,8 @@
       "upgradeFromName": "VIP Rank",
       "upgradeTier": "vip",
       "maxQty": 1,
-      "price": 1575,
-      "compareAtPrice": 3500,
+      "price": 3500,
+      "compareAtPrice": null,
       "monthlyPrice": null,
       "contentsTitle": "",
       "contents": [],
@@ -1145,9 +1105,7 @@
       "links": {
         "once": "https://buy.stripe.com/8x2aEY82rbyA7nkb7S9AA06",
         "monthly": null
-      },
-      "regularPrice": 3500,
-      "regularCompareAtPrice": null
+      }
     },
     {
       "id": "relic-key-3",
@@ -1164,8 +1122,8 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 25,
-      "price": 787,
-      "compareAtPrice": 1750,
+      "price": 1750,
+      "compareAtPrice": 2175,
       "monthlyPrice": null,
       "contentsTitle": "Possible rewards",
       "contents": [
@@ -1209,9 +1167,7 @@
       "links": {
         "once": "https://buy.stripe.com/bJe7sMciH6eg2303Fq9AA0p",
         "monthly": null
-      },
-      "regularPrice": 1750,
-      "regularCompareAtPrice": 2175
+      }
     },
     {
       "id": "finalityplus-rank",
@@ -1228,8 +1184,8 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 1,
-      "price": 3825,
-      "compareAtPrice": 8500,
+      "price": 8500,
+      "compareAtPrice": null,
       "monthlyPrice": null,
       "contentsTitle": "",
       "contents": [],
@@ -1237,9 +1193,7 @@
       "links": {
         "once": "https://buy.stripe.com/8x2cN6eqPauwfTQb7S9AA11",
         "monthly": null
-      },
-      "regularPrice": 8500,
-      "regularCompareAtPrice": null
+      }
     },
     {
       "id": "bundle-inferno",
@@ -1256,8 +1210,8 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 1,
-      "price": 270,
-      "compareAtPrice": 600,
+      "price": 600,
+      "compareAtPrice": null,
       "monthlyPrice": null,
       "contentsTitle": "Included",
       "contents": [
@@ -1286,9 +1240,7 @@
       "links": {
         "once": "https://buy.stripe.com/14AcN682r6eg230cbW9AA0i",
         "monthly": null
-      },
-      "regularPrice": 600,
-      "regularCompareAtPrice": null
+      }
     },
     {
       "id": "season-domination-bundle",
@@ -1327,8 +1279,8 @@
           "qty": 5
         }
       ],
-      "price": 5355,
-      "compareAtPrice": 11900,
+      "price": 11900,
+      "compareAtPrice": 16425,
       "monthlyPrice": null,
       "contentsTitle": "Inside",
       "contents": [
@@ -1362,9 +1314,7 @@
       "links": {
         "once": "https://buy.stripe.com/6oU4gAeqP8mo0YW4Ju9AA0B",
         "monthly": null
-      },
-      "regularPrice": 11900,
-      "regularCompareAtPrice": 16425
+      }
     },
     {
       "id": "3-relic-key-copy",
@@ -1381,8 +1331,8 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 25,
-      "price": 3150,
-      "compareAtPrice": 7000,
+      "price": 7000,
+      "compareAtPrice": 8700,
       "monthlyPrice": null,
       "contentsTitle": "Possible rewards",
       "contents": [
@@ -1426,9 +1376,7 @@
       "links": {
         "once": "https://buy.stripe.com/5kQ14o6YndGI5fccbW9AA0u",
         "monthly": null
-      },
-      "regularPrice": 7000,
-      "regularCompareAtPrice": 8700
+      }
     },
     {
       "id": "3-relic-key-copy-2",
@@ -1445,8 +1393,8 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 25,
-      "price": 1575,
-      "compareAtPrice": 3500,
+      "price": 3500,
+      "compareAtPrice": 4350,
       "monthlyPrice": null,
       "contentsTitle": "Possible rewards",
       "contents": [
@@ -1490,9 +1438,7 @@
       "links": {
         "once": "https://buy.stripe.com/7sY3cw5UjcCE8ro8ZK9AA0w",
         "monthly": null
-      },
-      "regularPrice": 3500,
-      "regularCompareAtPrice": 4350
+      }
     },
     {
       "id": "bundle-celestial",
@@ -1509,8 +1455,8 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 1,
-      "price": 270,
-      "compareAtPrice": 600,
+      "price": 600,
+      "compareAtPrice": null,
       "monthlyPrice": null,
       "contentsTitle": "Included",
       "contents": [
@@ -1539,9 +1485,7 @@
       "links": {
         "once": "https://buy.stripe.com/8x214ogyXgSUgXUgsc9AA0j",
         "monthly": null
-      },
-      "regularPrice": 600,
-      "regularCompareAtPrice": null
+      }
     },
     {
       "id": "christmas-bundle",
@@ -1612,8 +1556,8 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 25,
-      "price": 900,
-      "compareAtPrice": 2000,
+      "price": 2000,
+      "compareAtPrice": 2500,
       "monthlyPrice": null,
       "contentsTitle": "Included",
       "contents": [
@@ -1637,9 +1581,7 @@
       "links": {
         "once": "https://buy.stripe.com/7sY9AU4Qf0TWgXU8ZK9AA0q",
         "monthly": null
-      },
-      "regularPrice": 2000,
-      "regularCompareAtPrice": 2500
+      }
     },
     {
       "id": "bundle-party",
@@ -1656,8 +1598,8 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 1,
-      "price": 270,
-      "compareAtPrice": 600,
+      "price": 600,
+      "compareAtPrice": null,
       "monthlyPrice": null,
       "contentsTitle": "Included",
       "contents": [
@@ -1686,9 +1628,7 @@
       "links": {
         "once": "https://buy.stripe.com/fZuaEYbeDfOQ4b8gsc9AA0k",
         "monthly": null
-      },
-      "regularPrice": 600,
-      "regularCompareAtPrice": null
+      }
     },
     {
       "id": "ke-collection",
@@ -1705,8 +1645,8 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 1,
-      "price": 1125,
-      "compareAtPrice": 2500,
+      "price": 2500,
+      "compareAtPrice": 3600,
       "monthlyPrice": null,
       "contentsTitle": "Included",
       "contents": [
@@ -1805,9 +1745,7 @@
       "links": {
         "once": "https://buy.stripe.com/5kQ5kEdmL1Y03741xi9AA0l",
         "monthly": null
-      },
-      "regularPrice": 2500,
-      "regularCompareAtPrice": 3600
+      }
     },
     {
       "id": "santa-hat",
@@ -1852,8 +1790,8 @@
       "upgradeFromName": "Finality Rank",
       "upgradeTier": "finality",
       "maxQty": 1,
-      "price": 1575,
-      "compareAtPrice": 3500,
+      "price": 3500,
+      "compareAtPrice": null,
       "monthlyPrice": null,
       "contentsTitle": "",
       "contents": [],
@@ -1861,9 +1799,7 @@
       "links": {
         "once": "https://buy.stripe.com/14A7sM96v4689vsb7S9AA12",
         "monthly": null
-      },
-      "regularPrice": 3500,
-      "regularCompareAtPrice": null
+      }
     },
     {
       "id": "mvp-finalityplus",
@@ -1880,8 +1816,8 @@
       "upgradeFromName": "MVP Rank",
       "upgradeTier": "mvp",
       "maxQty": 1,
-      "price": 2700,
-      "compareAtPrice": 6000,
+      "price": 6000,
+      "compareAtPrice": null,
       "monthlyPrice": null,
       "contentsTitle": "",
       "contents": [],
@@ -1889,9 +1825,7 @@
       "links": {
         "once": "https://buy.stripe.com/5kQaEY2I7324gXUa3O9AA13",
         "monthly": null
-      },
-      "regularPrice": 6000,
-      "regularCompareAtPrice": null
+      }
     },
     {
       "id": "vip-finalityplus",
@@ -1908,8 +1842,8 @@
       "upgradeFromName": "VIP Rank",
       "upgradeTier": "vip",
       "maxQty": 1,
-      "price": 3150,
-      "compareAtPrice": 7000,
+      "price": 7000,
+      "compareAtPrice": null,
       "monthlyPrice": null,
       "contentsTitle": "",
       "contents": [],
@@ -1917,9 +1851,7 @@
       "links": {
         "once": "https://buy.stripe.com/5kQ5kEgyXdGI7nk4Ju9AA14",
         "monthly": null
-      },
-      "regularPrice": 7000,
-      "regularCompareAtPrice": null
+      }
     }
   ]
 }
