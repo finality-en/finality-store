@@ -23,7 +23,7 @@ html[data-realm="diamond"][data-realm]{--realm:#7fe1ff}
 
 /* ---- hero: the server's own art, blurred, with a big title ---- */
 :is(html[data-realm]:not([data-realm=""]),html.store-a) .hero{background:#0c0d11;border-bottom:2px solid #000;isolation:isolate}
-:is(html[data-realm]:not([data-realm=""]),html.store-a) .hero::before{content:"";position:absolute;inset:-30px;z-index:-1;background:center/cover no-repeat;filter:blur(7px) brightness(.6) saturate(1.1)}
+:is(html[data-realm]:not([data-realm=""]),html.store-a) .hero::before{content:"";position:absolute;inset:-30px;z-index:-1;background:center/cover no-repeat;filter:blur(2.5px) brightness(.72) saturate(1.1)}
 html[data-realm="spearmace"][data-realm] .hero::before{background-image:url(img/hero-spearmace.webp)}
 html[data-realm="diamond"][data-realm] .hero::before{background-image:url(img/hero-diamond.webp)}
 :is(html[data-realm]:not([data-realm=""]),html.store-a) .hero::after{height:120px;background:linear-gradient(transparent,var(--night))}
