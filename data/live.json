@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T18:58:18.748Z",
+  "generatedAt": "2026-12-19T18:59:59.444Z",
   "recentPayments": [
     {
       "player": "starsmcc",
@@ -112,7 +112,7 @@
   },
   "server": {
     "online": true,
-    "players": 17,
+    "players": 16,
     "max": 700
   },
   "realms": {
@@ -120,11 +120,11 @@
       "players": 2
     },
     "diamond": {
-      "players": 15
+      "players": 14
     }
   },
   "players": {
-    "online": 17,
+    "online": 16,
     "max": 700
   }
 }
