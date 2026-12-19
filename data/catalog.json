@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T18:47:26.199Z",
+  "generatedAt": "2026-12-19T13:00:09.311Z",
   "store": {
     "name": "Finality SMP",
     "tagline": "Welcome to the official Finality SMP store.",
@@ -51,8 +51,8 @@
         "blurb": "A fresh survival world.",
         "accent": "#5cd3ff",
         "image": "",
-        "launchAt": "2026-12-19T13:00:00Z",
-        "storeOpensAt": "2026-12-19T13:00:00Z"
+        "launchAt": null,
+        "storeOpensAt": null
       }
     ]
   },
