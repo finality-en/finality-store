@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T20:28:19.113Z",
+  "generatedAt": "2026-12-20T20:28:49.525Z",
   "recentPayments": [
     {
       "player": "starsmcc",
@@ -117,7 +117,7 @@
   },
   "realms": {
     "spearmace": {
-      "players": 2
+      "players": 1
     },
     "diamond": {
       "players": 31
