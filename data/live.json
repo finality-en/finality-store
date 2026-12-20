@@ -1,6 +1,14 @@
 {
-  "generatedAt": "2026-12-20T22:37:02.136Z",
+  "generatedAt": "2026-12-20T22:40:47.520Z",
   "recentPayments": [
+    {
+      "player": "Chrisma",
+      "edition": "java",
+      "items": [
+        "3× Relic Key"
+      ],
+      "at": 1797806432758
+    },
     {
       "player": "starsmcc",
       "edition": "java",
@@ -40,14 +48,6 @@
         "12× Relic Key"
       ],
       "at": 1796829444193
-    },
-    {
-      "player": "Octaurro",
-      "edition": "java",
-      "items": [
-        "Relic Key"
-      ],
-      "at": 1796750563633
     }
   ],
   "topCustomer": {
@@ -76,6 +76,11 @@
       "cmd": "jorisverb"
     },
     {
+      "player": "Chrisma",
+      "edition": "java",
+      "cmd": "Chrisma"
+    },
+    {
       "player": "scientistalt12",
       "edition": "java",
       "cmd": "scientistalt12"
@@ -99,11 +104,6 @@
       "player": "Octaurro",
       "edition": "java",
       "cmd": "Octaurro"
-    },
-    {
-      "player": "lustdies",
-      "edition": "java",
-      "cmd": "lustdies"
     }
   ],
   "goal": {
@@ -117,10 +117,10 @@
   },
   "realms": {
     "spearmace": {
-      "players": 1
+      "players": 0
     },
     "diamond": {
-      "players": 14
+      "players": 15
     }
   },
   "players": {
