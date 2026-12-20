@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T22:35:42.981Z",
+  "generatedAt": "2026-12-20T22:37:02.135Z",
   "store": {
     "name": "Finality SMP",
     "tagline": "Welcome to the official Finality SMP store.",
@@ -1366,6 +1366,68 @@
       }
     },
     {
+      "id": "relic-key-3-diamond",
+      "name": "3× Relic Key",
+      "categoryId": "crate-keys",
+      "realm": "diamond",
+      "description": "Three mythic keys for the Relic Vault.\n- Demonic, Astral and Glacier gear\n- Class rolls and tokens",
+      "body": "Three mythic keys for the Relic Vault.\r\n- Demonic, Astral and Glacier gear\r\n- Class rolls and tokens",
+      "image": "assets/img/key-relic-3.webp",
+      "kind": "standard",
+      "badge": "Save 15%",
+      "giftable": true,
+      "upgradeFrom": null,
+      "upgradeFromName": null,
+      "upgradeTier": null,
+      "maxQty": 25,
+      "price": 1849,
+      "compareAtPrice": 2175,
+      "monthlyPrice": null,
+      "contentsTitle": "Possible rewards",
+      "contents": [
+        {
+          "name": "Demonic gear",
+          "image": "",
+          "note": "Rare"
+        },
+        {
+          "name": "Astral gear",
+          "image": "assets/img/item-ender-pearl.webp",
+          "note": ""
+        },
+        {
+          "name": "Glacier gear",
+          "image": "assets/img/item-frost-chestplate.webp",
+          "note": ""
+        },
+        {
+          "name": "Special Class Roll",
+          "image": "",
+          "note": ""
+        },
+        {
+          "name": "Class Upgrade Token",
+          "image": "",
+          "note": ""
+        },
+        {
+          "name": "Extra Class Token",
+          "image": "",
+          "note": ""
+        },
+        {
+          "name": "Class Reset Token",
+          "image": "",
+          "note": ""
+        }
+      ],
+      "guiIcon": "NETHER_STAR",
+      "links": {
+        "once": "https://buy.stripe.com/3cI4gAdmLauwcHE1xi9AA1f",
+        "monthly": null
+      }
+    },
+    {
       "id": "finalityplus-rank",
       "name": "Finality+ Rank",
       "categoryId": "ranks",
@@ -1776,6 +1838,68 @@
       "guiIcon": "CHEST_MINECART",
       "links": {
         "once": "https://buy.stripe.com/7sY9AU4Qf0TWgXU8ZK9AA0q",
+        "monthly": null
+      }
+    },
+    {
+      "id": "3-relic-key-copy-diamond",
+      "name": "12× Relic Key",
+      "categoryId": "crate-keys",
+      "realm": "diamond",
+      "description": "Three mythic keys for the Relic Vault.\n- Demonic, Astral and Glacier gear\n- Class rolls and tokens",
+      "body": "Three mythic keys for the Relic Vault.\r\n- Demonic, Astral and Glacier gear\r\n- Class rolls and tokens",
+      "image": "assets/img/key-relic-3.webp",
+      "kind": "standard",
+      "badge": "Save 30%",
+      "giftable": true,
+      "upgradeFrom": null,
+      "upgradeFromName": null,
+      "upgradeTier": null,
+      "maxQty": 25,
+      "price": 6090,
+      "compareAtPrice": 8700,
+      "monthlyPrice": null,
+      "contentsTitle": "Possible rewards",
+      "contents": [
+        {
+          "name": "Demonic gear",
+          "image": "",
+          "note": "Rare"
+        },
+        {
+          "name": "Astral gear",
+          "image": "assets/img/item-ender-pearl.webp",
+          "note": ""
+        },
+        {
+          "name": "Glacier gear",
+          "image": "assets/img/item-frost-chestplate.webp",
+          "note": ""
+        },
+        {
+          "name": "Special Class Roll",
+          "image": "",
+          "note": ""
+        },
+        {
+          "name": "Class Upgrade Token",
+          "image": "",
+          "note": ""
+        },
+        {
+          "name": "Extra Class Token",
+          "image": "",
+          "note": ""
+        },
+        {
+          "name": "Class Reset Token",
+          "image": "",
+          "note": ""
+        }
+      ],
+      "guiIcon": "NETHER_STAR",
+      "links": {
+        "once": "https://buy.stripe.com/8x28wQgyX3240YWcbW9AA1g",
         "monthly": null
       }
     },
