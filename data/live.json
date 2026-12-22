@@ -1,6 +1,14 @@
 {
-  "generatedAt": "2026-12-22T03:06:57.112Z",
+  "generatedAt": "2026-12-22T03:07:47.331Z",
   "recentPayments": [
+    {
+      "player": "SirRolex",
+      "edition": "java",
+      "items": [
+        "12× Relic Key"
+      ],
+      "at": 1797908845099
+    },
     {
       "player": "Chrisma",
       "edition": "java",
@@ -40,14 +48,6 @@
         "Relic Key"
       ],
       "at": 1797020080228
-    },
-    {
-      "player": "SirRolex",
-      "edition": "java",
-      "items": [
-        "12× Relic Key"
-      ],
-      "at": 1796829444193
     }
   ],
   "topCustomer": {
