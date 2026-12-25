@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T11:21:06.431Z",
+  "generatedAt": "2026-12-25T11:24:15.113Z",
   "recentPayments": [
     {
       "player": "SirRolex",
@@ -112,19 +112,19 @@
   },
   "server": {
     "online": true,
-    "players": 7,
+    "players": 6,
     "max": 700
   },
   "realms": {
     "spearmace": {
-      "players": 2
+      "players": 1
     },
     "diamond": {
       "players": 5
     }
   },
   "players": {
-    "online": 7,
+    "online": 6,
     "max": 700
   }
 }
