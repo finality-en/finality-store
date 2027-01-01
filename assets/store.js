@@ -391,7 +391,7 @@
     const realm = realmOf(S.realm);
     frag.append(el('section', { class: 'intro compact' },
       el('div', {}, el('h2', { text: `${realm?.name || c.store.name} store` }),
-        el('p', { text: 'Delivered in game within a minute. Offline? It arrives the next time you join. Ranks work on every Finality server.' }))));
+        el('p', { text: `${S.realm === 'diamond' ? 'The new season is live. ' : ''}Delivered in game within a minute. Offline? It arrives the next time you join. Ranks work on every Finality server.` }))));
     if (c.demo || !c.packages.length) {
       frag.append(el('div', { class: 'empty-state', text: 'The store is being set up. Packages will appear here shortly.' }));
       return frag;

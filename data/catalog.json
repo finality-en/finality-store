@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T19:16:11.961Z",
+  "generatedAt": "2027-01-01T19:18:07.166Z",
   "store": {
     "name": "Finality SMP",
     "tagline": "Welcome to the official Finality SMP store.",
@@ -80,8 +80,8 @@
       "name": "Finality Key",
       "categoryId": "crate-keys",
       "realm": "diamond",
-      "description": "One key for the store-exclusive Finality Crate at spawn.\n- Exclusive loot, premium rewards and rare prizes\n- Delivered to your inventory next time you are online",
-      "body": "One key for the store-exclusive Finality Crate at spawn.\n- Exclusive loot, premium rewards and rare prizes\n- Delivered to your inventory next time you are online",
+      "description": "One key for the Finality Crate at spawn on Diamond SMP.\n- Glacier materials, tools, armour and supplies\n- Delivered to your inventory next time you are online",
+      "body": "One key for the Finality Crate at spawn on Diamond SMP.\n\n- Glacier materials, tools, armour and supplies\n- Delivered to your inventory next time you are online",
       "image": "assets/img/key-finality.webp",
       "kind": "standard",
       "badge": "",
@@ -150,7 +150,7 @@
       "categoryId": "rank-upgrades",
       "realm": "all",
       "description": "PERMANENT UPGRADE · One-time payment, never expires and is kept through every season reset. No subscription.\nComes with a free Santa Hat! One per player, so upgrading again won't give you a second one.\nAlready VIP? Upgrade to MVP and only pay the difference.",
-      "body": "> ♾️ **PERMANENT UPGRADE** · One-time payment, **never expires** and is **kept through every season reset**. No subscription.\n\n> 🎅 **Comes with a free Santa Hat!** One per player, so upgrading again won't give you a second one.\n\nAlready VIP? Upgrade to MVP and only pay the difference.",
+      "body": "> ♾️ **PERMANENT UPGRADE** · One-time payment, **never expires** and is **kept through every season reset**. No subscription.\n\n> **Comes with a free Santa Hat!** One per player, so upgrading again won't give you a second one.\n\nAlready VIP? Upgrade to MVP and only pay the difference.",
       "image": "assets/img/upgrade-vip-mvp.webp",
       "kind": "standard",
       "badge": "♾️ Permanent",
@@ -205,8 +205,8 @@
       "name": "5× Finality Key",
       "categoryId": "crate-keys",
       "realm": "diamond",
-      "description": "Five keys for the Finality Crate.\n- Exclusive loot, premium rewards and rare prizes\n- Delivered to your inventory next time you are online",
-      "body": "Five keys for the Finality Crate.\n- Exclusive loot, premium rewards and rare prizes\n- Delivered to your inventory next time you are online",
+      "description": "Five keys for the Finality Crate at spawn on Diamond SMP.\n- Glacier materials, tools, armour and supplies\n- Delivered to your inventory next time you are online",
+      "body": "Five keys for the Finality Crate at spawn on Diamond SMP.\n\n- Glacier materials, tools, armour and supplies\n- Delivered to your inventory next time you are online",
       "image": "assets/img/key-finality-5.webp",
       "kind": "standard",
       "badge": "",
@@ -275,7 +275,7 @@
       "categoryId": "rank-upgrades",
       "realm": "all",
       "description": "PERMANENT UPGRADE · One-time payment, never expires and is kept through every season reset. No subscription.\nComes with a free Santa Hat! One per player, so upgrading again won't give you a second one.\nAlready MVP? Upgrade to Finality and only pay the difference.",
-      "body": "> ♾️ **PERMANENT UPGRADE** · One-time payment, **never expires** and is **kept through every season reset**. No subscription.\n\n> 🎅 **Comes with a free Santa Hat!** One per player, so upgrading again won't give you a second one.\n\nAlready MVP? Upgrade to Finality and only pay the difference.",
+      "body": "> ♾️ **PERMANENT UPGRADE** · One-time payment, **never expires** and is **kept through every season reset**. No subscription.\n\n> **Comes with a free Santa Hat!** One per player, so upgrading again won't give you a second one.\n\nAlready MVP? Upgrade to Finality and only pay the difference.",
       "image": "assets/img/upgrade-mvp-finality.webp",
       "kind": "standard",
       "badge": "♾️ Permanent",
@@ -303,10 +303,10 @@
       "categoryId": "ranks",
       "realm": "all",
       "description": "PERMANENT RANK · One-time payment, never expires and is kept through every season reset. No subscription.\nComes with a free Santa Hat! One per player, so upgrading again won't give you a second one.\nIncludes all VIP perks, plus:\n- 2 Player Vaults\n- Up to 10 Homes\n- No RTP Cooldown\n- Instant /tpa\n- Instant /home\n- Instant /spawn\n- /smithingtable\n- /grindstone\n- /clear – Instantly clear your inventory\n- [inv] & [ender] item showcase tags in chat\n- Exclusive MVP Kit\nSee the kit below, or use /kit in game to preview it!\nHub: everything from VIP plus the MVP Balloon, 2 more trails, a pet, a hat and the MVP Pink outfit · pink parkour blocks",
-      "body": "> ♾️ **PERMANENT RANK** · One-time payment, **never expires** and is **kept through every season reset**. No subscription.\n\n> 🎅 **Comes with a free Santa Hat!** One per player, so upgrading again won't give you a second one.\n\n## Includes all VIP perks, plus:\n- **2 Player Vaults**\n- Up to **10 Homes**\n- **No RTP Cooldown**\n- **Instant /tpa**\n- **Instant /home**\n- **Instant /spawn**\n- **/smithingtable**\n- **/grindstone**\n- **/clear** – Instantly clear your inventory\n- **[inv]** & **[ender]** item showcase tags in chat\n- **Exclusive MVP Kit**\n> ➡️ See the kit below, or use /kit in game to preview it!\n![MVP kit](assets/img/kit-mvp.webp)\nHub: everything from VIP plus the MVP Balloon, 2 more trails, a pet, a hat and the MVP Pink outfit · pink parkour blocks",
+      "body": "> ♾️ **PERMANENT RANK** · One-time payment, **never expires** and is **kept through every season reset**. No subscription.\n\n> **Comes with a free Santa Hat!** One per player, so upgrading again won't give you a second one.\n\n## Includes all VIP perks, plus:\n- **2 Player Vaults**\n- Up to **10 Homes**\n- **No RTP Cooldown**\n- **Instant /tpa**\n- **Instant /home**\n- **Instant /spawn**\n- **/smithingtable**\n- **/grindstone**\n- **/clear** – Instantly clear your inventory\n- **[inv]** & **[ender]** item showcase tags in chat\n- **Exclusive MVP Kit**\n> ➡️ See the kit below, or use /kit in game to preview it!\n![MVP kit](assets/img/kit-mvp.webp)\nHub: everything from VIP plus the MVP Balloon, 2 more trails, a pet, a hat and the MVP Pink outfit · pink parkour blocks",
       "image": "assets/img/rank-mvp.webp",
       "kind": "standard",
-      "badge": "🎅 + Santa Hat",
+      "badge": "+ Santa Hat",
       "giftable": true,
       "upgradeFrom": null,
       "upgradeFromName": null,
@@ -331,10 +331,10 @@
       "categoryId": "ranks",
       "realm": "all",
       "description": "PERMANENT RANK · One-time payment, never expires and is kept through every season reset. No subscription.\nComes with a free Santa Hat! One per player, so upgrading again won't give you a second one.\nIncludes all MVP perks, plus:\n- 5 Player Vaults\n- Up to 25 Homes\n- /near – See nearby players\n- /nick – Change your chat nickname\n- /itemname – Rename items with color formatting\n- /repair – Repair held item (5-minute cooldown)\n- No /back cooldown\n- Instant /back\n- /glow – Make yourself glow\n- Exclusive Finality Kit\nSee the kit below, or use /kit in game to preview it!\nHub: everything from MVP plus the Finality Balloon, Red Balloon, Angel Wings, 2 trails, a pet, 2 hats and 2 outfits · light blue parkour blocks",
-      "body": "> ♾️ **PERMANENT RANK** · One-time payment, **never expires** and is **kept through every season reset**. No subscription.\n\n> 🎅 **Comes with a free Santa Hat!** One per player, so upgrading again won't give you a second one.\n\n## Includes all MVP perks, plus:\n- **5 Player Vaults**\n- Up to **25 Homes**\n- **/near** – See nearby players\n- **/nick** – Change your chat nickname\n- **/itemname** – Rename items with color formatting\n- **/repair** – Repair held item (5-minute cooldown)\n- **No /back cooldown**\n- **Instant /back**\n- **/glow** – Make yourself glow\n- **Exclusive Finality Kit**\n> ➡️ See the kit below, or use /kit in game to preview it!\n![Finality kit](assets/img/kit-finality.webp)\nHub: everything from MVP plus the Finality Balloon, Red Balloon, Angel Wings, 2 trails, a pet, 2 hats and 2 outfits · light blue parkour blocks",
+      "body": "> ♾️ **PERMANENT RANK** · One-time payment, **never expires** and is **kept through every season reset**. No subscription.\n\n> **Comes with a free Santa Hat!** One per player, so upgrading again won't give you a second one.\n\n## Includes all MVP perks, plus:\n- **5 Player Vaults**\n- Up to **25 Homes**\n- **/near** – See nearby players\n- **/nick** – Change your chat nickname\n- **/itemname** – Rename items with color formatting\n- **/repair** – Repair held item (5-minute cooldown)\n- **No /back cooldown**\n- **Instant /back**\n- **/glow** – Make yourself glow\n- **Exclusive Finality Kit**\n> ➡️ See the kit below, or use /kit in game to preview it!\n![Finality kit](assets/img/kit-finality.webp)\nHub: everything from MVP plus the Finality Balloon, Red Balloon, Angel Wings, 2 trails, a pet, 2 hats and 2 outfits · light blue parkour blocks",
       "image": "assets/img/rank-finality.webp",
       "kind": "standard",
-      "badge": "🎅 + Santa Hat",
+      "badge": "+ Santa Hat",
       "giftable": true,
       "upgradeFrom": null,
       "upgradeFromName": null,
@@ -358,8 +358,8 @@
       "name": "Relic Key",
       "categoryId": "crate-keys",
       "realm": "diamond",
-      "description": "A mythic key for the Relic Vault. Rewards never repeat in the same opening.\n- Demonic, Astral and Glacier gear\n- Class rolls and tokens",
-      "body": "A mythic key for the Relic Vault. Rewards never repeat in the same opening.\r\n- Demonic, Astral and Glacier gear\r\n- Class rolls and tokens",
+      "description": "One key for the Relic Crate at spawn on Diamond SMP.\n- Class rolls and tokens\n- Astral and Glacier rewards\n- Delivered to your inventory next time you are online",
+      "body": "One key for the Relic Crate at spawn on Diamond SMP.\n\n- Class rolls and tokens\n- Astral and Glacier rewards\n- Delivered to your inventory next time you are online",
       "image": "assets/img/key-relic.webp",
       "kind": "standard",
       "badge": "",
@@ -374,22 +374,7 @@
       "contentsTitle": "Possible rewards",
       "contents": [
         {
-          "name": "Demonic gear",
-          "image": "",
-          "note": "Rare"
-        },
-        {
-          "name": "Astral gear",
-          "image": "assets/img/item-ender-pearl.webp",
-          "note": ""
-        },
-        {
-          "name": "Glacier gear",
-          "image": "assets/img/item-frost-chestplate.webp",
-          "note": ""
-        },
-        {
-          "name": "Special Class Roll",
+          "name": "Extra Class Token",
           "image": "",
           "note": ""
         },
@@ -399,13 +384,58 @@
           "note": ""
         },
         {
-          "name": "Extra Class Token",
+          "name": "Glacier Pickaxe",
+          "image": "assets/img/item-frost-pickaxe.webp",
+          "note": "Tier II"
+        },
+        {
+          "name": "Glacier Armour Lootbox",
+          "image": "assets/img/glacier-lootbox.webp",
+          "note": ""
+        },
+        {
+          "name": "Class Lootbox",
           "image": "",
           "note": ""
         },
         {
-          "name": "Class Reset Token",
+          "name": "2× Special Class Roll",
+          "image": "assets/img/class-roll.webp",
+          "note": ""
+        },
+        {
+          "name": "2× Finality Key",
+          "image": "assets/img/key-finality.webp",
+          "note": ""
+        },
+        {
+          "name": "Astral Voucher",
           "image": "",
+          "note": "A chance at an Astral weapon"
+        },
+        {
+          "name": "Glacier Voucher",
+          "image": "",
+          "note": "A chance at Glacier gear"
+        },
+        {
+          "name": "Astral Shard",
+          "image": "",
+          "note": ""
+        },
+        {
+          "name": "3× Astral Crystal",
+          "image": "assets/img/item-ender-pearl.webp",
+          "note": ""
+        },
+        {
+          "name": "2× Glacial Shard",
+          "image": "assets/img/item-ice-block.webp",
+          "note": ""
+        },
+        {
+          "name": "5× Enchanted Golden Apple",
+          "image": "assets/img/item-golden-apple.webp",
           "note": ""
         }
       ],
@@ -423,7 +453,7 @@
       "categoryId": "rank-upgrades",
       "realm": "all",
       "description": "PERMANENT UPGRADE · One-time payment, never expires and is kept through every season reset. No subscription.\nComes with a free Santa Hat! One per player, so upgrading again won't give you a second one.\nAlready VIP? Go straight to Finality and only pay the difference.",
-      "body": "> ♾️ **PERMANENT UPGRADE** · One-time payment, **never expires** and is **kept through every season reset**. No subscription.\n\n> 🎅 **Comes with a free Santa Hat!** One per player, so upgrading again won't give you a second one.\n\nAlready VIP? Go straight to Finality and only pay the difference.",
+      "body": "> ♾️ **PERMANENT UPGRADE** · One-time payment, **never expires** and is **kept through every season reset**. No subscription.\n\n> **Comes with a free Santa Hat!** One per player, so upgrading again won't give you a second one.\n\nAlready VIP? Go straight to Finality and only pay the difference.",
       "image": "assets/img/upgrade-vip-finality.webp",
       "kind": "standard",
       "badge": "♾️ Permanent",
@@ -450,8 +480,8 @@
       "name": "3× Relic Key",
       "categoryId": "crate-keys",
       "realm": "diamond",
-      "description": "Three mythic keys for the Relic Vault.\n- Demonic, Astral and Glacier gear\n- Class rolls and tokens",
-      "body": "Three mythic keys for the Relic Vault.\r\n- Demonic, Astral and Glacier gear\r\n- Class rolls and tokens",
+      "description": "Three keys for the Relic Crate at spawn on Diamond SMP.\n- Class rolls and tokens\n- Astral and Glacier rewards\n- Delivered to your inventory next time you are online",
+      "body": "Three keys for the Relic Crate at spawn on Diamond SMP.\n\n- Class rolls and tokens\n- Astral and Glacier rewards\n- Delivered to your inventory next time you are online",
       "image": "assets/img/key-relic-3.webp",
       "kind": "standard",
       "badge": "Save 15%",
@@ -466,22 +496,7 @@
       "contentsTitle": "Possible rewards",
       "contents": [
         {
-          "name": "Demonic gear",
-          "image": "",
-          "note": "Rare"
-        },
-        {
-          "name": "Astral gear",
-          "image": "assets/img/item-ender-pearl.webp",
-          "note": ""
-        },
-        {
-          "name": "Glacier gear",
-          "image": "assets/img/item-frost-chestplate.webp",
-          "note": ""
-        },
-        {
-          "name": "Special Class Roll",
+          "name": "Extra Class Token",
           "image": "",
           "note": ""
         },
@@ -491,13 +506,58 @@
           "note": ""
         },
         {
-          "name": "Extra Class Token",
+          "name": "Glacier Pickaxe",
+          "image": "assets/img/item-frost-pickaxe.webp",
+          "note": "Tier II"
+        },
+        {
+          "name": "Glacier Armour Lootbox",
+          "image": "assets/img/glacier-lootbox.webp",
+          "note": ""
+        },
+        {
+          "name": "Class Lootbox",
           "image": "",
           "note": ""
         },
         {
-          "name": "Class Reset Token",
+          "name": "2× Special Class Roll",
+          "image": "assets/img/class-roll.webp",
+          "note": ""
+        },
+        {
+          "name": "2× Finality Key",
+          "image": "assets/img/key-finality.webp",
+          "note": ""
+        },
+        {
+          "name": "Astral Voucher",
           "image": "",
+          "note": "A chance at an Astral weapon"
+        },
+        {
+          "name": "Glacier Voucher",
+          "image": "",
+          "note": "A chance at Glacier gear"
+        },
+        {
+          "name": "Astral Shard",
+          "image": "",
+          "note": ""
+        },
+        {
+          "name": "3× Astral Crystal",
+          "image": "assets/img/item-ender-pearl.webp",
+          "note": ""
+        },
+        {
+          "name": "2× Glacial Shard",
+          "image": "assets/img/item-ice-block.webp",
+          "note": ""
+        },
+        {
+          "name": "5× Enchanted Golden Apple",
+          "image": "assets/img/item-golden-apple.webp",
           "note": ""
         }
       ],
@@ -542,8 +602,8 @@
       "name": "12× Relic Key",
       "categoryId": "crate-keys",
       "realm": "diamond",
-      "description": "Three mythic keys for the Relic Vault.\n- Demonic, Astral and Glacier gear\n- Class rolls and tokens",
-      "body": "Three mythic keys for the Relic Vault.\r\n- Demonic, Astral and Glacier gear\r\n- Class rolls and tokens",
+      "description": "Twelve keys for the Relic Crate at spawn on Diamond SMP.\n- Class rolls and tokens\n- Astral and Glacier rewards\n- Delivered to your inventory next time you are online",
+      "body": "Twelve keys for the Relic Crate at spawn on Diamond SMP.\n\n- Class rolls and tokens\n- Astral and Glacier rewards\n- Delivered to your inventory next time you are online",
       "image": "assets/img/key-relic-3.webp",
       "kind": "standard",
       "badge": "Save 30%",
@@ -558,22 +618,7 @@
       "contentsTitle": "Possible rewards",
       "contents": [
         {
-          "name": "Demonic gear",
-          "image": "",
-          "note": "Rare"
-        },
-        {
-          "name": "Astral gear",
-          "image": "assets/img/item-ender-pearl.webp",
-          "note": ""
-        },
-        {
-          "name": "Glacier gear",
-          "image": "assets/img/item-frost-chestplate.webp",
-          "note": ""
-        },
-        {
-          "name": "Special Class Roll",
+          "name": "Extra Class Token",
           "image": "",
           "note": ""
         },
@@ -583,13 +628,58 @@
           "note": ""
         },
         {
-          "name": "Extra Class Token",
+          "name": "Glacier Pickaxe",
+          "image": "assets/img/item-frost-pickaxe.webp",
+          "note": "Tier II"
+        },
+        {
+          "name": "Glacier Armour Lootbox",
+          "image": "assets/img/glacier-lootbox.webp",
+          "note": ""
+        },
+        {
+          "name": "Class Lootbox",
           "image": "",
           "note": ""
         },
         {
-          "name": "Class Reset Token",
+          "name": "2× Special Class Roll",
+          "image": "assets/img/class-roll.webp",
+          "note": ""
+        },
+        {
+          "name": "2× Finality Key",
+          "image": "assets/img/key-finality.webp",
+          "note": ""
+        },
+        {
+          "name": "Astral Voucher",
           "image": "",
+          "note": "A chance at an Astral weapon"
+        },
+        {
+          "name": "Glacier Voucher",
+          "image": "",
+          "note": "A chance at Glacier gear"
+        },
+        {
+          "name": "Astral Shard",
+          "image": "",
+          "note": ""
+        },
+        {
+          "name": "3× Astral Crystal",
+          "image": "assets/img/item-ender-pearl.webp",
+          "note": ""
+        },
+        {
+          "name": "2× Glacial Shard",
+          "image": "assets/img/item-ice-block.webp",
+          "note": ""
+        },
+        {
+          "name": "5× Enchanted Golden Apple",
+          "image": "assets/img/item-golden-apple.webp",
           "note": ""
         }
       ],
