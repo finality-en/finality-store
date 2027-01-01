@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T23:58:18.910Z",
+  "generatedAt": "2027-01-01T00:00:37.972Z",
   "recentPayments": [
     {
       "player": "SirRolex",
@@ -50,65 +50,11 @@
       "at": 1797020080228
     }
   ],
-  "topCustomer": {
-    "player": "SirRolex",
-    "edition": "java"
-  },
-  "topCustomers": [
-    {
-      "player": "SirRolex",
-      "edition": "java",
-      "cmd": "SirRolex"
-    },
-    {
-      "player": "starsmcc",
-      "edition": "java",
-      "cmd": "starsmcc"
-    },
-    {
-      "player": "GodlyFisher",
-      "edition": "java",
-      "cmd": "GodlyFisher"
-    },
-    {
-      "player": "jorisverb",
-      "edition": "java",
-      "cmd": "jorisverb"
-    },
-    {
-      "player": "Chrisma",
-      "edition": "java",
-      "cmd": "Chrisma"
-    },
-    {
-      "player": "scientistalt12",
-      "edition": "java",
-      "cmd": "scientistalt12"
-    },
-    {
-      "player": "X0ro1",
-      "edition": "java",
-      "cmd": "X0ro1"
-    },
-    {
-      "player": "Mecrite",
-      "edition": "java",
-      "cmd": "Mecrite"
-    },
-    {
-      "player": "myolnir",
-      "edition": "java",
-      "cmd": "myolnir"
-    },
-    {
-      "player": "Octaurro",
-      "edition": "java",
-      "cmd": "Octaurro"
-    }
-  ],
+  "topCustomer": null,
+  "topCustomers": [],
   "goal": {
     "title": "Monthly server costs",
-    "percent": 100
+    "percent": 0
   },
   "server": {
     "online": true,
