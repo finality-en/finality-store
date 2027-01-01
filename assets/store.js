@@ -454,8 +454,9 @@
     if (!sale) { bar.hidden = true; return; }
     const left = sale.endsAt ? sale.endsAt - Date.now() : null;
     const d = left === null ? '' : left > 864e5 ? `${Math.floor(left / 864e5)}d ${Math.floor(left % 864e5 / 36e5)}h` : left > 36e5 ? `${Math.floor(left / 36e5)}h ${Math.floor(left % 36e5 / 6e4)}m` : `${Math.max(1, Math.ceil(left / 6e4))}m`;
-    bar.replaceChildren(el('b', { text: sale.label || `${sale.percent}% off everything` }),
-      el('span', { text: sale.label ? ` · ${sale.percent}% off everything, no code needed` : ' · no code needed, applied at checkout' }),
+    const what = S.full.packages.some(p => p.fixedPrice && /relic/i.test(p.id)) ? 'everything except Relic Keys' : 'everything';
+    bar.replaceChildren(el('b', { text: sale.label || `${sale.percent}% off ${what}` }),
+      el('span', { text: sale.label ? ` · ${sale.percent}% off ${what}, no code needed` : ' · no code needed, applied at checkout' }),
       ...(d ? [el('span', { class: 'sale-left', text: ` · ends ${ukWhen(sale.endsAt)} UK time (${d} left)` })] : []));
     bar.hidden = false;
     if (left !== null) saleTimer = setTimeout(() => { if (endSaleIfOver()) { renderSaleBar(); render(); } else renderSaleBar(); }, Math.min(left + 500, 60e3));
