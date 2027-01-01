@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T19:21:30.959Z",
+  "generatedAt": "2027-01-01T19:22:59.523Z",
   "store": {
     "name": "Finality SMP",
     "tagline": "Welcome to the official Finality SMP store.",
@@ -368,9 +368,8 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 25,
-      "fixedPrice": true,
-      "price": 725,
-      "compareAtPrice": null,
+      "price": 362,
+      "compareAtPrice": 725,
       "monthlyPrice": null,
       "contentsTitle": "Possible rewards",
       "contents": [
@@ -444,7 +443,9 @@
       "links": {
         "once": "https://buy.stripe.com/6oU5kE5Uj9qsePM1xi9AA17",
         "monthly": null
-      }
+      },
+      "regularPrice": 725,
+      "regularCompareAtPrice": null
     },
     {
       "id": "vip-finality",
@@ -489,9 +490,8 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 25,
-      "fixedPrice": true,
-      "price": 1849,
-      "compareAtPrice": 2175,
+      "price": 924,
+      "compareAtPrice": 1849,
       "monthlyPrice": null,
       "contentsTitle": "Possible rewards",
       "contents": [
@@ -565,7 +565,9 @@
       "links": {
         "once": "https://buy.stripe.com/3cI4gAdmLauwcHE1xi9AA1f",
         "monthly": null
-      }
+      },
+      "regularPrice": 1849,
+      "regularCompareAtPrice": 2175
     },
     {
       "id": "finalityplus-rank",
@@ -610,9 +612,8 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 25,
-      "fixedPrice": true,
-      "price": 6090,
-      "compareAtPrice": 8700,
+      "price": 3045,
+      "compareAtPrice": 6090,
       "monthlyPrice": null,
       "contentsTitle": "Possible rewards",
       "contents": [
@@ -686,7 +687,9 @@
       "links": {
         "once": "https://buy.stripe.com/8x28wQgyX3240YWcbW9AA1g",
         "monthly": null
-      }
+      },
+      "regularPrice": 6090,
+      "regularCompareAtPrice": 8700
     },
     {
       "id": "finality-finalityplus",
