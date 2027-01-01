@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T19:18:07.166Z",
+  "generatedAt": "2027-01-01T19:20:11.162Z",
   "store": {
     "name": "Finality SMP",
     "tagline": "Welcome to the official Finality SMP store.",
@@ -37,7 +37,7 @@
     "sale": {
       "percent": 50,
       "label": "Launch sale",
-      "endsAt": 1799020740000
+      "endsAt": 1799438400000
     },
     "realms": [
       {
