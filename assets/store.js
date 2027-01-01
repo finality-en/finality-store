@@ -163,7 +163,7 @@
   // ---------- deals & gentle suggestions ----------
   const worthOf = p => (p.parts || []).reduce((a, x) => a + ((pkgOf(x.packageId)?.regularPrice ?? pkgOf(x.packageId)?.price) || 0) * x.qty, 0);
   const refPrice = p => Math.max(p.compareAtPrice || 0, p.regularCompareAtPrice || 0, p.regularPrice || 0, worthOf(p));
-  const savingOf = p => (p.price != null && p.kind !== 'giftcard' && refPrice(p) > p.price ? 1 - p.price / refPrice(p) : 0);
+  const savingOf = p => (!p.launchPrice && p.price != null && p.kind !== 'giftcard' && refPrice(p) > p.price ? 1 - p.price / refPrice(p) : 0);
   const bestDeals = (n = 4) => S.catalog.packages.filter(p => savingOf(p) >= 0.05 && !upgradeBlock(p)).sort((a, b) => savingOf(b) - savingOf(a) || b.price - a.price).slice(0, n);
   // what pairs well with what (by category); bundles that contain the item always come first
   const PAIRS = {
@@ -434,7 +434,8 @@
   }
 
   // ---------- store-wide sale ----------
-  const onSale = p => !!(S.catalog?.store?.sale && (p.regularPrice != null || p.monthlyFirstPrice != null));
+  const launchPriced = p => !!(p.launchPrice && S.catalog?.store?.sale && p.regularPrice != null); // new price, cheaper until the sale ends
+  const onSale = p => !!(!p.launchPrice && S.catalog?.store?.sale && (p.regularPrice != null || p.monthlyFirstPrice != null));
   // The catalog is regenerated every minute, but a page left open past the end time undoes the sale itself.
   function endSaleIfOver() {
     const c = S.catalog, sale = c?.store?.sale;
@@ -454,7 +455,8 @@
     if (!sale) { bar.hidden = true; return; }
     const left = sale.endsAt ? sale.endsAt - Date.now() : null;
     const d = left === null ? '' : left > 864e5 ? `${Math.floor(left / 864e5)}d ${Math.floor(left % 864e5 / 36e5)}h` : left > 36e5 ? `${Math.floor(left / 36e5)}h ${Math.floor(left % 36e5 / 6e4)}m` : `${Math.max(1, Math.ceil(left / 6e4))}m`;
-    const what = S.full.packages.some(p => p.fixedPrice && /relic/i.test(p.id)) ? 'everything except Relic Keys' : 'everything';
+    const launch = S.full.packages.filter(p => p.launchPrice && p.regularPrice != null).sort((a, b) => a.price - b.price)[0];
+    const what = launch ? `ranks and Finality Keys, plus Relic Keys from ${money(launch.price, S.full.store.currency)}` : 'everything';
     bar.replaceChildren(el('b', { text: sale.label || `${sale.percent}% off ${what}` }),
       el('span', { text: sale.label ? ` · ${sale.percent}% off ${what}, no code needed` : ' · no code needed, applied at checkout' }),
       ...(d ? [el('span', { class: 'sale-left', text: ` · ends ${ukWhen(sale.endsAt)} UK time (${d} left)` })] : []));
@@ -467,6 +469,7 @@
     if (p.price !== null && p.price !== undefined) {
       out.append(el('b', { text: money(p.price, cur) }));
       if (p.compareAtPrice) out.append(el('s', { text: money(p.compareAtPrice, cur), 'aria-label': `was ${money(p.compareAtPrice, cur)}` }));
+      if (launchPriced(p)) out.append(el('span', { class: 'sale-tag', text: 'Launch price' }), el('small', { text: `${money(p.regularPrice, cur)} after ${ukWhen(S.catalog.store.sale.endsAt)} UK` }));
       if (onSale(p)) out.append(el('span', { class: 'sale-tag', text: `-${S.catalog.store.sale.percent}%` }));
       if (p.monthlyPrice !== null && p.monthlyPrice !== undefined) out.append(el('small', { text: `or ${money(p.monthlyPrice, cur)}/month` }));
     } else if (p.monthlyPrice !== null && p.monthlyPrice !== undefined) {
