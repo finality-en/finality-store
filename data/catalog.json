@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-20T22:37:02.135Z",
+  "generatedAt": "2027-01-01T19:16:11.961Z",
   "store": {
     "name": "Finality SMP",
     "tagline": "Welcome to the official Finality SMP store.",
     "about": "Every purchase helps keep Finality SMP running. Ranks are a one-time payment and stay with you permanently, unless you choose the monthly option.\r\n\r\nPurchases are delivered automatically, usually within a minute. If you are offline, they arrive the next time you join.",
     "notice": "",
     "serverIp": "finalitymc.org",
-    "discordUrl": "https://discord.gg/finalitymc",
+    "discordUrl": "https://discord.gg/tmEXFTuJkz",
     "homeUrl": "https://guide.finalitymc.org/",
     "currency": "usd",
     "floodgatePrefix": ".",
@@ -34,17 +34,12 @@
         "threshold": 500
       }
     ],
-    "sale": null,
+    "sale": {
+      "percent": 50,
+      "label": "Launch sale",
+      "endsAt": 1799020740000
+    },
     "realms": [
-      {
-        "id": "spearmace",
-        "name": "SpearMace SMP",
-        "blurb": "Custom classes, KOTH and custom items.",
-        "accent": "#ff6a45",
-        "image": "",
-        "launchAt": null,
-        "storeOpensAt": null
-      },
       {
         "id": "diamond",
         "name": "Diamond SMP",
@@ -57,13 +52,6 @@
     ]
   },
   "categories": [
-    {
-      "id": "bundles",
-      "name": "Bundles",
-      "description": "The best value in the store. Everything inside costs a lot more on its own.",
-      "image": "assets/img/key-bundle.webp",
-      "guiIcon": "CHEST_MINECART"
-    },
     {
       "id": "ranks",
       "name": "Ranks",
@@ -79,130 +67,14 @@
       "guiIcon": "EXPERIENCE_BOTTLE"
     },
     {
-      "id": "cosmetics",
-      "name": "Cosmetics",
-      "description": "Look the part. Seasonal cosmetics for Finality.",
-      "image": "assets/img/item-santa-hat.webp",
-      "guiIcon": "RED_WOOL"
-    },
-    {
       "id": "crate-keys",
       "name": "Crate Keys",
       "description": "",
       "image": "assets/img/key-bundle.webp",
       "guiIcon": "TRIPWIRE_HOOK"
-    },
-    {
-      "id": "lootboxes",
-      "name": "Lootboxes",
-      "description": "Right-click to open. Every box shows exactly what it can contain.",
-      "image": "assets/img/starter-kit.webp",
-      "guiIcon": "CHEST"
-    },
-    {
-      "id": "classes",
-      "name": "Classes",
-      "description": "Special Class Rolls: spin for a chance at one of Finality's special classes.",
-      "image": "assets/img/cat-classes.webp",
-      "guiIcon": "NETHER_STAR"
     }
   ],
   "packages": [
-    {
-      "id": "elf-candy-cane",
-      "name": "Elf Candy Cane",
-      "categoryId": "cosmetics",
-      "realm": "spearmace",
-      "description": "The Evil Elf's own sword\nRipped from the tiny, sticky hands of the Evil Elf. Normally the only way to get one is a lucky voucher from topping the boss fight.\n- +12 Attack Damage, as hard as the Astral Riftblade\n- 15% chance to send your target floating\n- Sharpness V, Unbreaking III\n- Candy stripe swing effect\nFixed price. Sales and discount codes don't apply.",
-      "body": "## The Evil Elf's own sword\r\nRipped from the tiny, sticky hands of the **Evil Elf**. Normally the only way to get one is a lucky voucher from topping the boss fight.\r\n\r\n- **+12 Attack Damage**, as hard as the Astral Riftblade\r\n- **15% chance** to send your target floating\r\n- Sharpness V, Unbreaking III\r\n- Candy stripe swing effect\r\n> Fixed price. Sales and discount codes don't apply.",
-      "image": "assets/img/item-elf-candy-cane.webp",
-      "kind": "standard",
-      "badge": "Boss weapon",
-      "giftable": true,
-      "upgradeFrom": null,
-      "upgradeFromName": null,
-      "upgradeTier": null,
-      "maxQty": 25,
-      "fixedPrice": true,
-      "featured": true,
-      "price": 2250,
-      "compareAtPrice": 3500,
-      "monthlyPrice": null,
-      "contentsTitle": "",
-      "contents": [],
-      "guiIcon": "NETHERITE_SWORD",
-      "links": {
-        "once": "https://buy.stripe.com/bJedRagyXfOQ2304Ju9AA0T",
-        "monthly": null
-      }
-    },
-    {
-      "id": "finality-key",
-      "name": "Finality Key",
-      "categoryId": "crate-keys",
-      "realm": "spearmace",
-      "description": "One key for the store-exclusive Finality Crate at spawn.\n- Exclusive loot, premium rewards and rare prizes\n- Delivered to your inventory next time you are online",
-      "body": "One key for the store-exclusive Finality Crate at spawn.\n- Exclusive loot, premium rewards and rare prizes\n- Delivered to your inventory next time you are online",
-      "image": "assets/img/key-finality.webp",
-      "kind": "standard",
-      "badge": "",
-      "giftable": true,
-      "upgradeFrom": null,
-      "upgradeFromName": null,
-      "upgradeTier": null,
-      "maxQty": 25,
-      "price": 300,
-      "compareAtPrice": null,
-      "monthlyPrice": null,
-      "contentsTitle": "Possible rewards",
-      "contents": [
-        {
-          "name": "Glacier Pickaxe",
-          "image": "assets/img/item-frost-pickaxe.webp",
-          "note": "Tier I"
-        },
-        {
-          "name": "Glacial Shard",
-          "image": "assets/img/item-ice-block.webp",
-          "note": ""
-        },
-        {
-          "name": "Astral Crystal",
-          "image": "assets/img/item-ender-pearl.webp",
-          "note": ""
-        },
-        {
-          "name": "Nether Star",
-          "image": "",
-          "note": ""
-        },
-        {
-          "name": "Relic Key",
-          "image": "assets/img/key-relic.webp",
-          "note": ""
-        },
-        {
-          "name": "Kill Effect Lootbox",
-          "image": "assets/img/lootbox-ke.webp",
-          "note": ""
-        },
-        {
-          "name": "Glacier Armour Lootbox",
-          "image": "assets/img/glacier-lootbox.webp",
-          "note": ""
-        },
-        {
-          "name": "Enchanted books, golden apples, breeze rods and more",
-          "image": "",
-          "note": ""
-        }
-      ],
-      "guiIcon": "TRIPWIRE_HOOK",
-      "links": {
-        "once": "https://buy.stripe.com/aFa00k0zZ1Y0bDA4Ju9AA09",
-        "monthly": null
-      }
-    },
     {
       "id": "finality-key-diamond",
       "name": "Finality Key",
@@ -218,8 +90,8 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 25,
-      "price": 300,
-      "compareAtPrice": null,
+      "price": 150,
+      "compareAtPrice": 300,
       "monthlyPrice": null,
       "contentsTitle": "Possible rewards",
       "contents": [
@@ -268,249 +140,9 @@
       "links": {
         "once": "https://buy.stripe.com/14A7sM2I78mo5fc0te9AA15",
         "monthly": null
-      }
-    },
-    {
-      "id": "glacier-bundle",
-      "name": "Glacier Bundle",
-      "categoryId": "bundles",
-      "realm": "spearmace",
-      "description": "Gear up in Glacier\nTwo shots at the strongest armour of the season, plus three Relic Keys for a chance at the rarest loot on the server.\n- 2× Glacier Armour Lootbox\n- 3× Relic Key\nWorth $51.75 bought separately. You save $16.75.",
-      "body": "## Gear up in Glacier\nTwo shots at the **strongest armour of the season**, plus three Relic Keys for a chance at the rarest loot on the server.\n\n- **2× Glacier Armour Lootbox**\n- **3× Relic Key**\n\n> Worth **$51.75** bought separately. You save **$16.75**.",
-      "image": "assets/img/glacier-lootbox.webp",
-      "kind": "standard",
-      "badge": "Save 22%",
-      "giftable": true,
-      "upgradeFrom": null,
-      "upgradeFromName": null,
-      "upgradeTier": null,
-      "maxQty": 25,
-      "parts": [
-        {
-          "packageId": "glacier-lootbox",
-          "qty": 2
-        },
-        {
-          "packageId": "relic-key",
-          "qty": 3
-        }
-      ],
-      "price": 3500,
-      "compareAtPrice": 5175,
-      "monthlyPrice": null,
-      "contentsTitle": "Inside",
-      "contents": [
-        {
-          "name": "2× Glacier Armour Lootbox",
-          "image": "assets/img/glacier-lootbox.webp",
-          "note": ""
-        },
-        {
-          "name": "3× Relic Key",
-          "image": "assets/img/key-relic.webp",
-          "note": ""
-        }
-      ],
-      "guiIcon": "DIAMOND_CHESTPLATE",
-      "links": {
-        "once": "https://buy.stripe.com/eVq6oI82rfOQ8ro7VG9AA0y",
-        "monthly": null
-      }
-    },
-    {
-      "id": "ke-lootbox",
-      "name": "Kill Effect Lootbox",
-      "categoryId": "cosmetics",
-      "realm": "spearmace",
-      "description": "Unlocks a random kill effect or kill sound for /ke.\n- Cosmetic only",
-      "body": "Unlocks a random kill effect or kill sound for /ke.\n- Cosmetic only",
-      "image": "assets/img/lootbox-ke.webp",
-      "kind": "standard",
-      "badge": "",
-      "giftable": true,
-      "upgradeFrom": null,
-      "upgradeFromName": null,
-      "upgradeTier": null,
-      "maxQty": 25,
-      "price": 250,
-      "compareAtPrice": null,
-      "monthlyPrice": null,
-      "contentsTitle": "Can unlock",
-      "contents": [
-        {
-          "name": "Angelic kill effect",
-          "image": "assets/ke/angelic.webp",
-          "note": "White feathers drift up into the sky."
-        },
-        {
-          "name": "Ice Shatter kill effect",
-          "image": "assets/ke/ice_shatter.webp",
-          "note": "A burst of ice shards."
-        },
-        {
-          "name": "Candy Pop kill effect",
-          "image": "assets/ke/candy_pop.webp",
-          "note": "An explosion of colourful confetti."
-        },
-        {
-          "name": "Bloodshed kill effect",
-          "image": "assets/ke/bloodshed.webp",
-          "note": "A spray of blood where they fall."
-        },
-        {
-          "name": "Inferno kill effect",
-          "image": "assets/ke/inferno.webp",
-          "note": "A burst of flames and smoke."
-        },
-        {
-          "name": "Thunderstrike kill effect",
-          "image": "assets/ke/thunderstrike.webp",
-          "note": "A lightning strike and a cloud of smoke."
-        },
-        {
-          "name": "Ender Rift kill effect",
-          "image": "assets/ke/ender_rift.webp",
-          "note": "A swirling ring of ender particles."
-        },
-        {
-          "name": "Lovestruck kill effect",
-          "image": "assets/ke/lovestruck.webp",
-          "note": "A shower of hearts."
-        },
-        {
-          "name": "Spirit Flame kill effect",
-          "image": "assets/ke/spirit_flame.webp",
-          "note": "Blue soul flames rise from the ground."
-        },
-        {
-          "name": "Divine Kill kill sound",
-          "image": "assets/img/sound.webp",
-          "note": "Church bells and rising chimes."
-        },
-        {
-          "name": "Howl kill sound",
-          "image": "assets/img/sound.webp",
-          "note": "A long, mournful wolf howl."
-        },
-        {
-          "name": "Soul Snatch kill sound",
-          "image": "assets/img/sound.webp",
-          "note": "A ghostly scream as the soul escapes."
-        },
-        {
-          "name": "Thunder Clap kill sound",
-          "image": "assets/img/sound.webp",
-          "note": "A lightning crack and rolling thunder."
-        },
-        {
-          "name": "Fanfare kill sound",
-          "image": "assets/img/sound.webp",
-          "note": "A level-up fanfare with fireworks."
-        },
-        {
-          "name": "Kaboom kill sound",
-          "image": "assets/img/sound.webp",
-          "note": "An explosion and firework blasts."
-        },
-        {
-          "name": "Dragon Roar kill sound",
-          "image": "assets/img/sound.webp",
-          "note": "The Ender Dragon's roar."
-        },
-        {
-          "name": "Totem Pop kill sound",
-          "image": "assets/img/sound.webp",
-          "note": "The Totem of Undying pop."
-        },
-        {
-          "name": "Bonk kill sound",
-          "image": "assets/img/sound.webp",
-          "note": "A cartoon anvil bonk."
-        }
-      ],
-      "guiIcon": "ENDER_CHEST",
-      "links": {
-        "once": "https://buy.stripe.com/5kQ8wQ6Yn6egdLI4Ju9AA0f",
-        "monthly": null
-      }
-    },
-    {
-      "id": "starter-kit",
-      "name": "Season Starter Kit",
-      "categoryId": "lootboxes",
-      "realm": "spearmace",
-      "description": "A head start for the new season. Open it to get 5 random starter rewards for you and your team.\n- Coins and crate keys\n- Team storage\n- Gear and food",
-      "body": "A head start for the new season. Open it to get 5 random starter rewards for you and your team.\n- Coins and crate keys\n- Team storage\n- Gear and food",
-      "image": "assets/img/starter-kit.webp",
-      "kind": "standard",
-      "badge": "New season",
-      "giftable": true,
-      "upgradeFrom": null,
-      "upgradeFromName": null,
-      "upgradeTier": null,
-      "maxQty": 25,
-      "price": 750,
-      "compareAtPrice": null,
-      "monthlyPrice": null,
-      "contentsTitle": "Can contain",
-      "contents": [
-        {
-          "name": "Coins",
-          "image": "",
-          "note": ""
-        },
-        {
-          "name": "Crate keys",
-          "image": "assets/img/key-finality.webp",
-          "note": ""
-        },
-        {
-          "name": "Team storage",
-          "image": "assets/img/item-chest.webp",
-          "note": ""
-        },
-        {
-          "name": "Gear",
-          "image": "assets/img/item-frost-sword.webp",
-          "note": ""
-        },
-        {
-          "name": "Food",
-          "image": "assets/img/item-golden-apple.webp",
-          "note": ""
-        }
-      ],
-      "guiIcon": "CHEST",
-      "links": {
-        "once": "https://buy.stripe.com/9B69AU82rauwgXU1xi9AA0e",
-        "monthly": null
-      }
-    },
-    {
-      "id": "special-class-roll",
-      "name": "Special Class Roll",
-      "categoryId": "classes",
-      "realm": "spearmace",
-      "description": "Unlock a special class\nSpin the Special Class Roll for a chance at one of Finality's special classes.\n- 1x Special Class Roll\n- Delivered straight to you in game\nUse it in game to spin. Check the odds with /class roll odds",
-      "body": "## Unlock a special class\r\nSpin the **Special Class Roll** for a chance at one of Finality's special classes.\r\n\r\n- 1x Special Class Roll\r\n- Delivered straight to you in game\r\n> Use it in game to spin. Check the odds with /class roll odds",
-      "image": "assets/img/class-roll.webp",
-      "kind": "standard",
-      "badge": "",
-      "giftable": true,
-      "upgradeFrom": null,
-      "upgradeFromName": null,
-      "upgradeTier": null,
-      "maxQty": 25,
-      "price": 600,
-      "compareAtPrice": 1000,
-      "monthlyPrice": null,
-      "contentsTitle": "",
-      "contents": [],
-      "guiIcon": "NETHER_STAR",
-      "links": {
-        "once": "https://buy.stripe.com/5kQcN6beD1Y02305Ny9AA0P",
-        "monthly": null
-      }
+      },
+      "regularPrice": 300,
+      "regularCompareAtPrice": null
     },
     {
       "id": "vip-mvp",
@@ -527,8 +159,8 @@
       "upgradeFromName": "VIP Rank",
       "upgradeTier": "vip",
       "maxQty": 1,
-      "price": 1000,
-      "compareAtPrice": null,
+      "price": 500,
+      "compareAtPrice": 1000,
       "monthlyPrice": null,
       "contentsTitle": "",
       "contents": [],
@@ -536,7 +168,9 @@
       "links": {
         "once": "https://buy.stripe.com/eVq9AU4QffOQePM4Ju9AA04",
         "monthly": null
-      }
+      },
+      "regularPrice": 1000,
+      "regularCompareAtPrice": null
     },
     {
       "id": "vip-rank",
@@ -553,8 +187,8 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 1,
-      "price": 1500,
-      "compareAtPrice": null,
+      "price": 750,
+      "compareAtPrice": 1500,
       "monthlyPrice": null,
       "contentsTitle": "",
       "contents": [],
@@ -562,74 +196,9 @@
       "links": {
         "once": "https://buy.stripe.com/28E7sMciH3249vsb7S9AA01",
         "monthly": null
-      }
-    },
-    {
-      "id": "finality-key-5",
-      "name": "5× Finality Key",
-      "categoryId": "crate-keys",
-      "realm": "spearmace",
-      "description": "Five keys for the Finality Crate.\n- Exclusive loot, premium rewards and rare prizes\n- Delivered to your inventory next time you are online",
-      "body": "Five keys for the Finality Crate.\n- Exclusive loot, premium rewards and rare prizes\n- Delivered to your inventory next time you are online",
-      "image": "assets/img/key-finality-5.webp",
-      "kind": "standard",
-      "badge": "Save 20%",
-      "giftable": true,
-      "upgradeFrom": null,
-      "upgradeFromName": null,
-      "upgradeTier": null,
-      "maxQty": 25,
-      "price": 1200,
-      "compareAtPrice": 1500,
-      "monthlyPrice": null,
-      "contentsTitle": "Possible rewards",
-      "contents": [
-        {
-          "name": "Glacier Pickaxe",
-          "image": "assets/img/item-frost-pickaxe.webp",
-          "note": "Tier I"
-        },
-        {
-          "name": "Glacial Shard",
-          "image": "assets/img/item-ice-block.webp",
-          "note": ""
-        },
-        {
-          "name": "Astral Crystal",
-          "image": "assets/img/item-ender-pearl.webp",
-          "note": ""
-        },
-        {
-          "name": "Nether Star",
-          "image": "",
-          "note": ""
-        },
-        {
-          "name": "Relic Key",
-          "image": "assets/img/key-relic.webp",
-          "note": ""
-        },
-        {
-          "name": "Kill Effect Lootbox",
-          "image": "assets/img/lootbox-ke.webp",
-          "note": ""
-        },
-        {
-          "name": "Glacier Armour Lootbox",
-          "image": "assets/img/glacier-lootbox.webp",
-          "note": ""
-        },
-        {
-          "name": "Enchanted books, golden apples, breeze rods and more",
-          "image": "",
-          "note": ""
-        }
-      ],
-      "guiIcon": "TRIPWIRE_HOOK",
-      "links": {
-        "once": "https://buy.stripe.com/28EbJ282r6egfTQfo89AA0a",
-        "monthly": null
-      }
+      },
+      "regularPrice": 1500,
+      "regularCompareAtPrice": null
     },
     {
       "id": "finality-key-5-diamond",
@@ -646,8 +215,8 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 25,
-      "price": 1500,
-      "compareAtPrice": null,
+      "price": 750,
+      "compareAtPrice": 1500,
       "monthlyPrice": null,
       "contentsTitle": "Possible rewards",
       "contents": [
@@ -696,281 +265,9 @@
       "links": {
         "once": "https://buy.stripe.com/7sY6oI4QfgSUazwgsc9AA1b",
         "monthly": null
-      }
-    },
-    {
-      "id": "ke-lootbox-5",
-      "name": "5× Kill Effect Lootbox",
-      "categoryId": "cosmetics",
-      "realm": "spearmace",
-      "description": "Five Kill Effect Lootboxes. Each unlocks a random kill effect or kill sound for /ke.\n- Cosmetic only",
-      "body": "Five Kill Effect Lootboxes. Each unlocks a random kill effect or kill sound for /ke.\n- Cosmetic only",
-      "image": "assets/img/lootbox-ke-5.webp",
-      "kind": "standard",
-      "badge": "Save 20%",
-      "giftable": true,
-      "upgradeFrom": null,
-      "upgradeFromName": null,
-      "upgradeTier": null,
-      "maxQty": 25,
-      "price": 1000,
-      "compareAtPrice": 1250,
-      "monthlyPrice": null,
-      "contentsTitle": "Can unlock",
-      "contents": [
-        {
-          "name": "Angelic kill effect",
-          "image": "assets/ke/angelic.webp",
-          "note": "White feathers drift up into the sky."
-        },
-        {
-          "name": "Ice Shatter kill effect",
-          "image": "assets/ke/ice_shatter.webp",
-          "note": "A burst of ice shards."
-        },
-        {
-          "name": "Candy Pop kill effect",
-          "image": "assets/ke/candy_pop.webp",
-          "note": "An explosion of colourful confetti."
-        },
-        {
-          "name": "Bloodshed kill effect",
-          "image": "assets/ke/bloodshed.webp",
-          "note": "A spray of blood where they fall."
-        },
-        {
-          "name": "Inferno kill effect",
-          "image": "assets/ke/inferno.webp",
-          "note": "A burst of flames and smoke."
-        },
-        {
-          "name": "Thunderstrike kill effect",
-          "image": "assets/ke/thunderstrike.webp",
-          "note": "A lightning strike and a cloud of smoke."
-        },
-        {
-          "name": "Ender Rift kill effect",
-          "image": "assets/ke/ender_rift.webp",
-          "note": "A swirling ring of ender particles."
-        },
-        {
-          "name": "Lovestruck kill effect",
-          "image": "assets/ke/lovestruck.webp",
-          "note": "A shower of hearts."
-        },
-        {
-          "name": "Spirit Flame kill effect",
-          "image": "assets/ke/spirit_flame.webp",
-          "note": "Blue soul flames rise from the ground."
-        },
-        {
-          "name": "Divine Kill kill sound",
-          "image": "assets/img/sound.webp",
-          "note": "Church bells and rising chimes."
-        },
-        {
-          "name": "Howl kill sound",
-          "image": "assets/img/sound.webp",
-          "note": "A long, mournful wolf howl."
-        },
-        {
-          "name": "Soul Snatch kill sound",
-          "image": "assets/img/sound.webp",
-          "note": "A ghostly scream as the soul escapes."
-        },
-        {
-          "name": "Thunder Clap kill sound",
-          "image": "assets/img/sound.webp",
-          "note": "A lightning crack and rolling thunder."
-        },
-        {
-          "name": "Fanfare kill sound",
-          "image": "assets/img/sound.webp",
-          "note": "A level-up fanfare with fireworks."
-        },
-        {
-          "name": "Kaboom kill sound",
-          "image": "assets/img/sound.webp",
-          "note": "An explosion and firework blasts."
-        },
-        {
-          "name": "Dragon Roar kill sound",
-          "image": "assets/img/sound.webp",
-          "note": "The Ender Dragon's roar."
-        },
-        {
-          "name": "Totem Pop kill sound",
-          "image": "assets/img/sound.webp",
-          "note": "The Totem of Undying pop."
-        },
-        {
-          "name": "Bonk kill sound",
-          "image": "assets/img/sound.webp",
-          "note": "A cartoon anvil bonk."
-        }
-      ],
-      "guiIcon": "ENDER_CHEST",
-      "links": {
-        "once": "https://buy.stripe.com/5kQ3cwgyXfOQ2306RC9AA0g",
-        "monthly": null
-      }
-    },
-    {
-      "id": "5x-special-class-roll",
-      "name": "5x Special Class Roll",
-      "categoryId": "classes",
-      "realm": "spearmace",
-      "description": "5 rolls, 5 chances\nFive Special Class Rolls at a discount.\n- 5x Special Class Roll\n- Save $2.50 compared to buying them one at a time\nUse them in game to spin. Check the odds with /class roll odds",
-      "body": "## 5 rolls, 5 chances\r\nFive **Special Class Rolls** at a discount.\r\n\r\n- 5x Special Class Roll\r\n- Save $2.50 compared to buying them one at a time\r\n> Use them in game to spin. Check the odds with /class roll odds",
-      "image": "assets/img/class-roll-5.webp",
-      "kind": "standard",
-      "badge": "Best value",
-      "giftable": true,
-      "upgradeFrom": null,
-      "upgradeFromName": null,
-      "upgradeTier": null,
-      "maxQty": 25,
-      "price": 2750,
-      "compareAtPrice": 3000,
-      "monthlyPrice": null,
-      "contentsTitle": "",
-      "contents": [],
-      "guiIcon": "NETHER_STAR",
-      "links": {
-        "once": "https://buy.stripe.com/aFa28s3MbdGI7nkcbW9AA0N",
-        "monthly": null
-      }
-    },
-    {
-      "id": "class-hunter-bundle",
-      "name": "Class Hunter Bundle",
-      "categoryId": "bundles",
-      "realm": "spearmace",
-      "description": "Hunt down a special class\nThree 50/50 spins at Berserker, Knight, Thor, Bloodlust, Assassin or Healer, plus a stack of keys to open while you wait.\n- 3× Special Class Roll\n- 5× Finality Key\n- 2× Relic Key\nWorth $47.50 bought separately. You save $12.50.",
-      "body": "## Hunt down a special class\n**Three 50/50 spins** at Berserker, Knight, Thor, Bloodlust, Assassin or Healer, plus a stack of keys to open while you wait.\n\n- **3× Special Class Roll**\n- **5× Finality Key**\n- **2× Relic Key**\n\n> Worth **$47.50** bought separately. You save **$12.50**.",
-      "image": "assets/img/class-roll-5.webp",
-      "kind": "standard",
-      "badge": "Save 26%",
-      "giftable": true,
-      "upgradeFrom": null,
-      "upgradeFromName": null,
-      "upgradeTier": null,
-      "maxQty": 25,
-      "parts": [
-        {
-          "packageId": "special-class-roll",
-          "qty": 3
-        },
-        {
-          "packageId": "finality-key",
-          "qty": 5
-        },
-        {
-          "packageId": "relic-key",
-          "qty": 2
-        }
-      ],
-      "price": 3500,
-      "compareAtPrice": 4750,
-      "monthlyPrice": null,
-      "contentsTitle": "Inside",
-      "contents": [
-        {
-          "name": "3× Special Class Roll",
-          "image": "assets/img/class-roll.webp",
-          "note": ""
-        },
-        {
-          "name": "5× Finality Key",
-          "image": "assets/img/key-finality.webp",
-          "note": ""
-        },
-        {
-          "name": "2× Relic Key",
-          "image": "assets/img/key-relic.webp",
-          "note": ""
-        }
-      ],
-      "guiIcon": "NETHER_STAR",
-      "links": {
-        "once": "https://buy.stripe.com/fZufZibeD6eggXU6RC9AA0Q",
-        "monthly": null
-      }
-    },
-    {
-      "id": "frostfang",
-      "name": "Frostfang",
-      "categoryId": "cosmetics",
-      "realm": "spearmace",
-      "description": "The Frost King's own blade\nPried from the frozen grip of the Frost King. Normally the only way to get one is a lucky voucher from winning the Frost Crown.\n- +12 Attack Damage, as hard as the Astral Riftblade\n- Chance to freeze your target solid in an ice cube\n- Sharpness V, Unbreaking III, Fire Aspect II, Looting III, Sweeping Edge III, Mending\n- Icy blue swing effect\nFixed price. Sales and discount codes don't apply.",
-      "body": "## The Frost King's own blade\r\nPried from the frozen grip of the **Frost King**. Normally the only way to get one is a lucky voucher from winning the Frost Crown.\r\n\r\n- **+12 Attack Damage**, as hard as the Astral Riftblade\r\n- Chance to **freeze your target** solid in an ice cube\r\n- Sharpness V, Unbreaking III, Fire Aspect II, Looting III, Sweeping Edge III, Mending\r\n- Icy blue swing effect\r\n> Fixed price. Sales and discount codes don't apply.",
-      "image": "assets/img/item-frostfang.webp",
-      "kind": "standard",
-      "badge": "Boss weapon",
-      "giftable": true,
-      "upgradeFrom": null,
-      "upgradeFromName": null,
-      "upgradeTier": null,
-      "maxQty": 25,
-      "fixedPrice": true,
-      "featured": true,
-      "price": 2250,
-      "compareAtPrice": 3500,
-      "monthlyPrice": null,
-      "contentsTitle": "",
-      "contents": [],
-      "guiIcon": "NETHERITE_SWORD",
-      "links": {
-        "once": "https://buy.stripe.com/9B68wQ82r8mo3743Fq9AA0U",
-        "monthly": null
-      }
-    },
-    {
-      "id": "glacier-lootbox",
-      "name": "Glacier Armour Lootbox",
-      "categoryId": "lootboxes",
-      "realm": "spearmace",
-      "description": "Glacier Armour Lootbox\nOpen it for one random piece of the Glacier armour set, the strongest armour this season.\n- Glacier Helmet, Chestplate, Leggings or Boots\n- Collect all 4 for the full set bonus\nThe Glacier Helmet is the rarest piece.",
-      "body": "## Glacier Armour Lootbox\nOpen it for **one random piece** of the Glacier armour set, the strongest armour this season.\n\n- Glacier Helmet, Chestplate, Leggings or Boots\n- Collect all 4 for the **full set bonus**\n> The Glacier Helmet is the rarest piece.",
-      "image": "assets/img/glacier-lootbox.webp",
-      "kind": "standard",
-      "badge": "New",
-      "giftable": true,
-      "upgradeFrom": null,
-      "upgradeFromName": null,
-      "upgradeTier": null,
-      "maxQty": 25,
-      "price": 1500,
-      "compareAtPrice": null,
-      "monthlyPrice": null,
-      "contentsTitle": "One of",
-      "contents": [
-        {
-          "name": "Glacier Helmet",
-          "image": "assets/img/item-frost-helmet.webp",
-          "note": ""
-        },
-        {
-          "name": "Glacier Chestplate",
-          "image": "assets/img/item-frost-chestplate.webp",
-          "note": ""
-        },
-        {
-          "name": "Glacier Leggings",
-          "image": "assets/img/item-frost-leggings.webp",
-          "note": ""
-        },
-        {
-          "name": "Glacier Boots",
-          "image": "assets/img/item-frost-boots.webp",
-          "note": ""
-        }
-      ],
-      "guiIcon": "DIAMOND_CHESTPLATE",
-      "links": {
-        "once": "https://buy.stripe.com/8x2dRaeqP3242304Ju9AA0x",
-        "monthly": null
-      }
+      },
+      "regularPrice": 1500,
+      "regularCompareAtPrice": null
     },
     {
       "id": "mvp-finality",
@@ -987,8 +284,8 @@
       "upgradeFromName": "MVP Rank",
       "upgradeTier": "mvp",
       "maxQty": 1,
-      "price": 2500,
-      "compareAtPrice": null,
+      "price": 1250,
+      "compareAtPrice": 2500,
       "monthlyPrice": null,
       "contentsTitle": "",
       "contents": [],
@@ -996,7 +293,9 @@
       "links": {
         "once": "https://buy.stripe.com/4gM3cweqP6eg9vsfo89AA05",
         "monthly": null
-      }
+      },
+      "regularPrice": 2500,
+      "regularCompareAtPrice": null
     },
     {
       "id": "mvp-rank",
@@ -1013,8 +312,8 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 1,
-      "price": 2500,
-      "compareAtPrice": null,
+      "price": 1250,
+      "compareAtPrice": 2500,
       "monthlyPrice": null,
       "contentsTitle": "",
       "contents": [],
@@ -1022,7 +321,9 @@
       "links": {
         "once": "https://buy.stripe.com/bJefZi0zZfOQ0YWgsc9AA02",
         "monthly": null
-      }
+      },
+      "regularPrice": 2500,
+      "regularCompareAtPrice": null
     },
     {
       "id": "finality-rank",
@@ -1039,8 +340,8 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 1,
-      "price": 5000,
-      "compareAtPrice": null,
+      "price": 2500,
+      "compareAtPrice": 5000,
       "monthlyPrice": null,
       "contentsTitle": "",
       "contents": [],
@@ -1048,172 +349,9 @@
       "links": {
         "once": "https://buy.stripe.com/bJebJ2aaz7ikgXU8ZK9AA03",
         "monthly": null
-      }
-    },
-    {
-      "id": "bundle-frostbite",
-      "name": "Frostbite Bundle",
-      "categoryId": "cosmetics",
-      "realm": "spearmace",
-      "description": "Two kill effects and two kill sounds, unlocked straight away in /ke.\n- Ice Shatter and Spirit Flame kill effects\n- Howl and Thunder Clap kill sounds\n- Cosmetic only",
-      "body": "Two kill effects and two kill sounds, unlocked straight away in /ke.\n- Ice Shatter and Spirit Flame kill effects\n- Howl and Thunder Clap kill sounds\n- Cosmetic only",
-      "image": "assets/img/bundle-frostbite.webp",
-      "kind": "standard",
-      "badge": "",
-      "giftable": true,
-      "upgradeFrom": null,
-      "upgradeFromName": null,
-      "upgradeTier": null,
-      "maxQty": 1,
-      "price": 600,
-      "compareAtPrice": null,
-      "monthlyPrice": null,
-      "contentsTitle": "Included",
-      "contents": [
-        {
-          "name": "Ice Shatter kill effect",
-          "image": "assets/ke/ice_shatter.webp",
-          "note": "A burst of ice shards."
-        },
-        {
-          "name": "Spirit Flame kill effect",
-          "image": "assets/ke/spirit_flame.webp",
-          "note": "Blue soul flames rise from the ground."
-        },
-        {
-          "name": "Howl kill sound",
-          "image": "assets/img/sound.webp",
-          "note": "A long, mournful wolf howl."
-        },
-        {
-          "name": "Thunder Clap kill sound",
-          "image": "assets/img/sound.webp",
-          "note": "A lightning crack and rolling thunder."
-        }
-      ],
-      "guiIcon": "BLUE_ICE",
-      "links": {
-        "once": "https://buy.stripe.com/00w6oI2I71Y03741xi9AA0h",
-        "monthly": null
-      }
-    },
-    {
-      "id": "key-mega-bundle",
-      "name": "Key Mega Bundle",
-      "categoryId": "bundles",
-      "realm": "spearmace",
-      "description": "Seventeen openings\nThe biggest pile of keys in the store. Ten Finality Keys, five Relic Keys and two Kill Effect Lootboxes.\n- 10× Finality Key\n- 5× Relic Key\n- 2× Kill Effect Lootbox\nWorth $71.25 bought separately. You save $26.25.",
-      "body": "## Seventeen openings\nThe biggest pile of keys in the store. Ten Finality Keys, five Relic Keys and two Kill Effect Lootboxes.\n\n- **10× Finality Key**\n- **5× Relic Key**\n- **2× Kill Effect Lootbox**\n\n> Worth **$71.25** bought separately. You save **$26.25**.",
-      "image": "assets/img/key-bundle.webp",
-      "kind": "standard",
-      "badge": "Save 25%",
-      "giftable": true,
-      "upgradeFrom": null,
-      "upgradeFromName": null,
-      "upgradeTier": null,
-      "maxQty": 25,
-      "parts": [
-        {
-          "packageId": "finality-key",
-          "qty": 10
-        },
-        {
-          "packageId": "relic-key",
-          "qty": 5
-        },
-        {
-          "packageId": "ke-lootbox",
-          "qty": 2
-        }
-      ],
-      "price": 4500,
-      "compareAtPrice": 7125,
-      "monthlyPrice": null,
-      "contentsTitle": "Inside",
-      "contents": [
-        {
-          "name": "10× Finality Key",
-          "image": "assets/img/key-finality.webp",
-          "note": ""
-        },
-        {
-          "name": "5× Relic Key",
-          "image": "assets/img/key-relic.webp",
-          "note": ""
-        },
-        {
-          "name": "2× Kill Effect Lootbox",
-          "image": "assets/img/lootbox-ke.webp",
-          "note": ""
-        }
-      ],
-      "guiIcon": "TRIPWIRE_HOOK",
-      "links": {
-        "once": "https://buy.stripe.com/00waEYgyX6eg7nk3Fq9AA0A",
-        "monthly": null
-      }
-    },
-    {
-      "id": "relic-key",
-      "name": "Relic Key",
-      "categoryId": "crate-keys",
-      "realm": "spearmace",
-      "description": "A mythic key for the Relic Vault. Rewards never repeat in the same opening.\n- Demonic, Astral and Glacier gear\n- Class rolls and tokens",
-      "body": "A mythic key for the Relic Vault. Rewards never repeat in the same opening.\r\n- Demonic, Astral and Glacier gear\r\n- Class rolls and tokens",
-      "image": "assets/img/key-relic.webp",
-      "kind": "standard",
-      "badge": "",
-      "giftable": true,
-      "upgradeFrom": null,
-      "upgradeFromName": null,
-      "upgradeTier": null,
-      "maxQty": 25,
-      "price": 725,
-      "compareAtPrice": null,
-      "monthlyPrice": null,
-      "contentsTitle": "Possible rewards",
-      "contents": [
-        {
-          "name": "Demonic gear",
-          "image": "",
-          "note": "Rare"
-        },
-        {
-          "name": "Astral gear",
-          "image": "assets/img/item-ender-pearl.webp",
-          "note": ""
-        },
-        {
-          "name": "Glacier gear",
-          "image": "assets/img/item-frost-chestplate.webp",
-          "note": ""
-        },
-        {
-          "name": "Special Class Roll",
-          "image": "",
-          "note": ""
-        },
-        {
-          "name": "Class Upgrade Token",
-          "image": "",
-          "note": ""
-        },
-        {
-          "name": "Extra Class Token",
-          "image": "",
-          "note": ""
-        },
-        {
-          "name": "Class Reset Token",
-          "image": "",
-          "note": ""
-        }
-      ],
-      "guiIcon": "NETHER_STAR",
-      "links": {
-        "once": "https://buy.stripe.com/9B6cN6gyX7ikcHE4Ju9AA0o",
-        "monthly": null
-      }
+      },
+      "regularPrice": 5000,
+      "regularCompareAtPrice": null
     },
     {
       "id": "relic-key-diamond",
@@ -1230,8 +368,8 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 25,
-      "price": 725,
-      "compareAtPrice": null,
+      "price": 362,
+      "compareAtPrice": 725,
       "monthlyPrice": null,
       "contentsTitle": "Possible rewards",
       "contents": [
@@ -1275,7 +413,9 @@
       "links": {
         "once": "https://buy.stripe.com/6oU5kE5Uj9qsePM1xi9AA17",
         "monthly": null
-      }
+      },
+      "regularPrice": 725,
+      "regularCompareAtPrice": null
     },
     {
       "id": "vip-finality",
@@ -1292,8 +432,8 @@
       "upgradeFromName": "VIP Rank",
       "upgradeTier": "vip",
       "maxQty": 1,
-      "price": 3500,
-      "compareAtPrice": null,
+      "price": 1750,
+      "compareAtPrice": 3500,
       "monthlyPrice": null,
       "contentsTitle": "",
       "contents": [],
@@ -1301,69 +441,9 @@
       "links": {
         "once": "https://buy.stripe.com/8x2aEY82rbyA7nkb7S9AA06",
         "monthly": null
-      }
-    },
-    {
-      "id": "relic-key-3",
-      "name": "3× Relic Key",
-      "categoryId": "crate-keys",
-      "realm": "spearmace",
-      "description": "Three mythic keys for the Relic Vault.\n- Demonic, Astral and Glacier gear\n- Class rolls and tokens",
-      "body": "Three mythic keys for the Relic Vault.\r\n- Demonic, Astral and Glacier gear\r\n- Class rolls and tokens",
-      "image": "assets/img/key-relic-3.webp",
-      "kind": "standard",
-      "badge": "Save 20%",
-      "giftable": true,
-      "upgradeFrom": null,
-      "upgradeFromName": null,
-      "upgradeTier": null,
-      "maxQty": 25,
-      "price": 1750,
-      "compareAtPrice": 2175,
-      "monthlyPrice": null,
-      "contentsTitle": "Possible rewards",
-      "contents": [
-        {
-          "name": "Demonic gear",
-          "image": "",
-          "note": "Rare"
-        },
-        {
-          "name": "Astral gear",
-          "image": "assets/img/item-ender-pearl.webp",
-          "note": ""
-        },
-        {
-          "name": "Glacier gear",
-          "image": "assets/img/item-frost-chestplate.webp",
-          "note": ""
-        },
-        {
-          "name": "Special Class Roll",
-          "image": "",
-          "note": ""
-        },
-        {
-          "name": "Class Upgrade Token",
-          "image": "",
-          "note": ""
-        },
-        {
-          "name": "Extra Class Token",
-          "image": "",
-          "note": ""
-        },
-        {
-          "name": "Class Reset Token",
-          "image": "",
-          "note": ""
-        }
-      ],
-      "guiIcon": "NETHER_STAR",
-      "links": {
-        "once": "https://buy.stripe.com/bJe7sMciH6eg2303Fq9AA0p",
-        "monthly": null
-      }
+      },
+      "regularPrice": 3500,
+      "regularCompareAtPrice": null
     },
     {
       "id": "relic-key-3-diamond",
@@ -1380,8 +460,8 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 25,
-      "price": 1849,
-      "compareAtPrice": 2175,
+      "price": 924,
+      "compareAtPrice": 1849,
       "monthlyPrice": null,
       "contentsTitle": "Possible rewards",
       "contents": [
@@ -1425,7 +505,9 @@
       "links": {
         "once": "https://buy.stripe.com/3cI4gAdmLauwcHE1xi9AA1f",
         "monthly": null
-      }
+      },
+      "regularPrice": 1849,
+      "regularCompareAtPrice": 2175
     },
     {
       "id": "finalityplus-rank",
@@ -1442,8 +524,8 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 1,
-      "price": 8500,
-      "compareAtPrice": null,
+      "price": 4250,
+      "compareAtPrice": 8500,
       "monthlyPrice": null,
       "contentsTitle": "",
       "contents": [],
@@ -1451,395 +533,9 @@
       "links": {
         "once": "https://buy.stripe.com/8x2cN6eqPauwfTQb7S9AA11",
         "monthly": null
-      }
-    },
-    {
-      "id": "bundle-inferno",
-      "name": "Inferno Bundle",
-      "categoryId": "cosmetics",
-      "realm": "spearmace",
-      "description": "Two kill effects and two kill sounds, unlocked straight away in /ke.\n- Inferno and Bloodshed kill effects\n- Dragon Roar and Kaboom kill sounds\n- Cosmetic only",
-      "body": "Two kill effects and two kill sounds, unlocked straight away in /ke.\n- Inferno and Bloodshed kill effects\n- Dragon Roar and Kaboom kill sounds\n- Cosmetic only",
-      "image": "assets/img/bundle-inferno.webp",
-      "kind": "standard",
-      "badge": "",
-      "giftable": true,
-      "upgradeFrom": null,
-      "upgradeFromName": null,
-      "upgradeTier": null,
-      "maxQty": 1,
-      "price": 600,
-      "compareAtPrice": null,
-      "monthlyPrice": null,
-      "contentsTitle": "Included",
-      "contents": [
-        {
-          "name": "Inferno kill effect",
-          "image": "assets/ke/inferno.webp",
-          "note": "A burst of flames and smoke."
-        },
-        {
-          "name": "Bloodshed kill effect",
-          "image": "assets/ke/bloodshed.webp",
-          "note": "A spray of blood where they fall."
-        },
-        {
-          "name": "Dragon Roar kill sound",
-          "image": "assets/img/sound.webp",
-          "note": "The Ender Dragon's roar."
-        },
-        {
-          "name": "Kaboom kill sound",
-          "image": "assets/img/sound.webp",
-          "note": "An explosion and firework blasts."
-        }
-      ],
-      "guiIcon": "BLAZE_POWDER",
-      "links": {
-        "once": "https://buy.stripe.com/14AcN682r6eg230cbW9AA0i",
-        "monthly": null
-      }
-    },
-    {
-      "id": "season-domination-bundle",
-      "name": "Season Domination Bundle",
-      "categoryId": "bundles",
-      "realm": "spearmace",
-      "description": "Everything you need to own the season\nThe Finality Rank with every perk, two Glacier armour pieces, three class rolls and fifteen crate keys.\nAlready Finality? You still get all the loot.\n- Finality Rank ( permanent, kept through season resets)\n- 2× Glacier Armour Lootbox\n- 3× Special Class Roll\n- 10× Finality Key\n- 5× Relic Key\nWorth $164.25 bought separately. You save $45.25.",
-      "body": "## Everything you need to own the season\nThe **Finality Rank** with every perk, two Glacier armour pieces, three class rolls and fifteen crate keys.\n> Already Finality? You still get all the loot.\n\n- **Finality Rank** (♾️ permanent, kept through season resets)\n- **2× Glacier Armour Lootbox**\n- **3× Special Class Roll**\n- **10× Finality Key**\n- **5× Relic Key**\n\n> Worth **$164.25** bought separately. You save **$45.25**.",
-      "image": "assets/img/rank-finality.webp",
-      "kind": "standard",
-      "badge": "Best value",
-      "giftable": true,
-      "upgradeFrom": null,
-      "upgradeFromName": null,
-      "upgradeTier": null,
-      "maxQty": 1,
-      "parts": [
-        {
-          "packageId": "finality-rank",
-          "qty": 1
-        },
-        {
-          "packageId": "glacier-lootbox",
-          "qty": 2
-        },
-        {
-          "packageId": "special-class-roll",
-          "qty": 3
-        },
-        {
-          "packageId": "finality-key",
-          "qty": 10
-        },
-        {
-          "packageId": "relic-key",
-          "qty": 5
-        }
-      ],
-      "price": 11900,
-      "compareAtPrice": 16425,
-      "monthlyPrice": null,
-      "contentsTitle": "Inside",
-      "contents": [
-        {
-          "name": "Finality Rank",
-          "image": "assets/img/rank-finality.webp",
-          "note": "Permanent"
-        },
-        {
-          "name": "2× Glacier Armour Lootbox",
-          "image": "assets/img/glacier-lootbox.webp",
-          "note": ""
-        },
-        {
-          "name": "3× Special Class Roll",
-          "image": "assets/img/class-roll.webp",
-          "note": ""
-        },
-        {
-          "name": "10× Finality Key",
-          "image": "assets/img/key-finality.webp",
-          "note": ""
-        },
-        {
-          "name": "5× Relic Key",
-          "image": "assets/img/key-relic.webp",
-          "note": ""
-        }
-      ],
-      "guiIcon": "ENCHANTED_GOLDEN_APPLE",
-      "links": {
-        "once": "https://buy.stripe.com/6oU4gAeqP8mo0YW4Ju9AA0B",
-        "monthly": null
-      }
-    },
-    {
-      "id": "3-relic-key-copy",
-      "name": "12× Relic Key",
-      "categoryId": "crate-keys",
-      "realm": "spearmace",
-      "description": "Three mythic keys for the Relic Vault.\n- Demonic, Astral and Glacier gear\n- Class rolls and tokens",
-      "body": "Three mythic keys for the Relic Vault.\r\n- Demonic, Astral and Glacier gear\r\n- Class rolls and tokens",
-      "image": "assets/img/key-relic-3.webp",
-      "kind": "standard",
-      "badge": "Save 20%",
-      "giftable": true,
-      "upgradeFrom": null,
-      "upgradeFromName": null,
-      "upgradeTier": null,
-      "maxQty": 25,
-      "price": 7000,
-      "compareAtPrice": 8700,
-      "monthlyPrice": null,
-      "contentsTitle": "Possible rewards",
-      "contents": [
-        {
-          "name": "Demonic gear",
-          "image": "",
-          "note": "Rare"
-        },
-        {
-          "name": "Astral gear",
-          "image": "assets/img/item-ender-pearl.webp",
-          "note": ""
-        },
-        {
-          "name": "Glacier gear",
-          "image": "assets/img/item-frost-chestplate.webp",
-          "note": ""
-        },
-        {
-          "name": "Special Class Roll",
-          "image": "",
-          "note": ""
-        },
-        {
-          "name": "Class Upgrade Token",
-          "image": "",
-          "note": ""
-        },
-        {
-          "name": "Extra Class Token",
-          "image": "",
-          "note": ""
-        },
-        {
-          "name": "Class Reset Token",
-          "image": "",
-          "note": ""
-        }
-      ],
-      "guiIcon": "NETHER_STAR",
-      "links": {
-        "once": "https://buy.stripe.com/5kQ14o6YndGI5fccbW9AA0u",
-        "monthly": null
-      }
-    },
-    {
-      "id": "3-relic-key-copy-2",
-      "name": "6x Relic Key",
-      "categoryId": "crate-keys",
-      "realm": "spearmace",
-      "description": "Three mythic keys for the Relic Vault.\n- Demonic, Astral and Glacier gear\n- Class rolls and tokens",
-      "body": "Three mythic keys for the Relic Vault.\r\n- Demonic, Astral and Glacier gear\r\n- Class rolls and tokens",
-      "image": "assets/img/key-relic-3.webp",
-      "kind": "standard",
-      "badge": "Save 20%",
-      "giftable": true,
-      "upgradeFrom": null,
-      "upgradeFromName": null,
-      "upgradeTier": null,
-      "maxQty": 25,
-      "price": 3500,
-      "compareAtPrice": 4350,
-      "monthlyPrice": null,
-      "contentsTitle": "Possible rewards",
-      "contents": [
-        {
-          "name": "Demonic gear",
-          "image": "",
-          "note": "Rare"
-        },
-        {
-          "name": "Astral gear",
-          "image": "assets/img/item-ender-pearl.webp",
-          "note": ""
-        },
-        {
-          "name": "Glacier gear",
-          "image": "assets/img/item-frost-chestplate.webp",
-          "note": ""
-        },
-        {
-          "name": "Special Class Roll",
-          "image": "",
-          "note": ""
-        },
-        {
-          "name": "Class Upgrade Token",
-          "image": "",
-          "note": ""
-        },
-        {
-          "name": "Extra Class Token",
-          "image": "",
-          "note": ""
-        },
-        {
-          "name": "Class Reset Token",
-          "image": "",
-          "note": ""
-        }
-      ],
-      "guiIcon": "NETHER_STAR",
-      "links": {
-        "once": "https://buy.stripe.com/7sY3cw5UjcCE8ro8ZK9AA0w",
-        "monthly": null
-      }
-    },
-    {
-      "id": "bundle-celestial",
-      "name": "Celestial Bundle",
-      "categoryId": "cosmetics",
-      "realm": "spearmace",
-      "description": "Two kill effects and two kill sounds, unlocked straight away in /ke.\n- Angelic and Ender Rift kill effects\n- Divine Kill and Soul Snatch kill sounds\n- Cosmetic only",
-      "body": "Two kill effects and two kill sounds, unlocked straight away in /ke.\n- Angelic and Ender Rift kill effects\n- Divine Kill and Soul Snatch kill sounds\n- Cosmetic only",
-      "image": "assets/img/bundle-celestial.webp",
-      "kind": "standard",
-      "badge": "",
-      "giftable": true,
-      "upgradeFrom": null,
-      "upgradeFromName": null,
-      "upgradeTier": null,
-      "maxQty": 1,
-      "price": 600,
-      "compareAtPrice": null,
-      "monthlyPrice": null,
-      "contentsTitle": "Included",
-      "contents": [
-        {
-          "name": "Angelic kill effect",
-          "image": "assets/ke/angelic.webp",
-          "note": "White feathers drift up into the sky."
-        },
-        {
-          "name": "Ender Rift kill effect",
-          "image": "assets/ke/ender_rift.webp",
-          "note": "A swirling ring of ender particles."
-        },
-        {
-          "name": "Divine Kill kill sound",
-          "image": "assets/img/sound.webp",
-          "note": "Church bells and rising chimes."
-        },
-        {
-          "name": "Soul Snatch kill sound",
-          "image": "assets/img/sound.webp",
-          "note": "A ghostly scream as the soul escapes."
-        }
-      ],
-      "guiIcon": "ENDER_EYE",
-      "links": {
-        "once": "https://buy.stripe.com/8x214ogyXgSUgXUgsc9AA0j",
-        "monthly": null
-      }
-    },
-    {
-      "id": "christmas-bundle",
-      "name": "Christmas Bundle",
-      "categoryId": "bundles",
-      "realm": "spearmace",
-      "description": "Everything Christmas, in one box\nThe Santa Hat, the Evil Elf's Elf Candy Cane, five shots at a special class and a pile of loot.\n- Santa Hat\n- Elf Candy Cane\n- 5× Special Class Roll\n- 3× Relic Key\n- 2× Glacier Armour Lootbox\nNormally $110.75, and still $62.74 at today's sale prices. You pay $37.99.\nFixed price: the sale and discount codes don't stack on top.",
-      "body": "## Everything Christmas, in one box\nThe **Santa Hat**, the Evil Elf's **Elf Candy Cane**, five shots at a special class and a pile of loot.\n\n- **Santa Hat**\n- **Elf Candy Cane**\n- **5× Special Class Roll**\n- **3× Relic Key**\n- **2× Glacier Armour Lootbox**\n\n> Normally **$110.75**, and still **$62.74** at today's sale prices. You pay **$37.99**.\n> Fixed price: the sale and discount codes don't stack on top.",
-      "image": "assets/img/item-chest.webp",
-      "kind": "standard",
-      "badge": "🎄 66% OFF",
-      "giftable": true,
-      "upgradeFrom": null,
-      "upgradeFromName": null,
-      "upgradeTier": null,
-      "maxQty": 25,
-      "fixedPrice": true,
-      "featured": true,
-      "price": 3799,
-      "compareAtPrice": 11075,
-      "monthlyPrice": null,
-      "contentsTitle": "Inside",
-      "contents": [
-        {
-          "name": "Santa Hat",
-          "image": "assets/img/item-santa-hat.webp",
-          "note": ""
-        },
-        {
-          "name": "Elf Candy Cane",
-          "image": "assets/img/item-elf-candy-cane.webp",
-          "note": ""
-        },
-        {
-          "name": "5× Special Class Roll",
-          "image": "assets/img/class-roll.webp",
-          "note": ""
-        },
-        {
-          "name": "3× Relic Key",
-          "image": "assets/img/key-relic.webp",
-          "note": ""
-        },
-        {
-          "name": "2× Glacier Armour Lootbox",
-          "image": "assets/img/glacier-lootbox.webp",
-          "note": ""
-        }
-      ],
-      "guiIcon": "RED_WOOL",
-      "links": {
-        "once": "https://buy.stripe.com/eVq7sM1E3eKMdLI0te9AA0W",
-        "monthly": null
-      }
-    },
-    {
-      "id": "key-bundle",
-      "name": "Key Bundle",
-      "categoryId": "crate-keys",
-      "realm": "spearmace",
-      "description": "A bit of everything.\n- 3× Finality Key\n- 2× Relic Key\n- 1× Kill Effect Lootbox",
-      "body": "A bit of everything.\r\n- 3× Finality Key\r\n- 2× Relic Key\r\n- 1× Kill Effect Lootbox",
-      "image": "assets/img/key-bundle.webp",
-      "kind": "standard",
-      "badge": "Best value",
-      "giftable": true,
-      "upgradeFrom": null,
-      "upgradeFromName": null,
-      "upgradeTier": null,
-      "maxQty": 25,
-      "price": 2000,
-      "compareAtPrice": 2500,
-      "monthlyPrice": null,
-      "contentsTitle": "Included",
-      "contents": [
-        {
-          "name": "3× Finality Key",
-          "image": "assets/img/key-finality.webp",
-          "note": ""
-        },
-        {
-          "name": "2× Relic Key",
-          "image": "assets/img/key-relic.webp",
-          "note": ""
-        },
-        {
-          "name": "1× Kill Effect Lootbox",
-          "image": "assets/img/lootbox-ke.webp",
-          "note": ""
-        }
-      ],
-      "guiIcon": "CHEST_MINECART",
-      "links": {
-        "once": "https://buy.stripe.com/7sY9AU4Qf0TWgXU8ZK9AA0q",
-        "monthly": null
-      }
+      },
+      "regularPrice": 8500,
+      "regularCompareAtPrice": null
     },
     {
       "id": "3-relic-key-copy-diamond",
@@ -1856,8 +552,8 @@
       "upgradeFromName": null,
       "upgradeTier": null,
       "maxQty": 25,
-      "price": 6090,
-      "compareAtPrice": 8700,
+      "price": 3045,
+      "compareAtPrice": 6090,
       "monthlyPrice": null,
       "contentsTitle": "Possible rewards",
       "contents": [
@@ -1901,199 +597,9 @@
       "links": {
         "once": "https://buy.stripe.com/8x28wQgyX3240YWcbW9AA1g",
         "monthly": null
-      }
-    },
-    {
-      "id": "bundle-party",
-      "name": "Party Bundle",
-      "categoryId": "cosmetics",
-      "realm": "spearmace",
-      "description": "Two kill effects and two kill sounds, unlocked straight away in /ke.\n- Candy Pop and Lovestruck kill effects\n- Fanfare and Totem Pop kill sounds\n- Cosmetic only",
-      "body": "Two kill effects and two kill sounds, unlocked straight away in /ke.\n- Candy Pop and Lovestruck kill effects\n- Fanfare and Totem Pop kill sounds\n- Cosmetic only",
-      "image": "assets/img/bundle-party.webp",
-      "kind": "standard",
-      "badge": "",
-      "giftable": true,
-      "upgradeFrom": null,
-      "upgradeFromName": null,
-      "upgradeTier": null,
-      "maxQty": 1,
-      "price": 600,
-      "compareAtPrice": null,
-      "monthlyPrice": null,
-      "contentsTitle": "Included",
-      "contents": [
-        {
-          "name": "Candy Pop kill effect",
-          "image": "assets/ke/candy_pop.webp",
-          "note": "An explosion of colourful confetti."
-        },
-        {
-          "name": "Lovestruck kill effect",
-          "image": "assets/ke/lovestruck.webp",
-          "note": "A shower of hearts."
-        },
-        {
-          "name": "Fanfare kill sound",
-          "image": "assets/img/sound.webp",
-          "note": "A level-up fanfare with fireworks."
-        },
-        {
-          "name": "Totem Pop kill sound",
-          "image": "assets/img/sound.webp",
-          "note": "The Totem of Undying pop."
-        }
-      ],
-      "guiIcon": "CAKE",
-      "links": {
-        "once": "https://buy.stripe.com/fZuaEYbeDfOQ4b8gsc9AA0k",
-        "monthly": null
-      }
-    },
-    {
-      "id": "ke-collection",
-      "name": "Complete Kill Effect Collection",
-      "categoryId": "cosmetics",
-      "realm": "spearmace",
-      "description": "Every kill effect and every kill sound, unlocked straight away in /ke.\n- All 9 kill effects\n- All 9 kill sounds\n- Cosmetic only",
-      "body": "Every kill effect and every kill sound, unlocked straight away in /ke.\n- All 9 kill effects\n- All 9 kill sounds\n- Cosmetic only",
-      "image": "assets/img/ke-collection.webp",
-      "kind": "standard",
-      "badge": "Everything",
-      "giftable": true,
-      "upgradeFrom": null,
-      "upgradeFromName": null,
-      "upgradeTier": null,
-      "maxQty": 1,
-      "price": 2500,
-      "compareAtPrice": 3600,
-      "monthlyPrice": null,
-      "contentsTitle": "Included",
-      "contents": [
-        {
-          "name": "Angelic kill effect",
-          "image": "assets/ke/angelic.webp",
-          "note": "White feathers drift up into the sky."
-        },
-        {
-          "name": "Ice Shatter kill effect",
-          "image": "assets/ke/ice_shatter.webp",
-          "note": "A burst of ice shards."
-        },
-        {
-          "name": "Candy Pop kill effect",
-          "image": "assets/ke/candy_pop.webp",
-          "note": "An explosion of colourful confetti."
-        },
-        {
-          "name": "Bloodshed kill effect",
-          "image": "assets/ke/bloodshed.webp",
-          "note": "A spray of blood where they fall."
-        },
-        {
-          "name": "Inferno kill effect",
-          "image": "assets/ke/inferno.webp",
-          "note": "A burst of flames and smoke."
-        },
-        {
-          "name": "Thunderstrike kill effect",
-          "image": "assets/ke/thunderstrike.webp",
-          "note": "A lightning strike and a cloud of smoke."
-        },
-        {
-          "name": "Ender Rift kill effect",
-          "image": "assets/ke/ender_rift.webp",
-          "note": "A swirling ring of ender particles."
-        },
-        {
-          "name": "Lovestruck kill effect",
-          "image": "assets/ke/lovestruck.webp",
-          "note": "A shower of hearts."
-        },
-        {
-          "name": "Spirit Flame kill effect",
-          "image": "assets/ke/spirit_flame.webp",
-          "note": "Blue soul flames rise from the ground."
-        },
-        {
-          "name": "Divine Kill kill sound",
-          "image": "assets/img/sound.webp",
-          "note": "Church bells and rising chimes."
-        },
-        {
-          "name": "Howl kill sound",
-          "image": "assets/img/sound.webp",
-          "note": "A long, mournful wolf howl."
-        },
-        {
-          "name": "Soul Snatch kill sound",
-          "image": "assets/img/sound.webp",
-          "note": "A ghostly scream as the soul escapes."
-        },
-        {
-          "name": "Thunder Clap kill sound",
-          "image": "assets/img/sound.webp",
-          "note": "A lightning crack and rolling thunder."
-        },
-        {
-          "name": "Fanfare kill sound",
-          "image": "assets/img/sound.webp",
-          "note": "A level-up fanfare with fireworks."
-        },
-        {
-          "name": "Kaboom kill sound",
-          "image": "assets/img/sound.webp",
-          "note": "An explosion and firework blasts."
-        },
-        {
-          "name": "Dragon Roar kill sound",
-          "image": "assets/img/sound.webp",
-          "note": "The Ender Dragon's roar."
-        },
-        {
-          "name": "Totem Pop kill sound",
-          "image": "assets/img/sound.webp",
-          "note": "The Totem of Undying pop."
-        },
-        {
-          "name": "Bonk kill sound",
-          "image": "assets/img/sound.webp",
-          "note": "A cartoon anvil bonk."
-        }
-      ],
-      "guiIcon": "NETHER_STAR",
-      "links": {
-        "once": "https://buy.stripe.com/5kQ5kEdmL1Y03741xi9AA0l",
-        "monthly": null
-      }
-    },
-    {
-      "id": "santa-hat",
-      "name": "Santa Hat",
-      "categoryId": "cosmetics",
-      "realm": "spearmace",
-      "description": "Get festive\nFree with MVP rank or higher (one per player)\nA proper 3D Santa Hat with a big fluffy bobble.\n- +2 hearts while you wear it\n- Attach it to your helmet: hold the hat on your cursor and click your helmet. You keep all your armour, enchants and durability, and everyone sees the Santa Hat instead\n- Right-click the helmet to take the hat back off whenever you like\nFixed price. Sales and discount codes don't apply.",
-      "body": "## Get festive\n> 🎅 **Free with MVP rank or higher** (one per player)\n\nA proper 3D **Santa Hat** with a big fluffy bobble.\n\n- **+2 hearts** while you wear it\n- **Attach it to your helmet:** hold the hat on your cursor and click your helmet. You keep all your armour, enchants and durability, and everyone sees the Santa Hat instead\n- **Right-click** the helmet to take the hat back off whenever you like\n> Fixed price. Sales and discount codes don't apply.",
-      "image": "assets/img/item-santa-hat.webp",
-      "kind": "standard",
-      "badge": "Christmas",
-      "giftable": true,
-      "upgradeFrom": null,
-      "upgradeFromName": null,
-      "upgradeTier": null,
-      "maxQty": 25,
-      "fixedPrice": true,
-      "featured": true,
-      "price": 650,
-      "compareAtPrice": null,
-      "monthlyPrice": null,
-      "contentsTitle": "",
-      "contents": [],
-      "guiIcon": "RED_WOOL",
-      "links": {
-        "once": "https://buy.stripe.com/00w9AU0zZeKM7nkgsc9AA0H",
-        "monthly": null
-      }
+      },
+      "regularPrice": 6090,
+      "regularCompareAtPrice": 8700
     },
     {
       "id": "finality-finalityplus",
@@ -2110,8 +616,8 @@
       "upgradeFromName": "Finality Rank",
       "upgradeTier": "finality",
       "maxQty": 1,
-      "price": 3500,
-      "compareAtPrice": null,
+      "price": 1750,
+      "compareAtPrice": 3500,
       "monthlyPrice": null,
       "contentsTitle": "",
       "contents": [],
@@ -2119,7 +625,9 @@
       "links": {
         "once": "https://buy.stripe.com/14A7sM96v4689vsb7S9AA12",
         "monthly": null
-      }
+      },
+      "regularPrice": 3500,
+      "regularCompareAtPrice": null
     },
     {
       "id": "mvp-finalityplus",
@@ -2136,8 +644,8 @@
       "upgradeFromName": "MVP Rank",
       "upgradeTier": "mvp",
       "maxQty": 1,
-      "price": 6000,
-      "compareAtPrice": null,
+      "price": 3000,
+      "compareAtPrice": 6000,
       "monthlyPrice": null,
       "contentsTitle": "",
       "contents": [],
@@ -2145,7 +653,9 @@
       "links": {
         "once": "https://buy.stripe.com/5kQaEY2I7324gXUa3O9AA13",
         "monthly": null
-      }
+      },
+      "regularPrice": 6000,
+      "regularCompareAtPrice": null
     },
     {
       "id": "vip-finalityplus",
@@ -2162,8 +672,8 @@
       "upgradeFromName": "VIP Rank",
       "upgradeTier": "vip",
       "maxQty": 1,
-      "price": 7000,
-      "compareAtPrice": null,
+      "price": 3500,
+      "compareAtPrice": 7000,
       "monthlyPrice": null,
       "contentsTitle": "",
       "contents": [],
@@ -2171,7 +681,9 @@
       "links": {
         "once": "https://buy.stripe.com/5kQ5kEgyXdGI7nk4Ju9AA14",
         "monthly": null
-      }
+      },
+      "regularPrice": 7000,
+      "regularCompareAtPrice": null
     }
   ]
 }

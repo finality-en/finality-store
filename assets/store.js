@@ -168,7 +168,7 @@
   // what pairs well with what (by category); bundles that contain the item always come first
   const PAIRS = {
     'crate-keys': ['glacier-lootbox', 'special-class-roll'], lootboxes: ['relic-key', 'finality-key-5'], classes: ['finality-key-5', 'relic-key'],
-    ranks: ['key-bundle', 'starter-kit'], 'rank-upgrades': ['key-bundle', 'starter-kit'], cosmetics: ['ke-lootbox-5', 'finality-key'], bundles: ['glacier-lootbox', 'relic-key'],
+    ranks: ['key-bundle', 'relic-key-3-diamond', 'finality-key-5-diamond'], 'rank-upgrades': ['key-bundle', 'relic-key-3-diamond', 'finality-key-5-diamond'], cosmetics: ['ke-lootbox-5', 'finality-key'], bundles: ['glacier-lootbox', 'relic-key'],
   };
   function pairsFor(p) {
     const out = [];
@@ -218,6 +218,7 @@
       history.replaceState(null, '', '#/'); r = route();
       setTimeout(() => toast(`The ${closed.name} store opens ${ukWhen(closed.storeOpensAt)} UK time`), 0);
     }
+    if (!r.realm && realmList().length === 1) { history.replaceState(null, '', `#/${realmList()[0].id}`); r = route(); } // one server: straight to its store
     useRealm(r.realm);
     document.body.classList.toggle('landing', !r.realm);
     const view = $('view');
@@ -397,7 +398,7 @@
     }
     const featured = c.packages.filter(p => p.featured);
     if (featured.length) {
-      frag.append(el('div', { class: 'section-title' }, el('h2', { text: 'New this Christmas' }), el('span', { class: 'muted', text: 'Limited seasonal items' })));
+      frag.append(el('div', { class: 'section-title' }, el('h2', { text: 'Featured' }), el('span', { class: 'muted', text: 'Hand-picked for this season' })));
       frag.append(el('div', { class: 'pkg-grid featured' }, featured.map(card)));
     }
     const deals = bestDeals();
@@ -455,7 +456,7 @@
     const d = left === null ? '' : left > 864e5 ? `${Math.floor(left / 864e5)}d ${Math.floor(left % 864e5 / 36e5)}h` : left > 36e5 ? `${Math.floor(left / 36e5)}h ${Math.floor(left % 36e5 / 6e4)}m` : `${Math.max(1, Math.ceil(left / 6e4))}m`;
     bar.replaceChildren(el('b', { text: sale.label || `${sale.percent}% off everything` }),
       el('span', { text: sale.label ? ` · ${sale.percent}% off everything, no code needed` : ' · no code needed, applied at checkout' }),
-      ...(d ? [el('span', { class: 'sale-left', text: ` · ends in ${d}` })] : []));
+      ...(d ? [el('span', { class: 'sale-left', text: ` · ends ${ukWhen(sale.endsAt)} UK time (${d} left)` })] : []));
     bar.hidden = false;
     if (left !== null) saleTimer = setTimeout(() => { if (endSaleIfOver()) { renderSaleBar(); render(); } else renderSaleBar(); }, Math.min(left + 500, 60e3));
   }
