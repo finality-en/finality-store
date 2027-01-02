@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T01:26:45.370Z",
+  "generatedAt": "2027-01-02T01:26:56.002Z",
   "recentPayments": [
     {
       "player": "MidnightFractals",
@@ -67,17 +67,17 @@
   },
   "server": {
     "online": true,
-    "players": 15,
+    "players": 16,
     "max": 600
   },
   "realms": {
     "spearmace": null,
     "diamond": {
-      "players": 14
+      "players": 15
     }
   },
   "players": {
-    "online": 15,
+    "online": 16,
     "max": 600
   }
 }
