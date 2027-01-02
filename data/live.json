@@ -1,6 +1,14 @@
 {
-  "generatedAt": "2027-01-02T02:43:53.008Z",
+  "generatedAt": "2027-01-02T02:47:42.472Z",
   "recentPayments": [
+    {
+      "player": "Chrisma",
+      "edition": "java",
+      "items": [
+        "3× Relic Key"
+      ],
+      "at": 1798858060470
+    },
     {
       "player": "MidnightFractals",
       "edition": "java",
@@ -40,14 +48,6 @@
         "12× Relic Key"
       ],
       "at": 1797035089315
-    },
-    {
-      "player": "lustdies",
-      "edition": "java",
-      "items": [
-        "Finality Key"
-      ],
-      "at": 1797020156570
     }
   ],
   "topCustomer": {
@@ -59,25 +59,30 @@
       "player": "MidnightFractals",
       "edition": "java",
       "cmd": "MidnightFractals"
+    },
+    {
+      "player": "Chrisma",
+      "edition": "java",
+      "cmd": "Chrisma"
     }
   ],
   "goal": {
     "title": "Monthly server costs",
-    "percent": 50
+    "percent": 56
   },
   "server": {
     "online": true,
-    "players": 12,
+    "players": 13,
     "max": 600
   },
   "realms": {
     "spearmace": null,
     "diamond": {
-      "players": 11
+      "players": 12
     }
   },
   "players": {
-    "online": 12,
+    "online": 13,
     "max": 600
   }
 }
